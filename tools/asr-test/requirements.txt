@@ -1,0 +1,6 @@
+# Paket untuk menjalankan uji mini (Python 3.12 atau lebih baru).
+sherpa-onnx==2.0.4
+onnxruntime==1.32.0
+soundfile==0.14.0
+numpy==2.5.5
+huggingface-hub==2.7.0
