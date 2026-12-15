@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "anthropic.claude-code",
+    "JetBrains.kotlin-server",
+    "vscjava.vscode-gradle",
+    "ms-python.python",
+    "charliermarsh.ruff",
+    "editorconfig.editorconfig"
+  ]
+}
