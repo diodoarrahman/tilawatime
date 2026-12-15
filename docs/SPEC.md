@@ -1,0 +1,56 @@
+# SPEC TilawaTime v1
+
+Aturan main (BR = *business rule*) dan larangan (L) yang harus dipatuhi kode.
+Setiap aturan punya **kriteria uji**: kalimat yang bisa langsung diubah menjadi test.
+Test merujuk nomornya (mis. `BR03_...`). Nomor tidak pernah dipakai ulang; aturan yang dihapus ditandai *dicabut*.
+
+Status: **v1, disepakati 2026-12-16.** Bagian bertanda *usulan* belum diputuskan. Perubahan aturan = ubah file ini lewat PR + catat alasannya.
+
+## Istilah
+- **Baris**: satu baris pada mushaf Madinah 604 halaman, 15 baris per halaman.
+- **Unit**: 5 baris berurutan (1/3 halaman). Satuan terkecil yang memberi menit.
+- **Saldo**: menit waktu layar yang boleh dipakai untuk aplikasi yang diblokir.
+- **Aplikasi diblokir**: aplikasi yang dipilih pengguna untuk dikunci saat saldo habis.
+- **Penanda tilawah**: posisi baris berikutnya yang harus dibaca dengan suara.
+- **Mode tanpa suara**: alternatif bila pengguna tidak bisa membaca bersuara (isi: dzikir; terjemahan menyusul).
+
+## Aturan main
+
+| No. | Aturan | Kriteria uji |
+|---|---|---|
+| BR-01 | 1 unit = 5 baris. Bawaan 10 menit per unit. | Menyelesaikan 1 unit dengan pengaturan bawaan menambah saldo tepat 10 menit. |
+| BR-02 | Pengguna boleh mengatur 5 sampai 15 menit per unit. Perubahan berlaku mulai pukul 00.00 hari berikutnya (waktu lokal). | Mengubah ke 15 menit hari ini: unit hari ini tetap 10 menit, unit besok 15 menit. Nilai di luar 5..15 ditolak. |
+| BR-03 | Saldo maksimal 120 menit. Kelebihan tidak disimpan. | Saldo 115 + unit 10 menit = 120, bukan 125. |
+| BR-04 | Unit dihitung selesai bila minimal 80% ayat di unit itu terverifikasi. *(Ambang diputuskan ulang dari hasil uji mini M0.)* | Unit berisi 5 ayat, 4 terverifikasi = selesai; 3 terverifikasi = belum. |
+| BR-05 | Membaca ulang unit yang sama dalam 24 jam tidak menambah menit. | Unit X selesai pukul 08.00; dibaca lagi pukul 20.00 = +0 menit; dibaca lagi besok 08.01 = menit bertambah. |
+| BR-06 | Bacaan bersuara wajib berurutan dari penanda tilawah. | Membaca unit selain unit di penanda tidak menambah menit. |
+| BR-07 | Saldo hanya berkurang saat aplikasi diblokir sedang tampil di layar. Peringatan muncul 1 menit sebelum saldo habis. | Aplikasi diblokir di latar belakang atau layar mati: saldo tetap. Saldo 1 menit tersisa: peringatan tampil sekali. |
+| BR-08 | Jeda darurat selalu tersedia, tanpa batas. Hitung mundur sebelum jeda aktif: 30 detik untuk pemakaian pertama hari itu, lalu dua kali lipat tiap pemakaian berikutnya (30 d, 1 m, 2 m, 4 m, ...). Hitungan kembali ke awal pukul 00.00. Setiap pemakaian dicatat. | Pemakaian ke-3 di hari yang sama menunggu 2 menit. Besoknya kembali 30 detik. |
+| BR-09 | Telepon, SMS, dan Pengaturan HP tidak pernah bisa diblokir. | Aplikasi tersebut tidak muncul (atau tidak bisa dicentang) di daftar pilihan blokir. |
+| BR-10 | Mode tanpa suara memberi setengah dari menit bacaan bersuara, dan unit baru dihitung setelah waktu minimal di layar. | Pengaturan 10 menit/unit: satu unit mode tanpa suara = +5 menit. Selesai sebelum waktu minimal = +0. |
+| BR-11 | Penanda tilawah dan penanda mode tanpa suara terpisah. Kembali ke mode suara melanjutkan penanda tilawah. | Membaca di mode tanpa suara tidak menggeser penanda tilawah. |
+| BR-12 | Durasi dihitung dengan jam monotonik perangkat (`elapsedRealtime`), bukan jam dinding. Perubahan jam/zona waktu dicatat. | Memundurkan jam HP 1 jam tidak mengembalikan saldo yang sudah terpakai dan tidak membuka ulang BR-05. |
+| BR-13 | Klon aplikasi (*dual apps*/*app clone*) dari aplikasi yang diblokir ikut diblokir. | Klon Instagram di profil kedua terkunci saat saldo habis. |
+| BR-14 | Bila izin penting dicabut atau layanan penjaga mati, tampilkan notifikasi "Perlindungan nonaktif" dan catat kejadiannya. | Mencabut Usage Access memunculkan notifikasi dalam 1 menit *(batas waktu usulan)*. |
+| BR-15 | Saat onboarding, uji baca 5 baris pertama yang lulus langsung memberi menit 1 unit. | Uji baca lulus: saldo = nilai 1 unit. |
+| BR-16 | Setiap perubahan saldo dicatat sebagai baris baru di buku kas (masuk/keluar + alasan). Saldo = jumlah seluruh baris. | Tidak ada operasi yang mengubah atau menghapus baris buku kas lama (kecuali "Hapus semua data saya"). |
+| BR-17 | *(Usulan, menunggu konfirmasi Diodo.)* Streak bertambah bila pengguna menyelesaikan minimal 1 unit (suara atau tanpa suara) dalam satu hari kalender lokal. | Hari tanpa unit selesai memutus streak. |
+| BR-18 | Pengaturan menyediakan "Cabut izin analitik" dan "Hapus semua data saya". Hapus data menghapus seluruh database lokal setelah konfirmasi. | Setelah hapus data, aplikasi kembali ke onboarding. |
+| BR-19 | Analitik anonim dan laporan crash hanya aktif bila pengguna menyetujuinya (opt-in) saat onboarding atau di Pengaturan. | Pengguna yang tidak setuju: tidak ada permintaan jaringan ke Aptabase/Sentry. |
+| BR-20 | Aplikasi menampilkan sumber teks mushaf dan status tashih, serta tombol "Laporkan kesalahan teks". | Halaman Tentang memuat sumber + status; tombol lapor membuka formulir/email. |
+
+## Larangan
+
+| No. | Larangan | Kriteria uji / cara cek |
+|---|---|---|
+| L-01 | Alasan memakai mode tanpa suara tidak boleh ditanyakan atau dicatat. | Tidak ada kolom/kejadian analitik berisi alasan. |
+| L-02 | Mode tanpa suara tidak menampilkan teks Arab Al-Qur'an. | Layar mode tanpa suara tidak memuat komponen teks mushaf. |
+| L-03 | Suara tidak boleh disimpan ke file atau dikirim keluar HP. | Tidak ada penulisan file audio; perekam hanya menulis ke buffer memori. |
+| L-04 | Aplikasi hanya boleh menghubungi Aptabase dan Sentry, itu pun setelah opt-in (BR-19). | Daftar host di konfigurasi keamanan jaringan hanya berisi dua layanan itu. |
+| L-05 | Dilarang memakai AccessibilityService dan izin `QUERY_ALL_PACKAGES`. | CI memeriksa manifest gabungan tidak memuat keduanya. |
+| L-06 | Dilarang migrasi database yang menghapus data (`fallbackToDestructiveMigration`). | Setiap versi skema punya test migrasi. |
+| L-07 | Teks Al-Qur'an hanya boleh berasal dari data sumber yang dibundel. Tidak diketik ulang, diubah, dipotong di tengah kata, atau dihasilkan AI. | CI membandingkan setiap kata yang ditampilkan dengan data sumber (checksum + pembanding kata). |
+| L-08 | Aplikasi tidak mencegah pengguna meng-uninstall dirinya. | Tidak memakai Device Admin atau trik serupa. |
+
+## Batas v1 (tidak dikerjakan)
+Akun dan cadangan progres, koreksi tajwid, iOS, mode remaja + izin orang tua, leaderboard/teman, murattal.
