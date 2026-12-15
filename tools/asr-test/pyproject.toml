@@ -1,0 +1,23 @@
+[project]
+name = "tilawatime-asr-test"
+version = "0.1.0"
+description = "Uji mini model pengenal bacaan Al-Qur'an untuk TilawaTime"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = [
+  "RUF001", "RUF002", "RUF003",  # karakter Arab di string/komentar memang disengaja
+  "S603", "S607",                  # memanggil ffmpeg dengan argumen tetap
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

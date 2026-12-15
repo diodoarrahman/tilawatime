@@ -1,0 +1,37 @@
+# Konfigurasi detekt. Dasarnya aturan bawaan detekt (buildUponDefaultConfig),
+# di sini hanya penyesuaian. Jangan melonggarkan aturan tanpa ADR.
+
+config:
+  validation: true
+
+build:
+  maxIssues: 0
+
+naming:
+  FunctionNaming:
+    # Fungsi @Composable memakai HurufBesarDiDepan sesuai konvensi Compose.
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][_A-Z0-9]*'
+
+complexity:
+  LongParameterList:
+    # Composable wajar punya banyak parameter (modifier, state, callback).
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    ignoreAnnotatedFunctions: ['Preview']
+
+style:
+  MagicNumber:
+    # Angka aturan main harus bernama (mis. MAKS_SALDO_MENIT), kecuali di test.
+    excludes: ['**/test/**', '**/commonTest/**', '**/androidHostTest/**']
+    ignoreAnnotated: ['Composable']
+  UnusedPrivateMember:
+    ignoreAnnotated: ['Preview']
+  ForbiddenComment:
+    active: true
+    comments:
+      - value: 'FIXME:'
+        reason: 'Selesaikan atau catat di docs/FINDINGS.md sebelum merge.'
+      - value: 'STOPSHIP:'
+        reason: 'Tidak boleh masuk main.'

@@ -1,0 +1,5 @@
+# Paket untuk test dan lint skrip (dipakai CI). Tidak butuh model atau rekaman.
+numpy==2.5.5
+pytest==9.2.0
+ruff==0.17.7
+soundfile==0.14.0

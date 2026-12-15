@@ -1,0 +1,46 @@
+# Catatan keputusan privat (bisnis, hukum, metrik, jadwal). JANGAN di-commit.
+CLAUDE.local.md
+*.local.md
+
+# Gradle / Kotlin
+.gradle/
+build/
+.kotlin/
+local.properties
+captures/
+*.hprof
+
+# IDE
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+
+# Android signing & rahasia
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+.env
+.env.*
+secrets.properties
+
+# Python (tools/asr-test)
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Uji mini ASR: rekaman suara dan model TIDAK boleh masuk git
+# (privasi penutur + ukuran file). Lihat tools/asr-test/README.md.
+tools/asr-test/data/
+tools/asr-test/models/
+tools/asr-test/results/
+*.wav
+*.m4a
+*.mp3
+*.ogg
+*.opus
+*.onnx

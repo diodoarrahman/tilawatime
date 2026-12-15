@@ -1,0 +1,43 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommits", "helpers:pinGitHubActionDigestsToSemver"],
+  "timezone": "Asia/Jakarta",
+  "schedule": ["before 9am on monday"],
+  "labels": ["dependensi"],
+  "commitMessagePrefix": "chore(deps):",
+  "prConcurrentLimit": 5,
+  "dependencyDashboard": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": ["at any time"],
+    "labels": ["keamanan"]
+  },
+  "packageRules": [
+    {
+      "description": "Kotlin, KSP, dan Compose compiler harus naik bersama.",
+      "matchPackageNames": ["/^org\\.jetbrains\\.kotlin/", "/^com\\.google\\.devtools\\.ksp/"],
+      "groupName": "kotlin"
+    },
+    {
+      "description": "Compose Multiplatform dan pustaka androidx versi JetBrains.",
+      "matchPackageNames": ["/^org\\.jetbrains\\.compose/", "/^org\\.jetbrains\\.androidx/"],
+      "groupName": "compose multiplatform"
+    },
+    {
+      "description": "Android Gradle Plugin naik sendiri; cek tabel kompatibilitas Kotlin dulu.",
+      "matchPackageNames": ["com.android.application", "/^com\\.android\\.tools\\.build/", "com.android.kotlin.multiplatform.library"],
+      "groupName": "android gradle plugin"
+    },
+    {
+      "description": "Pembaruan kecil GitHub Actions digabung.",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "github actions"
+    },
+    {
+      "description": "Paket Python uji mini digabung.",
+      "matchManagers": ["pip_requirements"],
+      "groupName": "python asr-test"
+    }
+  ]
+}
