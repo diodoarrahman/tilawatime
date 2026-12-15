@@ -9,14 +9,24 @@ plugins {
     alias(libs.plugins.detekt) apply false
 }
 
+val ktlintPluginId =
+    libs.plugins.ktlint
+        .get()
+        .pluginId
+val detektPluginId =
+    libs.plugins.detekt
+        .get()
+        .pluginId
+val ktlintVersion = libs.versions.ktlint.get()
+
 // Pemeriksa gaya (ktlint) dan pemeriksa kualitas (detekt) dipasang di semua modul.
 // Keduanya ikut dijalankan oleh `./gradlew check`, jadi CI merah bila ada pelanggaran.
 subprojects {
-    apply(plugin = rootProject.libs.plugins.ktlint.get().pluginId)
-    apply(plugin = rootProject.libs.plugins.detekt.get().pluginId)
+    apply(plugin = ktlintPluginId)
+    apply(plugin = detektPluginId)
 
     extensions.configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {
-        version.set(rootProject.libs.versions.ktlint.get())
+        version.set(ktlintVersion)
     }
 
     extensions.configure<io.gitlab.arturbosch.detekt.extensions.DetektExtension> {
