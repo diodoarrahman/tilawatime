@@ -34,7 +34,7 @@ Status: **v1, disepakati 2026-12-16.** Bagian bertanda *usulan* belum diputuskan
 | BR-14 | Bila izin penting dicabut atau layanan penjaga mati, tampilkan notifikasi "Perlindungan nonaktif" dan catat kejadiannya. | Mencabut Usage Access memunculkan notifikasi dalam 1 menit *(batas waktu usulan)*. |
 | BR-15 | Saat onboarding, uji baca 5 baris pertama yang lulus langsung memberi menit 1 unit. | Uji baca lulus: saldo = nilai 1 unit. |
 | BR-16 | Setiap perubahan saldo dicatat sebagai baris baru di buku kas (masuk/keluar + alasan). Saldo = jumlah seluruh baris. | Tidak ada operasi yang mengubah atau menghapus baris buku kas lama (kecuali "Hapus semua data saya"). |
-| BR-17 | *(Usulan, menunggu konfirmasi Diodo.)* Streak bertambah bila pengguna menyelesaikan minimal 1 unit (suara atau tanpa suara) dalam satu hari kalender lokal. | Hari tanpa unit selesai memutus streak. |
+| BR-17 | Streak bertambah bila pengguna menyelesaikan minimal 1 unit (suara atau tanpa suara) dalam satu hari kalender lokal. | Hari tanpa unit selesai memutus streak. |
 | BR-18 | Pengaturan menyediakan "Cabut izin analitik" dan "Hapus semua data saya". Hapus data menghapus seluruh database lokal setelah konfirmasi. | Setelah hapus data, aplikasi kembali ke onboarding. |
 | BR-19 | Analitik anonim dan laporan crash hanya aktif bila pengguna menyetujuinya (opt-in) saat onboarding atau di Pengaturan. | Pengguna yang tidak setuju: tidak ada permintaan jaringan ke Aptabase/Sentry. |
 | BR-20 | Aplikasi menampilkan sumber teks mushaf dan status tashih, serta tombol "Laporkan kesalahan teks". | Halaman Tentang memuat sumber + status; tombol lapor membuka formulir/email. |
