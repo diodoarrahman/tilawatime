@@ -1,0 +1,2 @@
+# Hanya untuk prepare_retasy.py (dataset publik).
+pyarrow

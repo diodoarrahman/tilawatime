@@ -53,3 +53,25 @@ def test_laporan_dibuat(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     assert "**LULUS**" in report
     # 4 klip + 3 percobaan "ayat_lain" untuk klip yang seharusnya diterima.
     assert len(trials) == 1 + 4 + 3
+
+
+def test_folder_data_bisa_dipilih(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    (tmp_path / "quran.txt").write_text(QURAN, encoding="utf-8")
+    other = tmp_path / "publik"
+    write_clip(other / "R0001" / "112_002_benar_1.wav", 2)
+    models_root = tmp_path / "models"
+    (models_root / "quran-asr-tiny").mkdir(parents=True)
+
+    monkeypatch.setattr(run_eval, "QURAN", tmp_path / "quran.txt")
+    monkeypatch.setattr(run_eval, "WAV", tmp_path / "tidak-ada")
+    monkeypatch.setattr(run_eval, "MODELS_ROOT", models_root)
+    monkeypatch.setattr(run_eval, "RESULTS", tmp_path / "results")
+    monkeypatch.setattr(run_eval, "load", lambda spec, root, threads: FakeRecognizer())
+    monkeypatch.setattr("sys.argv", ["run_eval.py", "--data", str(other)])
+
+    assert run_eval.main() == 0
+
+    [out] = (tmp_path / "results").iterdir()
+    report = (out / "report.md").read_text(encoding="utf-8")
+    assert "Data: publik" in report
+    assert "R0001" in report

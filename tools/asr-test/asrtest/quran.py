@@ -44,6 +44,10 @@ class QuranText:
         except KeyError as exc:
             raise KeyError(f"Ayat {surah}:{ayah} tidak ada di teks rujukan") from exc
 
+    def surah(self, surah: int) -> list[tuple[int, str]]:
+        """Semua (nomor ayat, teks) dalam satu surah."""
+        return [(a, text) for (s, a), text in self._verses.items() if s == surah]
+
     def neighbour(self, surah: int, ayah: int) -> tuple[int, int]:
         """Ayat tetangga untuk uji 'salah ayat': ayat berikutnya, atau sebelumnya bila ayat terakhir."""
         if ayah < self._last_ayah[surah]:

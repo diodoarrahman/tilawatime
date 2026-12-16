@@ -44,6 +44,18 @@ python run_eval.py              # nilai semua model -> results/<waktu>/report.md
 
 Coba dulu dengan rekamanmu sendiri (P1) sebelum mengumpulkan dari teman, supaya masalah teknis ketahuan lebih awal.
 
+### Dataset publik (opsional, kelompok uji terpisah)
+
+```bash
+pip install -r requirements-dataset.txt
+hf download RetaSy/quranic_audio_dataset --repo-type dataset --local-dir data/retasy  # ±1,3 GB
+python prepare_retasy.py
+python run_eval.py --data data/retasy_wav
+```
+
+Lisensinya tidak dicantumkan, jadi hanya untuk uji di laptop. Tidak ada penutur Indonesia,
+sehingga hasilnya tidak menggantikan rekaman kita dan jangan digabung dengannya.
+
 ## Membaca hasil
 - `report.md`: per model, LULUS/TIDAK LULUS, ambang terbaik, persentase per jenis rekaman, dan waktu per ayat.
   Ada dua cara menilai: **kemiripan huruf** dan **kemiripan kata**. Pilih yang lebih baik untuk M5.

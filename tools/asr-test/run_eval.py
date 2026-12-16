@@ -152,18 +152,20 @@ def main() -> int:
     )
     parser.add_argument("--models", nargs="*", default=None, help=f"pilihan: {', '.join(MODELS)}")
     parser.add_argument("--threads", type=int, default=2, help="jumlah thread CPU (HP: 2-4)")
+    parser.add_argument("--data", type=Path, default=None, help="folder WAV (bawaan: data/wav)")
     args = parser.parse_args()
+    data = args.data or WAV
 
     if not QURAN.exists():
         print("Teks rujukan belum ada. Jalankan: python download_quran_text.py")
         return 1
-    if not WAV.exists():
-        print("Belum ada rekaman di data/wav. Jalankan: python prepare_audio.py")
+    if not data.exists():
+        print(f"Belum ada rekaman di {data}. Jalankan: python prepare_audio.py")
         return 1
     quran = QuranText.from_file(QURAN)
-    clips = discover(WAV)
+    clips = discover(data)
     if not clips:
-        print("Tidak ada file .wav di data/wav/<penutur>/")
+        print(f"Tidak ada file .wav di {data}/<penutur>/")
         return 1
 
     names = args.models or [n for n in MODELS if (MODELS_ROOT / n).exists()]
@@ -178,7 +180,8 @@ def main() -> int:
     report = [
         "# Hasil uji mini verifikasi bacaan",
         "",
-        f"{len(clips)} rekaman dari {len(speakers)} penutur ({', '.join(speakers)}). "
+        f"Data: {data.resolve().name}. {len(clips)} rekaman dari {len(speakers)} penutur "
+        f"({', '.join(speakers[:10])}{', ...' if len(speakers) > 10 else ''}). "
         f"Diuji {datetime.now():%Y-%m-%d %H:%M}, {args.threads} thread CPU.",
         "",
         "Syarat lulus (ADR-0005): diterima-benar >= 90%, lolos-salah <= 10%, < 2 detik per ayat di HP.",
