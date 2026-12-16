@@ -56,3 +56,21 @@ def test_ayat_tetangga(tmp_path: Path):
 def test_ayat_tidak_ada(tmp_path: Path):
     with pytest.raises(KeyError):
         _quran(tmp_path).ayah(1, 1)
+
+
+def _quran_berbasmalah(tmp_path: Path) -> QuranText:
+    # Tanzil menempelkan basmalah di depan ayat 1 setiap surah.
+    path = tmp_path / "b.txt"
+    path.write_text(
+        "1|1|بسم الله الرحمن الرحيم\n103|1|بسم الله الرحمن الرحيم والعصر\n103|2|إن الإنسان لفي خسر\n",
+        encoding="utf-8",
+    )
+    return QuranText.from_file(path)
+
+
+def test_basmalah_pembuka_bukan_bagian_ayat_satu(tmp_path: Path):
+    assert _quran_berbasmalah(tmp_path).ayah(103, 1) == "والعصر"
+
+
+def test_basmalah_tetap_menjadi_al_fatihah_ayat_satu(tmp_path: Path):
+    assert _quran_berbasmalah(tmp_path).ayah(1, 1) == "بسم الله الرحمن الرحيم"
