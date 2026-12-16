@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from asrtest.text import BASMALAH
+
 AYAH_COUNT_TOTAL = 6236
 
 
@@ -26,7 +28,11 @@ class QuranText:
             parts = line.split("|", 2)
             if len(parts) != 3:
                 raise ValueError(f"Baris tidak sesuai format surah|ayat|teks: {line[:40]!r}")
-            verses[(int(parts[0]), int(parts[1]))] = parts[2]
+            surah, ayah, text = int(parts[0]), int(parts[1]), parts[2]
+            # Tanzil menempelkan basmalah di depan ayat 1. Itu bagian ayat hanya di Al-Fatihah.
+            if ayah == 1 and surah != 1:
+                text = text.removeprefix(f"{BASMALAH} ")
+            verses[(surah, ayah)] = text
         return cls(verses)
 
     def __len__(self) -> int:
