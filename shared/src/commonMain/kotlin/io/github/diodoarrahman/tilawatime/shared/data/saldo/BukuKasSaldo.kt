@@ -5,6 +5,7 @@ import io.github.diodoarrahman.tilawatime.shared.data.db.EntriBukuKasEntity
 import io.github.diodoarrahman.tilawatime.shared.domain.aturan.BacaanUnit
 import io.github.diodoarrahman.tilawatime.shared.domain.aturan.KeadaanBaca
 import io.github.diodoarrahman.tilawatime.shared.domain.aturan.MenitPerUnit
+import io.github.diodoarrahman.tilawatime.shared.domain.aturan.URUTAN_UNIT_PERTAMA
 import io.github.diodoarrahman.tilawatime.shared.domain.aturan.WAKTU_MINIMAL_TANPA_SUARA_MS
 import io.github.diodoarrahman.tilawatime.shared.domain.aturan.ZonaWaktu
 import io.github.diodoarrahman.tilawatime.shared.domain.aturan.alasanTidakBertambah
@@ -17,6 +18,7 @@ import io.github.diodoarrahman.tilawatime.shared.domain.aturan.hitungPengurangan
 import io.github.diodoarrahman.tilawatime.shared.domain.aturan.jumlahJedaHariIni
 import io.github.diodoarrahman.tilawatime.shared.domain.aturan.saldoDari
 import io.github.diodoarrahman.tilawatime.shared.domain.aturan.streakBerjalan
+import io.github.diodoarrahman.tilawatime.shared.domain.aturan.unitSetelah
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.HasilUnit
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.IdUnit
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.Jam
@@ -40,7 +42,6 @@ internal const val ALASAN_PAKAI_APP = "PAKAI_APP"
 internal const val ALASAN_JEDA_DARURAT = "JEDA_DARURAT"
 
 private const val AWAL_RUJUKAN_UNIT = "unit:"
-private const val UNIT_PERTAMA = 1
 
 /** Sumber menit per unit untuk hari lokal tertentu (BR-02). Penyimpanan pengaturan menyusul. */
 fun interface SumberMenitPerUnit {
@@ -60,6 +61,7 @@ class BukuKasSaldo(
     private val jam: Jam,
     private val zona: ZonaWaktu,
     private val menitPerUnit: SumberMenitPerUnit = SumberMenitPerUnit { MenitPerUnit.Bawaan },
+    private val jumlahUnit: Int? = null,
 ) : PencatatSaldo,
     SumberSaldo,
     SumberPenanda,
@@ -67,10 +69,10 @@ class BukuKasSaldo(
     private val kunci = Mutex()
 
     override val saldo: Flow<Saldo> = dao.jumlahMengalir().map { saldoDari(listOf(it)) }
-    override val penandaTilawah: Flow<IdUnit> = penandaDari(ALASAN_UNIT_SUARA)
-    override val penandaTanpaSuara: Flow<IdUnit> = penandaDari(ALASAN_UNIT_TANPA_SUARA)
-
-    private fun penandaDari(alasan: String): Flow<IdUnit> = dao.terakhirMengalir(alasan).map { it.unitBerikutnya() }
+    override val penandaTilawah: Flow<IdUnit> =
+        dao.terakhirMengalir(ALASAN_UNIT_SUARA).map { it.unitBerikutnya(jumlahUnit) }
+    override val penandaTanpaSuara: Flow<IdUnit> =
+        dao.terakhirMengalir(ALASAN_UNIT_TANPA_SUARA).map { it.unitBerikutnya(null) }
 
     override suspend fun catatUnitSelesai(
         unit: IdUnit,
@@ -82,7 +84,7 @@ class BukuKasSaldo(
             val alasan = alasanUnit(mode)
             val rujukan = rujukanUnit(unit)
             val sebelumnya = dao.terakhir(alasan, rujukan)?.let { Momen(it.waktuDindingMs, it.waktuMonotonikMs) }
-            val tilawah = dao.terakhirDenganAlasan(ALASAN_UNIT_SUARA).unitBerikutnya()
+            val tilawah = dao.terakhirDenganAlasan(ALASAN_UNIT_SUARA).unitBerikutnya(jumlahUnit)
             val tolak =
                 alasanTidakBertambah(
                     bacaan = BacaanUnit(unit, mode, mulai, selesai),
@@ -146,8 +148,11 @@ class BukuKasSaldo(
 
 private fun rujukanUnit(unit: IdUnit) = "$AWAL_RUJUKAN_UNIT${unit.urutan}"
 
-/** Unit setelah baris terakhir; unit pertama bila belum ada bacaan atau rujukan tak terbaca. */
-private fun EntriBukuKasEntity?.unitBerikutnya(): IdUnit {
+/**
+ * Unit setelah baris terakhir; unit pertama bila belum ada bacaan atau rujukan tak terbaca.
+ * Setelah unit terakhir ([jumlahUnit]) kembali ke unit pertama (BR-22).
+ */
+private fun EntriBukuKasEntity?.unitBerikutnya(jumlahUnit: Int?): IdUnit {
     val urutan = this?.rujukan?.removePrefix(AWAL_RUJUKAN_UNIT)?.toIntOrNull()
-    return IdUnit(if (urutan == null) UNIT_PERTAMA else urutan + 1)
+    return if (urutan == null) IdUnit(URUTAN_UNIT_PERTAMA) else unitSetelah(IdUnit(urutan), jumlahUnit)
 }

@@ -137,4 +137,27 @@ class BolehTambahMenitTest {
         assertEquals(IdUnit(4), akhir.tilawah)
         assertEquals(IdUnit(1), akhir.tanpaSuara)
     }
+
+    @Test
+    fun br22UnitTerakhirMengembalikanPenandaKeUnitPertama() {
+        assertEquals(IdUnit(1), unitSetelah(IdUnit(3), jumlahUnit = 3))
+        assertEquals(IdUnit(3), unitSetelah(IdUnit(2), jumlahUnit = 3))
+        assertEquals(IdUnit(4), unitSetelah(IdUnit(3), jumlahUnit = null))
+    }
+
+    @Test
+    fun br22HanyaBacaanBersuaraDiUnitTerakhirDianggapKhatam() {
+        assertTrue(khatam(IdUnit(3), ModeBaca.SUARA, jumlahUnit = 3))
+        assertFalse(khatam(IdUnit(2), ModeBaca.SUARA, jumlahUnit = 3))
+        assertFalse(khatam(IdUnit(3), ModeBaca.TANPA_SUARA, jumlahUnit = 3))
+    }
+
+    @Test
+    fun br22KhatamTidakMenggeserPenandaTanpaSuara() {
+        val awal = PenandaBaca(tilawah = IdUnit(3), tanpaSuara = IdUnit(2))
+        val akhir = awal.setelahSelesai(IdUnit(3), ModeBaca.SUARA, jumlahUnit = 3)
+
+        assertEquals(IdUnit(1), akhir.tilawah)
+        assertEquals(IdUnit(2), akhir.tanpaSuara)
+    }
 }

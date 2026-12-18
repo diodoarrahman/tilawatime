@@ -224,4 +224,18 @@ class BukuKasSaldoTest {
             maju(hariMs)
             assertEquals(0, saldoApp.streak())
         }
+
+    @Test
+    fun br22SetelahUnitTerakhirPenandaTilawahKembaliKeUnitPertama() =
+        runTest {
+            val app = BukuKasSaldo(dao, { sekarang }, ZonaWaktu { 0L }, jumlahUnit = 2)
+            val selesai = sekarang
+            app.catatUnitSelesai(IdUnit(1), ModeBaca.SUARA, selesai, selesai)
+            assertEquals(IdUnit(2), app.penandaTilawah.first())
+
+            val hasil = app.catatUnitSelesai(IdUnit(2), ModeBaca.SUARA, selesai, selesai)
+
+            assertEquals(HasilUnit.Bertambah(600, terpotongBatas = false), hasil)
+            assertEquals(IdUnit(1), app.penandaTilawah.first())
+        }
 }

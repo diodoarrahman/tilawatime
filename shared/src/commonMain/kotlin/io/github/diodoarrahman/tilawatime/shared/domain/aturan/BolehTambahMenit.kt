@@ -31,22 +31,51 @@ data class KeadaanBaca(
     val selesaiTerakhir: Momen?,
 )
 
+/** Nomor unit pertama di mushaf (BR-22: tujuan penanda setelah khatam). */
+const val URUTAN_UNIT_PERTAMA = 1
+
+/**
+ * Unit yang menjadi penanda tilawah setelah [unit] selesai. Bila [unit] adalah unit terakhir
+ * ([jumlahUnit]), penanda kembali ke unit pertama (BR-22). [jumlahUnit] null = tidak ada batas.
+ */
+fun unitSetelah(
+    unit: IdUnit,
+    jumlahUnit: Int?,
+): IdUnit =
+    if (jumlahUnit != null && unit.urutan >= jumlahUnit) {
+        IdUnit(URUTAN_UNIT_PERTAMA)
+    } else {
+        IdUnit(unit.urutan + 1)
+    }
+
+/**
+ * True bila bacaan bersuara [unit] adalah unit terakhir mushaf, yaitu khatam (BR-22).
+ * Layar apresiasi memakai ini; mode tanpa suara tidak membaca mushaf, jadi tidak pernah khatam.
+ */
+fun khatam(
+    unit: IdUnit,
+    mode: ModeBaca,
+    jumlahUnit: Int,
+): Boolean = mode == ModeBaca.SUARA && unit.urutan == jumlahUnit
+
 /** Dua penanda yang terpisah (BR-11). */
 data class PenandaBaca(
     val tilawah: IdUnit,
     val tanpaSuara: IdUnit,
 ) {
-    /** Penanda setelah [unit] selesai dibaca di [mode]: hanya penanda mode itu yang maju (BR-11). */
+    /**
+     * Penanda setelah [unit] selesai dibaca di [mode]: hanya penanda mode itu yang maju (BR-11).
+     * Penanda tilawah kembali ke unit pertama setelah unit terakhir ([jumlahUnit], BR-22).
+     */
     fun setelahSelesai(
         unit: IdUnit,
         mode: ModeBaca,
-    ): PenandaBaca {
-        val berikut = IdUnit(unit.urutan + 1)
-        return when (mode) {
-            ModeBaca.SUARA -> copy(tilawah = berikut)
-            ModeBaca.TANPA_SUARA -> copy(tanpaSuara = berikut)
+        jumlahUnit: Int? = null,
+    ): PenandaBaca =
+        when (mode) {
+            ModeBaca.SUARA -> copy(tilawah = unitSetelah(unit, jumlahUnit))
+            ModeBaca.TANPA_SUARA -> copy(tanpaSuara = IdUnit(unit.urutan + 1))
         }
-    }
 }
 
 /**
