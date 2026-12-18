@@ -10,6 +10,8 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 | F-004 | BR-13: aplikasi klon mungkin tidak terlihat di Usage Access | tinggi | menunggu uji HP |
 | F-005 | BR-09 tidak menyebut aplikasi peluncur (launcher/home) | sedang | fixed-pending-audit |
 | F-006 | BR-14 "dalam 1 menit" tidak tercapai untuk layanan yang dibunuh sistem | sedang | fixed-pending-audit |
+| F-009 | Pengaturan menit per unit (BR-02) belum punya penyimpanan | rendah | open |
+| F-010 | Khatam: penanda tilawah setelah unit terakhir belum didefinisikan | sedang | needs-human |
 
 ## F-001: BR-08 tidak menyebut lama jeda darurat berlaku
 - Keparahan: sedang
@@ -22,7 +24,7 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 
 ## F-002: BR-05 (24 jam) vs BR-12 (jam monotonik) melintasi restart HP
 - Keparahan: sedang
-- Status: needs-human
+- Status: fixed-pending-audit
 - Aturan terkait: BR-05, BR-12, ADR-0006
 - Keputusan Diodo 2026-12-18: opsi A. Jam dinding hanya dipakai bila restart terdeteksi (monotonik sekarang < monotonik bacaan sebelumnya). Restart yang tak terdeteksi (uptime baru sudah melewati uptime lama) hanya membuat selisih terlihat lebih kecil, jadi condong menolak, tidak pernah memberi menit ekstra. Selisih dinding negatif dianggap belum 24 jam.
 - Reproduksi: unit selesai pukul 08.00, HP restart, `elapsedRealtime` kembali ke 0. Jarak 24 jam setelah restart
@@ -74,6 +76,20 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
   pengguna membuka aplikasi.
 - Kriteria selesai: Diodo menerima batas ini (usul: ubah BR-14 menjadi "izin dicabut: 1 menit; layanan mati: secepatnya,
   maksimal ±15 menit") atau memilih jalan lain (mis. alarm tiap menit, lebih boros baterai).
+
+## F-009: Pengaturan menit per unit (BR-02) belum punya penyimpanan
+- Keparahan: rendah
+- Status: open
+- Aturan terkait: BR-02
+- Reproduksi: `BukuKasSaldo` menerima `SumberMenitPerUnit`, tetapi belum ada yang menyimpannya; selalu dipakai bawaan 10 menit.
+- Kriteria selesai: layar Pengaturan menyimpan nilai 5..15 dan perubahan tertunda (`PengaturanMenitPerUnit`) bertahan setelah aplikasi ditutup; test menyebut BR-02.
+
+## F-010: Khatam: penanda tilawah setelah unit terakhir belum didefinisikan
+- Keparahan: sedang
+- Status: needs-human
+- Aturan terkait: BR-06, BR-11, F-003
+- Reproduksi: pengguna menyelesaikan unit terakhir mushaf; penanda menjadi unit terakhir + 1 yang tidak ada di data mushaf.
+- Kriteria selesai: SPEC menetapkan apa yang terjadi (kembali ke unit 1, atau layar khatam); penanda dan test BR-06 mengikutinya. Butuh jumlah unit dari data M3.
 
 <!--
 Salin blok ini untuk temuan baru:
