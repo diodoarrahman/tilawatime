@@ -2,7 +2,7 @@ package io.github.diodoarrahman.tilawatime.ui.mushaf
 
 /**
  * Arti tanda waqaf, sajdah, dan rub' hizb untuk tooltip dan legenda.
- * Teks ke pengguna = keputusan Diodo; isi di bawah USULAN dan menunggu persetujuan serta tinjauan ustadz.
+ * Teks disetujui Diodo 2026-12-18; tinjauan ustadz sebelum rilis (F-012).
  */
 data class ArtiTanda(
     val lambang: String,

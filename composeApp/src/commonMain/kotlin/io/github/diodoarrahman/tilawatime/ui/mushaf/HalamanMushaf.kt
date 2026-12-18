@@ -71,7 +71,7 @@ private const val TINGGI_TANDA_DIINGINKAN = 0.45f
 /** Tanda digeser sedikit menjauh dari kata di kanannya (kata sebelumnya pada tata letak kanan-ke-kiri). */
 private const val GESER_TANDA_KE_KIRI = 0.22f
 
-/** Warna tanda waqaf: Moss dari tema, kontras ±6:1 di atas Cream (usulan, menunggu Diodo). */
+/** Warna tanda waqaf: Moss dari tema, kontras ±6:1 di atas Cream (disetujui Diodo 2026-12-18). */
 internal val WARNA_TANDA = TilawaColors.Moss
 
 /**
