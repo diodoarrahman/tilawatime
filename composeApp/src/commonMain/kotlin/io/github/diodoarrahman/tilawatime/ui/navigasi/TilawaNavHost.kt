@@ -5,10 +5,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -20,7 +24,14 @@ import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import io.github.diodoarrahman.tilawatime.ui.beranda.AksiBeranda
 import io.github.diodoarrahman.tilawatime.ui.beranda.BerandaScreen
-import io.github.diodoarrahman.tilawatime.ui.komponen.LayarSementara
+import io.github.diodoarrahman.tilawatime.ui.komponen.LatarBercak
+import io.github.diodoarrahman.tilawatime.ui.onboarding.IzinRoute
+import io.github.diodoarrahman.tilawatime.ui.onboarding.LangkahPilihApp
+import io.github.diodoarrahman.tilawatime.ui.onboarding.LocalPengendaliIzin
+import io.github.diodoarrahman.tilawatime.ui.onboarding.LocalSumberOnboarding
+import io.github.diodoarrahman.tilawatime.ui.onboarding.PersetujuanRoute
+import io.github.diodoarrahman.tilawatime.ui.onboarding.SambutanScreen
+import io.github.diodoarrahman.tilawatime.ui.onboarding.UjiBacaScreen
 import io.github.diodoarrahman.tilawatime.ui.mushaf.MushafScreen
 import io.github.diodoarrahman.tilawatime.ui.mushaf.SumberBaca
 import io.github.diodoarrahman.tilawatime.ui.pengaturan.LocalSumberPengaturan
@@ -42,6 +53,24 @@ fun TilawaNavHost(
     permintaanTab: PermintaanTab? = null,
     sumberBaca: SumberBaca? = null,
 ) {
+    // Aplikasi mulai di onboarding selama belum selesai (BR-15); tanpa sumber (pratinjau) langsung ke Beranda.
+    val sumber = LocalSumberOnboarding.current
+    var onboardingSelesai by remember(sumber) { mutableStateOf<Boolean?>(if (sumber == null) true else null) }
+    LaunchedEffect(sumber) { sumber?.let { onboardingSelesai = it.penyimpanan.muat().onboardingSelesai } }
+    val selesai = onboardingSelesai
+    if (selesai == null) {
+        LatarBercak {}
+    } else {
+        NavHostUtama(permintaanTab, sumberBaca, if (selesai) BerandaRute else OnboardingRute)
+    }
+}
+
+@Composable
+private fun NavHostUtama(
+    permintaanTab: PermintaanTab?,
+    sumberBaca: SumberBaca?,
+    awal: Any,
+) {
     val nav = rememberNavController()
     val hazeState = rememberHazeState()
     val entri by nav.currentBackStackEntryAsState()
@@ -49,6 +78,8 @@ fun TilawaNavHost(
         Tab.entries.firstOrNull { tab ->
             entri?.destination?.hierarchy?.any { it.hasRoute(tab.rute::class) } == true
         } ?: Tab.BERANDA
+
+    val dalamOnboarding = entri?.destination?.hierarchy?.any { it.hasRoute(OnboardingRute::class) } == true
 
     // Permintaan dari luar layar (mis. tombol "Baca sekarang" di pencegat): pindah ke tab yang diminta.
     LaunchedEffect(permintaanTab) {
@@ -58,7 +89,7 @@ fun TilawaNavHost(
     Box(modifier = Modifier.fillMaxSize()) {
         NavHost(
             navController = nav,
-            startDestination = BerandaRute,
+            startDestination = awal,
             // Isi layar inilah yang "dilihat buram" oleh navbar di atasnya.
             modifier = Modifier.fillMaxSize().hazeSource(hazeState),
         ) {
@@ -75,10 +106,7 @@ fun TilawaNavHost(
             composable<MushafRute> { sumberBaca?.let { MushafScreen(it) } }
             composable<ProgresRute> { ProgresScreen() }
             composable<PilihAppRute> { PilihAppRoute(LocalPengendaliPenjaga.current) }
-            // Kerangka M7: isi layar menyusul di PR masing-masing, rutenya sudah tersedia.
-            navigation<OnboardingRute>(startDestination = OnboardingSambutanRute) {
-                composable<OnboardingSambutanRute> { LayarSementara("Selamat datang") }
-            }
+            grafOnboarding(nav, sumberBaca)
             composable<PengaturanRute> {
                 PengaturanRoute(
                     sumber = LocalSumberPengaturan.current,
@@ -95,12 +123,14 @@ fun TilawaNavHost(
         }
         // Pemberitahuan "Lencana baru" (BR-23): di tingkat navigasi, di luar layar baca.
         PengamatLencana()
-        NavbarKaca(
-            tabAktif = tabAktif,
-            hazeState = hazeState,
-            onPilih = { tab -> nav.pindahTab(tab) },
-            modifier = Modifier.align(Alignment.BottomCenter),
-        )
+        if (!dalamOnboarding) {
+            NavbarKaca(
+                tabAktif = tabAktif,
+                hazeState = hazeState,
+                onPilih = { tab -> nav.pindahTab(tab) },
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
+        }
     }
 }
 
@@ -111,5 +141,30 @@ private fun NavHostController.pindahTab(tab: Tab) {
         launchSingleTop = true
         // Posisi gulir tiap tab diingat saat kembali ke tab itu.
         restoreState = true
+    }
+}
+
+/** Lima langkah onboarding sebagai satu graf bersarang; Back di langkah pertama keluar aplikasi. */
+private fun NavGraphBuilder.grafOnboarding(
+    nav: NavHostController,
+    sumberBaca: SumberBaca?,
+) {
+    navigation<OnboardingRute>(startDestination = OnboardingSambutanRute) {
+        composable<OnboardingSambutanRute> { SambutanScreen { nav.navigate(OnboardingIzinRute) } }
+        composable<OnboardingIzinRute> {
+            IzinRoute(LocalPengendaliIzin.current) { nav.navigate(OnboardingAppRute) }
+        }
+        composable<OnboardingAppRute> { LangkahPilihApp(onLanjut = { nav.navigate(OnboardingUjiRute) }) }
+        composable<OnboardingUjiRute> {
+            UjiBacaScreen(sumberBaca = sumberBaca, onLanjut = { nav.navigate(OnboardingPersetujuanRute) })
+        }
+        composable<OnboardingPersetujuanRute> {
+            val izin = LocalPengendaliIzin.current
+            PersetujuanRoute(LocalSumberOnboarding.current) {
+                // Penjaga baru menyala setelah izin lengkap, aplikasi terpilih, dan onboarding selesai.
+                izin?.mulaiPenjaga()
+                nav.navigate(BerandaRute) { popUpTo<OnboardingRute> { inclusive = true } }
+            }
+        }
     }
 }

@@ -28,9 +28,25 @@ data object PilihAppRute
 @Serializable
 data object OnboardingRute
 
-/** Langkah pertama di dalam graf [OnboardingRute]: sambutan. Langkah lain menyusul di PR onboarding. */
+/** Langkah 1 di dalam graf [OnboardingRute]: sambutan. */
 @Serializable
 data object OnboardingSambutanRute
+
+/** Langkah 2: tiga izin penjaga dan panduan penghemat baterai. */
+@Serializable
+data object OnboardingIzinRute
+
+/** Langkah 3: pilih aplikasi yang dikunci (layar M6 dipakai ulang). */
+@Serializable
+data object OnboardingAppRute
+
+/** Langkah 4: uji baca bagian pertama (BR-15), boleh dilewati. */
+@Serializable
+data object OnboardingUjiRute
+
+/** Langkah 5: persetujuan analitik dan laporan crash, keduanya mati (BR-19). */
+@Serializable
+data object OnboardingPersetujuanRute
 
 /** Layar Pengaturan (M7). Bukan tab: dibuka dari ikon di pojok Beranda. */
 @Serializable
