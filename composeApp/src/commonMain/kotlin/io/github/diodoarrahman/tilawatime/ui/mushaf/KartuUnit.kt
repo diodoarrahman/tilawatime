@@ -20,7 +20,7 @@ import io.github.diodoarrahman.tilawatime.shared.data.mushaf.UnitBaca
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.HasilUnit
 import io.github.diodoarrahman.tilawatime.ui.theme.TilawaColors
 
-// sementara, BUKAN BR: waktu minimal verifikator "Selesai baca" sampai M5 (keputusan produk menunggu Diodo).
+// Bukan aturan main (BR): waktu minimal verifikator sementara "Selesai baca" sampai M5. Diputuskan Diodo 2026-12-18.
 const val MS_MINIMAL_PER_KATA = 500L
 const val MS_MINIMAL_TERKECIL = 10_000L
 
@@ -36,7 +36,7 @@ fun waktuMinimalMs(unit: UnitBaca): Long =
     )
 
 /**
- * Kalimat hasil ke pengguna. Teks sementara menunggu keputusan Diodo (kalimat untuk pengguna = keputusan produk).
+ * Kalimat hasil ke pengguna. Teks disetujui Diodo 2026-12-18.
  */
 fun kalimatHasil(hasil: HasilUnit): String =
     when (hasil) {
