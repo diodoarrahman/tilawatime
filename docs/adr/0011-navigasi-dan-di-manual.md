@@ -34,6 +34,7 @@ database lokal pertama. Tiga hal ini sulit dibalik begitu layar dan data mulai b
   supaya `androidApp` bisa memakainya.
 - Kode buatan Compose Resources (kelas `Res`) ada di `build/` dan tidak diperiksa ktlint. Semua kode di `src/`
   tetap diperiksa penuh. Paket kelas `Res` ditetapkan eksplisit: `io.github.diodoarrahman.tilawatime.ui.res`.
-- Test DAO belum ada: driver SQLite bawaan versi Android tidak bisa dimuat di JVM host test. Pilihan
-  penyelesaiannya menunggu keputusan Diodo.
+- Test database berjalan di emulator/HP (`androidDeviceTest`, `./gradlew :shared:connectedAndroidDeviceTest`),
+  bukan di laptop: driver SQLite bawaan versi Android tidak bisa dimuat di JVM host test. `./gradlew check`
+  belum menjalankannya; CI perlu emulator bila ingin ikut (belum diputuskan).
 - Setiap perubahan skema berikutnya wajib: naikkan versi, tulis migrasi, simpan skema baru, tulis test migrasi (L-06).

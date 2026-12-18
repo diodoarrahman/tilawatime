@@ -30,6 +30,11 @@ kotlin {
                 .toInt()
 
         withHostTest { }
+
+        // Test yang berjalan di emulator/HP sungguhan: dipakai untuk database (SQLite Android asli).
+        withDeviceTest {
+            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
     }
 
     sourceSets {
@@ -37,6 +42,13 @@ kotlin {
             implementation(libs.kotlinx.coroutines.core)
             api(libs.room3.runtime)
             implementation(libs.androidx.sqlite.bundled)
+        }
+        getByName("androidDeviceTest").dependencies {
+            implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.androidx.test.core)
+            implementation(libs.androidx.test.runner)
+            implementation(libs.androidx.test.ext.junit)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
