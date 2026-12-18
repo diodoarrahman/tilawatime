@@ -20,7 +20,7 @@ saldo, penanda, dan jeda darurat. Bila menunggu M4 selesai, dua lainnya berhenti
 - `Momen` membawa dua jam: jam dinding untuk tampilan dan pergantian hari (BR-02, BR-05, BR-08),
   jam monotonik untuk durasi (BR-12, ADR-0006). Pemanggil tidak perlu tahu jam mana yang dipakai aturan.
 - `SaldoDiMemori` (`shared/.../data/sementara`) mengisi semua antarmuka tanpa aturan main, agar M3/M6 bisa jalan
-  dan dites. Dihapus setelah implementasi M4 masuk.
+  dan dites. Dihapus setelah implementasi M4 masuk (sudah dihapus: `BukuKasSaldo` dipasang di `TilawaApplication`, 2026-12-18).
 - Mengubah kontrak = PR + persetujuan Diodo; sesi paralel mengusulkannya lewat pesan `UBAH-KONTRAK`.
 
 ## Alternatif yang ditimbang
