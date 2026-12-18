@@ -1,10 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Izin sengaja belum ada. Setiap izin baru (Usage Access, overlay, mikrofon,
-  foreground service) ditambahkan di milestone-nya dan harus sesuai ADR-0003.
+  Setiap izin baru ditambahkan di milestone-nya dan harus sesuai ADR-0003.
+  M6 menambah: Usage Access, overlay, foreground service, notifikasi, boot. Mikrofon menyusul di M5.
   Dilarang: BIND_ACCESSIBILITY_SERVICE, QUERY_ALL_PACKAGES (lihat SPEC L-05).
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Izin penjaga blokir (ADR-0003, ADR-0014). Dilarang: AccessibilityService, QUERY_ALL_PACKAGES, Device Admin. -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!--
+      Pengganti QUERY_ALL_PACKAGES (dilarang, L-05): hanya meminta "lihat aplikasi yang punya ikon peluncur"
+      dan "siapa yang menangani Pengaturan" (untuk menyaring BR-09). ADR-0003.
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+    </queries>
 
     <application
         android:name=".TilawaApplication"
@@ -14,12 +41,36 @@
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".penjaga.PenjagaService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="app_blocker_usage_monitor" />
+        </service>
+
+        <receiver
+            android:name=".penjaga.PenerimaBoot"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".penjaga.PengawasJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
     </application>
 
 </manifest>

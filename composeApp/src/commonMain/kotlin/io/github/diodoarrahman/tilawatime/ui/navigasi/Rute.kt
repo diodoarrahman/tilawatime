@@ -20,6 +20,18 @@ data object MushafRute
 @Serializable
 data object ProgresRute
 
+/** Layar pilih aplikasi yang dikunci (M6). Bukan tab: dibuka dari Beranda. */
+@Serializable
+data object PilihAppRute
+
+/**
+ * Permintaan pindah tab dari luar Compose. Dibungkus kelas supaya permintaan yang sama dua kali
+ * (mis. tekan "Baca sekarang" lagi) tetap dianggap permintaan baru.
+ */
+class PermintaanTab(
+    val tab: Tab,
+)
+
 /** Tiga tab navbar: alamat, label, dan ikonnya. */
 enum class Tab(
     val rute: Any,

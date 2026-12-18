@@ -1,0 +1,120 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "f09f386f0cf0d1b1983bb3840dea245d",
+    "entities": [
+      {
+        "tableName": "buku_kas",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `jumlahDetik` INTEGER NOT NULL, `alasan` TEXT NOT NULL, `rujukan` TEXT, `waktuDindingMs` INTEGER NOT NULL, `waktuMonotonikMs` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jumlahDetik",
+            "columnName": "jumlahDetik",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "alasan",
+            "columnName": "alasan",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rujukan",
+            "columnName": "rujukan",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "waktuDindingMs",
+            "columnName": "waktuDindingMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "waktuMonotonikMs",
+            "columnName": "waktuMonotonikMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "daftar_blokir",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`paket` TEXT NOT NULL, `label` TEXT NOT NULL, `dipilihPadaMs` INTEGER NOT NULL, PRIMARY KEY(`paket`))",
+        "fields": [
+          {
+            "fieldPath": "paket",
+            "columnName": "paket",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "label",
+            "columnName": "label",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dipilihPadaMs",
+            "columnName": "dipilihPadaMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "paket"
+          ]
+        }
+      },
+      {
+        "tableName": "kejadian_perlindungan",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `jenis` TEXT NOT NULL, `waktuDindingMs` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jenis",
+            "columnName": "jenis",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "waktuDindingMs",
+            "columnName": "waktuDindingMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f09f386f0cf0d1b1983bb3840dea245d')"
+    ]
+  }
+}

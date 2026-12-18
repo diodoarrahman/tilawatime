@@ -3,6 +3,7 @@ package io.github.diodoarrahman.tilawatime.ui.navigasi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -17,6 +18,8 @@ import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import io.github.diodoarrahman.tilawatime.ui.beranda.BerandaScreen
 import io.github.diodoarrahman.tilawatime.ui.mushaf.MushafScreen
+import io.github.diodoarrahman.tilawatime.ui.pilihapp.LocalPengendaliPenjaga
+import io.github.diodoarrahman.tilawatime.ui.pilihapp.PilihAppRoute
 import io.github.diodoarrahman.tilawatime.ui.progres.ProgresScreen
 
 /**
@@ -24,7 +27,7 @@ import io.github.diodoarrahman.tilawatime.ui.progres.ProgresScreen
  * `NavbarKaca` = tombol lift untuk berpindah antar tab.
  */
 @Composable
-fun TilawaNavHost() {
+fun TilawaNavHost(permintaanTab: PermintaanTab? = null) {
     val nav = rememberNavController()
     val hazeState = rememberHazeState()
     val entri by nav.currentBackStackEntryAsState()
@@ -33,6 +36,11 @@ fun TilawaNavHost() {
             entri?.destination?.hierarchy?.any { it.hasRoute(tab.rute::class) } == true
         } ?: Tab.BERANDA
 
+    // Permintaan dari luar layar (mis. tombol "Baca sekarang" di pencegat): pindah ke tab yang diminta.
+    LaunchedEffect(permintaanTab) {
+        permintaanTab?.let { nav.navigate(it.tab.rute) { launchSingleTop = true } }
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         NavHost(
             navController = nav,
@@ -40,9 +48,10 @@ fun TilawaNavHost() {
             // Isi layar inilah yang "dilihat buram" oleh navbar di atasnya.
             modifier = Modifier.fillMaxSize().hazeSource(hazeState),
         ) {
-            composable<BerandaRute> { BerandaScreen() }
+            composable<BerandaRute> { BerandaScreen(onKelolaAplikasi = { nav.navigate(PilihAppRute) }) }
             composable<MushafRute> { MushafScreen() }
             composable<ProgresRute> { ProgresScreen() }
+            composable<PilihAppRute> { PilihAppRoute(LocalPengendaliPenjaga.current) }
         }
         NavbarKaca(
             tabAktif = tabAktif,

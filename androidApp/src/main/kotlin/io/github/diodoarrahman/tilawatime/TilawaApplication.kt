@@ -1,8 +1,15 @@
 package io.github.diodoarrahman.tilawatime
 
 import android.app.Application
+import io.github.diodoarrahman.tilawatime.penjaga.JamAndroid
+import io.github.diodoarrahman.tilawatime.penjaga.JedaAktif
 import io.github.diodoarrahman.tilawatime.shared.data.db.TilawaDatabase
 import io.github.diodoarrahman.tilawatime.shared.data.db.buatDatabase
+import io.github.diodoarrahman.tilawatime.shared.data.sementara.SaldoDiMemori
+import io.github.diodoarrahman.tilawatime.shared.domain.saldo.Jam
+import io.github.diodoarrahman.tilawatime.shared.domain.saldo.JedaDarurat
+import io.github.diodoarrahman.tilawatime.shared.domain.saldo.PencatatSaldo
+import io.github.diodoarrahman.tilawatime.shared.domain.saldo.SumberSaldo
 
 /**
  * Pintu masuk proses aplikasi, dan satu-satunya tempat yang membuat objek penting lalu membagikannya
@@ -11,4 +18,16 @@ import io.github.diodoarrahman.tilawatime.shared.data.db.buatDatabase
 class TilawaApplication : Application() {
     /** Dibuat saat pertama dipakai (lazy), jadi tidak memperlambat aplikasi saat dibuka. */
     val database: TilawaDatabase by lazy { buatDatabase(this) }
+
+    val jam: Jam = JamAndroid
+
+    // SEMENTARA (ADR-0012): satu objek di memori mengisi semua kontrak saldo sampai implementasi M4 masuk.
+    // Satu-satunya tempat yang perlu diganti; layar dan penjaga hanya melihat antarmukanya.
+    private val saldoSementara by lazy { SaldoDiMemori() }
+    val pencatatSaldo: PencatatSaldo get() = saldoSementara
+    val sumberSaldo: SumberSaldo get() = saldoSementara
+    val jedaDarurat: JedaDarurat get() = saldoSementara
+
+    /** Aplikasi yang sedang dalam jeda darurat 5 menit (BR-08); hidup selama proses. */
+    val jedaAktif = JedaAktif()
 }
