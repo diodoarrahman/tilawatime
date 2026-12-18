@@ -25,6 +25,7 @@ Istilah teknis yang sering muncul di repo ini, dengan bahasa sehari-hari.
 | Inference | Memakai model AI yang sudah jadi untuk menebak | Koki memasak dari resep jadi |
 | KMP | Kotlin Multiplatform, satu kode Kotlin untuk Android dan iOS | Satu resep, dua dapur |
 | Koin | Penyambung bagian aplikasi (*dependency injection*) | Resepsionis yang mengantar tamu ke ruangan tepat |
+| Kontrak / antarmuka | Daftar fungsi yang harus ada, tanpa isinya; pemakai dan pengisi bekerja terpisah | Bentuk colokan listrik |
 | KSP | Mesin yang menulis kode membosankan (mis. milik Room) saat build | Mesin fotokopi |
 | ktlint | Pemeriksa dan perapi gaya penulisan kode | Aturan ejaan |
 | Migrasi | Langkah mengubah struktur database tanpa menghilangkan isinya | Pindah rumah tanpa membuang barang |

@@ -4,7 +4,32 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 
 | ID | Judul | Keparahan | Status |
 |---|---|---|---|
-| - | Belum ada temuan | - | - |
+| F-001 | BR-08 tidak menyebut lama jeda darurat berlaku | sedang | needs-human |
+| F-002 | BR-05 (24 jam) vs BR-12 (jam monotonik) melintasi restart HP | sedang | needs-human |
+| F-003 | Halaman 1-2 mushaf Madinah tidak 15 baris penuh | sedang | needs-human |
+
+## F-001: BR-08 tidak menyebut lama jeda darurat berlaku
+- Keparahan: sedang
+- Status: needs-human
+- Aturan terkait: BR-08
+- Reproduksi: hitung mundur selesai, jeda aktif. Berapa lama aplikasi terbuka? Sekali buka, 5 menit, atau sampai ditutup?
+- Kriteria selesai: SPEC menyebut durasi jeda; `JedaDarurat` M4 dan M6 memakainya, dengan test.
+
+## F-002: BR-05 (24 jam) vs BR-12 (jam monotonik) melintasi restart HP
+- Keparahan: sedang
+- Status: needs-human
+- Aturan terkait: BR-05, BR-12, ADR-0006
+- Reproduksi: unit selesai pukul 08.00, HP restart, `elapsedRealtime` kembali ke 0. Jarak 24 jam setelah restart
+  hanya bisa diukur dengan jam dinding, yang bisa diubah pengguna.
+- Kriteria selesai: SPEC menetapkan aturan (mis. jam dinding hanya untuk BR-05 melintasi restart); test BR05 mencakupnya.
+
+## F-003: Halaman 1-2 mushaf Madinah tidak 15 baris penuh
+- Keparahan: sedang
+- Status: needs-human
+- Aturan terkait: BR-01, ADR-0009
+- Reproduksi: Al-Fatihah (hal. 1) dan awal Al-Baqarah (hal. 2) memuat kurang dari 15 baris, jadi
+  "1 unit = 5 baris = 1/3 halaman" tidak pas di dua halaman itu.
+- Kriteria selesai: SPEC/ADR menetapkan pembagian unit untuk hal. 1-2; data M3 dan `IdUnit` mengikutinya.
 
 <!--
 Salin blok ini untuk temuan baru:
