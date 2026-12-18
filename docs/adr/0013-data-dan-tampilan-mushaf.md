@@ -14,7 +14,7 @@ dan tidak bergantung pada data letak baris cetakan.
    (`marks=true`), tanda sajdah (`sajdah=true`), dan tanda rub' hizb (`rub=true`); alamat lengkap ada di
    `scripts/mushaf/ambil_sumber.py`. Unduhan pertama tanpa opsi itu tidak memuat tanda tersebut, jadi diganti.
    Disalin skrip apa adanya; tidak ada teks yang diketik atau diubah. Tanda berdiri sendiri (dipisah spasi dari
-   kata): U+06D6 صلى, U+06D7 قلى, U+06D8 م, U+06D9 لا, U+06DA ج, U+06DB tiga titik, sajdah U+06E9 (15 tempat),
+   kata): U+06D6 صلى, U+06D7 قلى, U+06D8 م, U+06D9 لا, U+06DA ج, U+06DB tiga titik, U+06DC sin (sakta, 7 tempat), sajdah U+06E9 (15 tempat),
    rub' hizb U+06DE (199 tempat). Tanda kecil Qur'ani (mis. U+06DF, U+06E5, U+06E6) menempel di dalam kata. Tatweel (U+0640) ada di 812 tempat dan dibiarkan.
 2. **Font**: Amiri Quran 1.003, `AmiriQuran-Regular.ttf` (136.920 bita, SHA-256 `e2a47644...829455c`), satu berkas
    untuk semua halaman, dipakai tanpa diubah dan tanpa subset. Diambil dari repo Google Fonts pada commit

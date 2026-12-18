@@ -21,7 +21,8 @@ FOLDER = Path(__file__).resolve().parent
 SUMBER = FOLDER / "sumber"
 CHECKSUM = FOLDER / "sumber.sha256.json"
 
-# Nama berkas lokal -> alamat unduh. Teks: Tanzil Uthmani 1.1 dengan opsi tanda waqaf (marks), tanda sajdah (sajdah), dan rub' hizb (rub).
+# Nama berkas lokal -> alamat unduh.
+# Teks: Tanzil Uthmani 1.1 dengan opsi tanda waqaf (marks), sajdah (sajdah), dan rub' hizb (rub).
 # Font: Amiri Quran 1.003 dari repo Google Fonts, dikunci ke satu commit supaya tidak bergeser.
 COMMIT_FONT = "2e4388d444fb67f7e20cc75a72d1f3addfd18d31"
 ALAMAT_FONT = f"https://raw.githubusercontent.com/google/fonts/{COMMIT_FONT}/ofl/amiriquran"

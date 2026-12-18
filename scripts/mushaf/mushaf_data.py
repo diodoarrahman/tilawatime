@@ -32,6 +32,7 @@ TANDA = {
     "\u06d9": "waqaf lam-alif (لا)",
     "\u06da": "waqaf jim (ج)",
     "\u06db": "waqaf tiga titik",
+    "\u06dc": "waqaf sin (sakta)",
     "\u06de": "rub' hizb",
     "\u06e9": "sajdah",
 }
