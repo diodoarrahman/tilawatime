@@ -4,7 +4,7 @@ Panduan untuk Claude Code (dan manusia) yang bekerja di repo ini. Baca sampai ha
 
 ## Proyek
 TilawaTime: aplikasi Android yang mengunci aplikasi distraksi sampai pengguna membaca Al-Qur'an.
-Setiap 5 baris mushaf yang terverifikasi lewat suara memberi menit waktu layar. Semua berjalan di HP,
+Setiap bagian mushaf (sepertiga halaman) yang terverifikasi lewat suara memberi menit waktu layar. Semua berjalan di HP,
 tanpa server, tanpa akun. Pemilik dan satu-satunya developer: Diodo (`@diodoarrahman`).
 
 ## Sumber kebenaran (urutkan bila bertentangan)
