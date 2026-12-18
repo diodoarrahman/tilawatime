@@ -1,12 +1,11 @@
 package io.github.diodoarrahman.tilawatime.penjaga
 
+import io.github.diodoarrahman.tilawatime.shared.domain.aturan.perluPeringatan
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.Momen
+import io.github.diodoarrahman.tilawatime.shared.domain.saldo.Saldo
 
 /** Selang pencatatan pemakaian ke buku kas selama aplikasi diblokir tampil (BR-07; ADR-0006 menyarankan 5-10 detik). */
 const val SELANG_CATAT_MS = 5_000L
-
-/** Peringatan muncul saat saldo tersisa segini (BR-07: 1 menit). */
-const val AMBANG_PERINGATAN_DETIK = 60L
 
 private const val MS_PER_DETIK = 1_000L
 
@@ -54,7 +53,9 @@ class MesinPenjaga {
     private var paketAktif: String? = null
     private var mulaiPotongan: Momen? = null
     private var pencegatUntuk: String? = null
-    private var sudahPeringatan = false
+
+    // Saldo pada putaran sebelumnya; peringatan BR-07 muncul saat saldo MELEWATI ambang (aturan M4: perluPeringatan).
+    private var saldoSebelumnya = Long.MAX_VALUE
 
     fun tik(masukan: MasukanPenjaga): List<AksiPenjaga> {
         val sasaran = masukan.paketTampil?.takeIf { it in masukan.diblokir && it !in masukan.dalamJeda }
@@ -134,14 +135,9 @@ class MesinPenjaga {
             emptyList()
         }
 
-    private fun peringatanBila(saldoSisa: Long): List<AksiPenjaga> =
-        if (saldoSisa > AMBANG_PERINGATAN_DETIK) {
-            sudahPeringatan = false
-            emptyList()
-        } else if (!sudahPeringatan) {
-            sudahPeringatan = true
-            listOf(AksiPenjaga.Peringatkan)
-        } else {
-            emptyList()
-        }
+    private fun peringatanBila(saldoSisa: Long): List<AksiPenjaga> {
+        val perlu = perluPeringatan(Saldo(saldoSebelumnya), Saldo(saldoSisa))
+        saldoSebelumnya = saldoSisa
+        return if (perlu) listOf(AksiPenjaga.Peringatkan) else emptyList()
+    }
 }
