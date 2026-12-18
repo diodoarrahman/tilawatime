@@ -48,7 +48,7 @@ Font: **Outfit** (OFL, boleh dibundel), satu keluarga untuk semua teks Latin. Wa
 
 | Gaya | Ketebalan | Ukuran / tinggi baris | Contoh |
 |---|---|---|---|
-| Judul besar | Light 300 + SemiBold 600 dicampur | 32-40 / 38-46 | "Siap baca **5 baris** hari ini?" |
+| Judul besar | Light 300 + SemiBold 600 dicampur | 32-40 / 38-46 | "Siap baca **1 bagian** hari ini?" |
 | Angka besar | SemiBold 600 | 52-60 | "40 menit", "1:16" |
 | Judul kartu | SemiBold 600 | 16-26 | "Al-Baqarah" |
 | Isi | Regular 400 | 15-16 / 22-24 | paragraf |
