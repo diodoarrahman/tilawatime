@@ -53,7 +53,7 @@ fun TilawaNavHost(
             modifier = Modifier.fillMaxSize().hazeSource(hazeState),
         ) {
             composable<BerandaRute> { BerandaScreen(onKelolaAplikasi = { nav.navigate(PilihAppRute) }) }
-            composable<MushafRute> { sumberBaca?.let { MushafScreen(it) } ?: MushafScreen() }
+            composable<MushafRute> { sumberBaca?.let { MushafScreen(it) } }
             composable<ProgresRute> { ProgresScreen() }
             composable<PilihAppRute> { PilihAppRoute(LocalPengendaliPenjaga.current) }
         }

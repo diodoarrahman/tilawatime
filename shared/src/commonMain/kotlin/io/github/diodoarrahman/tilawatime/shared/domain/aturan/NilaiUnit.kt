@@ -6,9 +6,6 @@ import kotlin.jvm.JvmInline
 /** Detik dalam satu menit. */
 const val DETIK_PER_MENIT = 60L
 
-/** Baris dalam satu unit (BR-01). */
-const val BARIS_PER_UNIT = 5
-
 /** Menit per unit bawaan (BR-01). */
 const val MENIT_PER_UNIT_BAWAAN = 10
 

@@ -53,10 +53,10 @@ private const val SUDUT_HALAMAN_DP = 20
 
 /**
  * Tab Mushaf: halaman mushaf offline, terbuka di unit penanda tilawah, dengan zoom dan daftar surat/juz.
- * [sumber] = kontrak saldo (ADR-0012); bawaannya `SaldoDiMemori` sampai M4 mengisi kontrak.
+ * [sumber] = kontrak saldo (ADR-0012), diberikan aplikasi dari `TilawaApplication`.
  */
 @Composable
-fun MushafScreen(sumber: SumberBaca = SumberBacaSementara.nilai) {
+fun MushafScreen(sumber: SumberBaca) {
     LatarBercak {
         when (val status = rememberStatusMuatan()) {
             StatusMuatan.Memuat -> PesanTengah("Memuat mushaf…")
