@@ -10,6 +10,8 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 | F-004 | BR-13: aplikasi klon mungkin tidak terlihat di Usage Access | tinggi | menunggu uji HP |
 | F-005 | BR-09 tidak menyebut aplikasi peluncur (launcher/home) | sedang | fixed-pending-audit |
 | F-006 | BR-14 "dalam 1 menit" tidak tercapai untuk layanan yang dibunuh sistem | sedang | fixed-pending-audit |
+| F-007 | Tombol "Selesai baca" hanyalah verifikator sementara | sedang | open |
+| F-008 | Atribusi Tanzil dan Amiri Quran belum tampil di aplikasi | tinggi | open |
 | F-009 | Pengaturan menit per unit (BR-02) belum punya penyimpanan | rendah | open |
 | F-010 | Khatam: penanda tilawah setelah unit terakhir belum didefinisikan | sedang | needs-human |
 
@@ -76,6 +78,20 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
   pengguna membuka aplikasi.
 - Kriteria selesai: Diodo menerima batas ini (usul: ubah BR-14 menjadi "izin dicabut: 1 menit; layanan mati: secepatnya,
   maksimal ±15 menit") atau memilih jalan lain (mis. alarm tiap menit, lebih boros baterai).
+
+## F-007: Tombol "Selesai baca" hanyalah verifikator sementara
+- Keparahan: sedang
+- Status: open
+- Aturan terkait: BR-04, BR-06, ADR-0005
+- Reproduksi: buka tab Mushaf, tunggu hitung mundur, tekan "Selesai baca": unit dicatat selesai tanpa ada bacaan yang diverifikasi.
+- Kriteria selesai: M5 mengganti tombol dengan verifikasi suara; `TODO(M5)` di `KartuUnit.kt` dan `waktuMinimalMs` dihapus.
+
+## F-008: Atribusi Tanzil dan Amiri Quran belum tampil di aplikasi
+- Keparahan: tinggi (syarat sumber, perlu sebelum rilis)
+- Status: open
+- Aturan terkait: BR-20, ADR-0013
+- Reproduksi: `NOTICE.txt` dan `OFL-AmiriQuran.txt` sudah ada di bundel (`files/mushaf/`), tetapi belum ada layar Tentang yang menampilkannya, jadi sumber dan tautan tanzil.net belum terlihat pengguna.
+- Kriteria selesai: layar Tentang (M7) menampilkan isi `NOTICE.txt` + tautan sumber; test memeriksa isinya muncul.
 
 ## F-009: Pengaturan menit per unit (BR-02) belum punya penyimpanan
 - Keparahan: rendah

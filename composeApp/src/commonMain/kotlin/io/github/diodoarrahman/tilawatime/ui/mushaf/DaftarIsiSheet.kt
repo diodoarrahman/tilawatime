@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -37,8 +38,23 @@ fun DaftarIsiSheet(
     ModalBottomSheet(onDismissRequest = onTutup, containerColor = TilawaColors.Mist) {
         Column(modifier = Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = !tampilJuz, onClick = { tampilJuz = false }, label = { Text("Surat") })
-                FilterChip(selected = tampilJuz, onClick = { tampilJuz = true }, label = { Text("Juz") })
+                val warna =
+                    FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = TilawaColors.MossPale,
+                        selectedLabelColor = TilawaColors.ForestDeep,
+                    )
+                FilterChip(
+                    selected = !tampilJuz,
+                    onClick = { tampilJuz = false },
+                    label = { Text("Surat") },
+                    colors = warna,
+                )
+                FilterChip(
+                    selected = tampilJuz,
+                    onClick = { tampilJuz = true },
+                    label = { Text("Juz") },
+                    colors = warna,
+                )
             }
             LazyColumn(modifier = Modifier.heightIn(max = TINGGI_DAFTAR_MAKS_DP.dp)) {
                 if (tampilJuz) {

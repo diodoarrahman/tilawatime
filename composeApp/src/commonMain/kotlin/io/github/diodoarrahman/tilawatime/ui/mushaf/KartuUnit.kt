@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -93,7 +94,17 @@ fun KartuUnit(
             )
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-            Button(onClick = onSelesai, enabled = aktif) {
+            Button(
+                onClick = onSelesai,
+                enabled = aktif,
+                colors =
+                    ButtonDefaults.buttonColors(
+                        containerColor = TilawaColors.Lemon,
+                        contentColor = TilawaColors.ForestDeep,
+                        disabledContainerColor = TilawaColors.Moss,
+                        disabledContentColor = TilawaColors.Leaf,
+                    ),
+            ) {
                 Text(if (aktif) "Selesai baca" else "Baca dulu · ${(sisaMs + MS_PER_DETIK - 1) / MS_PER_DETIK} dtk")
             }
         }

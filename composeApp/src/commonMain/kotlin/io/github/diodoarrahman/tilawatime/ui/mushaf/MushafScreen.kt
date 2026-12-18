@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
@@ -106,7 +107,7 @@ private fun LayarBaca(
                     Modifier
                         .align(
                             Alignment.BottomCenter,
-                        ).padding(start = 16.dp, end = 16.dp, bottom = RUANG_NAVBAR_DP.dp),
+                        ).padding(start = 16.dp, end = 16.dp, bottom = (RUANG_NAVBAR_DP + 12).dp),
             )
         }
     }
@@ -147,7 +148,7 @@ private fun BarAtas(
             .surat
     val juz = muatan.daftarIsi.juz.count { (muatan.daftarUnit.unitDiAyat(it.surat, it.ayat)?.halaman ?: 1) <= halaman }
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 12.dp),
+        modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(start = 20.dp, end = 8.dp, top = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
