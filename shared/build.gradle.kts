@@ -49,6 +49,7 @@ kotlin {
             implementation(libs.androidx.test.core)
             implementation(libs.androidx.test.runner)
             implementation(libs.androidx.test.ext.junit)
+            implementation(libs.room3.testing)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
