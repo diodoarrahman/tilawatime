@@ -1,6 +1,7 @@
 package io.github.diodoarrahman.tilawatime.ui.mushaf
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -190,6 +191,7 @@ private fun HalamanPager(
                     .zoomCubit(skala, onSkala)
                     .padding(horizontal = 12.dp, vertical = 12.dp)
                     .background(TilawaColors.Cream.copy(alpha = 0.8f), RoundedCornerShape(SUDUT_HALAMAN_DP.dp))
+                    .border(1.dp, TilawaColors.Sage.copy(alpha = 0.5f), RoundedCornerShape(SUDUT_HALAMAN_DP.dp))
                     .padding(vertical = 16.dp)
                     .padding(bottom = (RUANG_NAVBAR_DP + 90).dp),
         ) {
@@ -198,6 +200,7 @@ private fun HalamanPager(
                 halaman = halaman,
                 unitAktif = unitPenanda?.takeIf { it.halaman == halaman.nomor },
                 skala = skala,
+                namaSurat = { muatan.daftarIsi.surat[it - 1].nama },
             )
             Text(
                 "${halaman.nomor}",

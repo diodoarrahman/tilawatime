@@ -54,4 +54,37 @@ class PenyusunHalamanTest {
         assertEquals(1, baris.size)
         assertTrue(!baris[0].kepalaSurat)
     }
+
+    @Test
+    fun kataTerakhirTiapAyatMembawaNomorAyatTanpaMengubahTeks() {
+        val halaman = halamanTiruan(3, 2, surat = 3, nomorAwal = 5)
+        val tampil = penyusun.susun(halaman, 1000f, lebarHuruf).flatMap { it.kata }
+        assertEquals(listOf(null, null, 5, null, 6), tampil.map { it.akhirAyat })
+        assertEquals(kataAsli(halaman), tampil.map { it.teks })
+    }
+
+    @Test
+    fun penandaAyatMemakaiLebarSehinggaBarisLebihCepatPenuhTapiKataUtuh() {
+        val halaman = halamanTiruan(6, surat = 3, nomorAwal = 5)
+        val dengan = PenyusunLebarLayar(jarakKata = 1f, lebarPenandaAyat = 4f)
+        val polos = penyusun.susun(halaman, 20f, lebarHuruf).size
+        val bertanda = dengan.susun(halaman, 20f, lebarHuruf)
+        assertTrue(bertanda.size >= polos)
+        assertEquals(kataAsli(halaman), bertanda.flatMap { it.kata }.map { it.teks })
+    }
+
+    @Test
+    fun setiapSuratMulaiDiBarisBaruDenganTandaAwalSurat() {
+        val halaman = Halaman(1, listOf(ayatTiruan(3, 7, 2), ayatTiruan(9, 1, 3), ayatTiruan(9, 2, 2)))
+        val baris = penyusun.susun(halaman, 1000f, lebarHuruf)
+        assertEquals(listOf<Int?>(null, 9), baris.map { it.awalSurat })
+    }
+
+    @Test
+    fun suratDenganBasmalahMenaruhTandaAwalSuratDiBarisKepala() {
+        val halaman = Halaman(1, listOf(ayatTiruan(2, 1, 6)))
+        val baris = penyusun.susun(halaman, 1000f, lebarHuruf)
+        assertEquals(2, baris[0].awalSurat)
+        assertEquals(null, baris[1].awalSurat)
+    }
 }
