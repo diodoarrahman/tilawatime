@@ -13,6 +13,14 @@ ktlintPlugin = "15.0.1"
 ktlint = "1.8.0"
 detekt = "1.23.8"
 kover = "0.9.11"
+# M2: navigasi, serialisasi, efek kaca (Haze), dan database Room 3 (ADR-0007).
+navigation-compose = "2.10.0"
+kotlinx-serialization = "1.13.0"
+haze = "2.3.0"
+room3 = "3.0.3"
+androidx-sqlite = "2.6.2"
+# KSP = mesin pembuat kode yang dipakai Room saat build. Nomornya terlepas dari versi Kotlin.
+ksp = "2.3.16"
 
 # Compose 1.13 butuh compileSdk 37.1. compileSdk hanya menentukan API yang boleh dipakai,
 # bukan perilaku aplikasi di HP (itu targetSdk).
@@ -28,6 +36,13 @@ androidx-lifecycle-runtime-compose = { module = "org.jetbrains.androidx.lifecycl
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigation-compose" }
+kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
+haze = { module = "dev.chrisbanes.haze:haze", version.ref = "haze" }
+haze-blur = { module = "dev.chrisbanes.haze:haze-blur", version.ref = "haze" }
+room3-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room3" }
+room3-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room3" }
+androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "androidx-sqlite" }
 
 [plugins]
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
@@ -38,3 +53,6 @@ compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-m
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintPlugin" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+room3 = { id = "androidx.room3", version.ref = "room3" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
