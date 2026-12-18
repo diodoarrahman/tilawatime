@@ -15,7 +15,7 @@ object TeksNotifikasi {
     const val TETAP_JUDUL = "TilawaTime menjaga waktu layarmu"
     const val TETAP_ISI = "Aplikasi yang kamu kunci akan tertutup saat waktu layar habis."
     const val SATU_MENIT_JUDUL = "Waktu layar tinggal 1 menit"
-    const val SATU_MENIT_ISI = "Baca 5 baris untuk menambah waktu."
+    const val SATU_MENIT_ISI = "Baca 1 bagian untuk menambah waktu."
     const val NONAKTIF_JUDUL = "Perlindungan nonaktif"
     const val NONAKTIF_ISI = "Penjaga TilawaTime berhenti atau izinnya dicabut. Ketuk untuk memperbaikinya."
 }

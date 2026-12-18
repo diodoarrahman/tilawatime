@@ -7,6 +7,7 @@ Istilah teknis yang sering muncul di repo ini, dengan bahasa sehari-hari.
 | ADR | Catatan satu keputusan teknis beserta alasannya | Notulen rapat |
 | Append-only | Data hanya boleh ditambah, tidak diubah/dihapus | Buku tabungan bank |
 | ASR | *Automatic Speech Recognition*, mengubah suara jadi teks | Juru ketik yang mendengar |
+| Bagian | Nama unit di layar pengguna: sepertiga halaman mushaf menurut jumlah kata, selalu berakhir di akhir ayat (BR-01) | Satu bab pendek dalam buku |
 | CI | Robot yang otomatis build + test setiap push/PR | Satpam yang memeriksa setiap paket masuk |
 | Clean Architecture | Kode dibagi lapis (tampilan, aturan, data); lapis aturan tidak tahu soal layar | Dapur restoran terpisah dari ruang makan |
 | Compose | Cara membuat layar dengan fungsi Kotlin | Lego: layar disusun dari balok kecil |

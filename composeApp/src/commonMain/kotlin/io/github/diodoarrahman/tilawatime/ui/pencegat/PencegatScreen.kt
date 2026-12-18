@@ -41,7 +41,7 @@ private const val MS_PER_DETIK = 1_000L
  */
 object TeksPencegat {
     const val JUDUL = "Waktu layar habis"
-    const val KETERANGAN = "Baca 5 baris Al-Qur'an untuk membuka %s lagi."
+    const val KETERANGAN = "Baca 1 bagian Al-Qur'an untuk membuka %s lagi."
     const val BACA = "Baca sekarang"
     const val JEDA = "Jeda darurat"
     const val MENUNGGU = "Jeda darurat aktif dalam %d detik"

@@ -1,7 +1,7 @@
 # TilawaTime
 
 **Baca dulu, baru main.** Aplikasi Android yang mengunci aplikasi distraksi (media sosial, game) sampai kamu
-membaca Al-Qur'an. Setiap 5 baris mushaf yang terverifikasi lewat suara memberi menit waktu layar.
+membaca Al-Qur'an. Setiap bagian mushaf (sepertiga halaman) yang terverifikasi lewat suara memberi menit waktu layar.
 
 > Status: **M0, persiapan.** Fondasi repo dan uji mini model pengenal bacaan. Belum ada aplikasi yang bisa dipakai.
 
