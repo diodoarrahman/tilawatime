@@ -1,6 +1,7 @@
 package io.github.diodoarrahman.tilawatime.verifikasi
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.view.ViewGroup
 import android.widget.Button
@@ -54,11 +55,17 @@ class LayarUjiKecepatan : Activity() {
                     }.start()
                 }
             }
+        val tombolBagikan =
+            Button(this).apply {
+                text = "Bagikan catatan skor (CSV)"
+                setOnClickListener { bagikanCatatan() }
+            }
         val isi =
             LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(PADDING_LAYAR, PADDING_LAYAR, PADDING_LAYAR, PADDING_LAYAR)
                 addView(tombol)
+                addView(tombolBagikan)
                 addView(keluaran)
             }
         setContentView(
@@ -108,6 +115,16 @@ class LayarUjiKecepatan : Activity() {
             val nada = sin(DUA_PI * NADA_DASAR_HZ * t) + sin(DUA_PI * NADA_ATAS_HZ * t)
             (AMPLITUDO_NADA * nada).toFloat() + (acak.nextFloat() - TENGAH_DERAU) * AMPLITUDO_DERAU
         }
+    }
+
+    /** Membagikan catatan skor sebagai teks CSV lewat share sheet. Hanya angka, tanpa audio (L-03). */
+    private fun bagikanCatatan() {
+        val kirim =
+            Intent(Intent.ACTION_SEND)
+                .setType("text/csv")
+                .putExtra(Intent.EXTRA_SUBJECT, "Catatan skor verifikasi TilawaTime")
+                .putExtra(Intent.EXTRA_TEXT, CatatanDebug.memori.keCsv())
+        startActivity(Intent.createChooser(kirim, "Bagikan catatan skor"))
     }
 
     private fun ms(nano: Long): Long = (nano / NANO_PER_MILI).toLong()

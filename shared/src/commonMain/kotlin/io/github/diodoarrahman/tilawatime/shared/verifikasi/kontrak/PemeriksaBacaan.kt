@@ -31,6 +31,9 @@ enum class Kesiapan {
 enum class MasalahPeriksa {
     SUARA_TIDAK_TERDENGAR,
     MESIN_GAGAL,
+
+    /** Mikrofon tidak bisa dibuka: dipakai aplikasi lain, izin dicabut saat merekam, atau mikrofon rusak. */
+    MIKROFON_TIDAK_TERSEDIA,
 }
 
 /**

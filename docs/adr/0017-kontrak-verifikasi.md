@@ -21,6 +21,7 @@ Paket `shared/.../verifikasi/kontrak/`:
 - `Pencocok` (`fun interface`): fungsi murni yang menerima semua teks yang sudah didengar dan mengembalikan `HasilCocok`
   (ayat terverifikasi + lulus BR-04). Dipisah dari pemeriksa supaya aturan pencocokan bisa dites tanpa audio dan tanpa HP.
 - `Kesiapan.TIDAK_DIDUKUNG` berarti layar menawarkan mode tanpa suara (BR-10); `BUTUH_IZIN_MIKROFON` berarti layar meminta izin.
+- `MasalahPeriksa` memuat tiga kendala: `SUARA_TIDAK_TERDENGAR`, `MESIN_GAGAL`, dan `MIKROFON_TIDAK_TERSEDIA` (ditambah di PR 5: mikrofon dipakai aplikasi lain atau izin dicabut saat merekam). Layar memakai `when` yang menangani semuanya.
 - Perubahan kontrak = PR + persetujuan Diodo; sesi paralel mengusulkannya lewat pesan `UBAH-KONTRAK`.
 
 ## Alternatif yang ditimbang
