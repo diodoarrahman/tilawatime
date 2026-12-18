@@ -6,7 +6,7 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 |---|---|---|---|
 | F-001 | BR-08 tidak menyebut lama jeda darurat berlaku | sedang | fixed-pending-audit |
 | F-002 | BR-05 (24 jam) vs BR-12 (jam monotonik) melintasi restart HP | sedang | fixed-pending-audit |
-| F-003 | Halaman 1-2 mushaf Madinah tidak 15 baris penuh | sedang | needs-human |
+| F-003 | Halaman 1-2 mushaf Madinah tidak 15 baris penuh | sedang | tidak berlaku (ADR-0013) |
 | F-004 | BR-13: aplikasi klon mungkin tidak terlihat di Usage Access | tinggi | menunggu uji HP |
 | F-005 | BR-09 tidak menyebut aplikasi peluncur (launcher/home) | sedang | fixed-pending-audit |
 | F-006 | BR-14 "dalam 1 menit" tidak tercapai untuk layanan yang dibunuh sistem | sedang | fixed-pending-audit |
@@ -33,7 +33,7 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 
 ## F-003: Halaman 1-2 mushaf Madinah tidak 15 baris penuh
 - Keparahan: sedang
-- Status: needs-human
+- Status: tidak berlaku. Unit tidak lagi berbasis baris (ADR-0013, BR-01 baru); tiap halaman dibagi menurut jumlah kata.
 - Aturan terkait: BR-01, ADR-0009
 - Reproduksi: Al-Fatihah (hal. 1) dan awal Al-Baqarah (hal. 2) memuat kurang dari 15 baris, jadi
   "1 unit = 5 baris = 1/3 halaman" tidak pas di dua halaman itu.
