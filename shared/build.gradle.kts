@@ -4,6 +4,8 @@ plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kmp.library)
     alias(libs.plugins.kover)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.room3)
 }
 
 kotlin {
@@ -33,10 +35,22 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(libs.kotlinx.coroutines.core)
+            api(libs.room3.runtime)
+            implementation(libs.androidx.sqlite.bundled)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
             implementation(libs.kotlinx.coroutines.test)
         }
     }
+}
+
+// Skema database diekspor sebagai JSON dan ikut di-commit (ADR-0007): dasar test migrasi.
+room3 {
+    schemaDirectory("$projectDir/schemas")
+}
+
+dependencies {
+    // KSP = mesin fotokopi: menulis kode Room yang membosankan saat build.
+    add("kspAndroid", libs.room3.compiler)
 }
