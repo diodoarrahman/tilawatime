@@ -13,10 +13,12 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import io.github.diodoarrahman.tilawatime.ui.beranda.BerandaScreen
+import io.github.diodoarrahman.tilawatime.ui.komponen.LayarSementara
 import io.github.diodoarrahman.tilawatime.ui.mushaf.MushafScreen
 import io.github.diodoarrahman.tilawatime.ui.mushaf.SumberBaca
 import io.github.diodoarrahman.tilawatime.ui.pilihapp.LocalPengendaliPenjaga
@@ -52,10 +54,22 @@ fun TilawaNavHost(
             // Isi layar inilah yang "dilihat buram" oleh navbar di atasnya.
             modifier = Modifier.fillMaxSize().hazeSource(hazeState),
         ) {
-            composable<BerandaRute> { BerandaScreen(onKelolaAplikasi = { nav.navigate(PilihAppRute) }) }
+            composable<BerandaRute> {
+                BerandaScreen(
+                    onKelolaAplikasi = { nav.navigate(PilihAppRute) },
+                    onBukaPengaturan = { nav.navigate(PengaturanRute) },
+                )
+            }
             composable<MushafRute> { sumberBaca?.let { MushafScreen(it) } }
             composable<ProgresRute> { ProgresScreen() }
             composable<PilihAppRute> { PilihAppRoute(LocalPengendaliPenjaga.current) }
+            // Kerangka M7: isi layar menyusul di PR masing-masing, rutenya sudah tersedia.
+            navigation<OnboardingRute>(startDestination = OnboardingSambutanRute) {
+                composable<OnboardingSambutanRute> { LayarSementara("Selamat datang") }
+            }
+            composable<PengaturanRute> { LayarSementara("Pengaturan") }
+            composable<TentangRute> { LayarSementara("Tentang") }
+            composable<TanpaSuaraRute> { LayarSementara("Tanpa suara") }
         }
         NavbarKaca(
             tabAktif = tabAktif,
