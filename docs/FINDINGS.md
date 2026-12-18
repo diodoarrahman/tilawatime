@@ -12,7 +12,7 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 | F-006 | BR-14 "dalam 1 menit" tidak tercapai untuk layanan yang dibunuh sistem | sedang | fixed-pending-audit |
 | F-007 | Tombol "Selesai baca" hanyalah verifikator sementara | sedang | open |
 | F-008 | Atribusi Tanzil dan Amiri Quran belum tampil di aplikasi | tinggi | open |
-| F-009 | Pengaturan menit per unit (BR-02) belum punya penyimpanan | rendah | open |
+| F-009 | Pengaturan menit per unit (BR-02) belum punya penyimpanan | rendah | fixed-pending-audit |
 | F-010 | Khatam: penanda tilawah setelah unit terakhir belum didefinisikan | sedang | fixed-pending-audit |
 | F-011 | Tanda waqaf di data Tanzil tidak sama dengan mushaf cetak | sedang | diterima (batas v1) |
 | F-012 | Teks arti tanda waqaf (tooltip dan legenda) masih sementara | sedang | disetujui; tinjauan ustadz |
@@ -97,7 +97,7 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 
 ## F-009: Pengaturan menit per unit (BR-02) belum punya penyimpanan
 - Keparahan: rendah
-- Status: open
+- Status: fixed-pending-audit (penyimpanan Room v3 + sambungan ke saldo di PR 1, ADR-0016; layar pilih menit di PR 2)
 - Aturan terkait: BR-02
 - Reproduksi: `BukuKasSaldo` menerima `SumberMenitPerUnit`, tetapi belum ada yang menyimpannya; selalu dipakai bawaan 10 menit.
 - Kriteria selesai: layar Pengaturan menyimpan nilai 5..15 dan perubahan tertunda (`PengaturanMenitPerUnit`) bertahan setelah aplikasi ditutup; test menyebut BR-02.
