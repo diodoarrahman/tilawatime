@@ -10,6 +10,7 @@ import io.github.diodoarrahman.tilawatime.shared.data.saldo.BukuKasSaldo
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.Jam
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.JedaDarurat
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.PencatatSaldo
+import io.github.diodoarrahman.tilawatime.shared.domain.saldo.SumberPenanda
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.SumberSaldo
 
 /**
@@ -27,6 +28,7 @@ class TilawaApplication : Application() {
     val pencatatSaldo: PencatatSaldo get() = bukuKasSaldo
     val sumberSaldo: SumberSaldo get() = bukuKasSaldo
     val jedaDarurat: JedaDarurat get() = bukuKasSaldo
+    val sumberPenanda: SumberPenanda get() = bukuKasSaldo
 
     /** Aplikasi yang sedang dalam jeda darurat 5 menit (BR-08); hidup selama proses. */
     val jedaAktif = JedaAktif()

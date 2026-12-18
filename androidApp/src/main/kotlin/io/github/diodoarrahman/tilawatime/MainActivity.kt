@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.github.diodoarrahman.tilawatime.penjaga.PengendaliPenjagaAndroid
 import io.github.diodoarrahman.tilawatime.ui.App
+import io.github.diodoarrahman.tilawatime.ui.mushaf.SumberBaca
 import io.github.diodoarrahman.tilawatime.ui.navigasi.PermintaanTab
 import io.github.diodoarrahman.tilawatime.ui.navigasi.Tab
 import io.github.diodoarrahman.tilawatime.ui.pilihapp.LocalPengendaliPenjaga
@@ -21,11 +22,14 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        val pengendali = PengendaliPenjagaAndroid(application as TilawaApplication)
+        val tilawa = application as TilawaApplication
+        val pengendali = PengendaliPenjagaAndroid(tilawa)
+        // Layar mushaf memakai saldo yang SAMA dengan penjaga (buku kas Room), bukan tiruan di memori.
+        val sumberBaca = SumberBaca(tilawa.sumberPenanda, tilawa.pencatatSaldo, tilawa.jam)
         permintaanTab = bacaPermintaan(intent)
         setContent {
             CompositionLocalProvider(LocalPengendaliPenjaga provides pengendali) {
-                App(permintaanTab)
+                App(permintaanTab, sumberBaca)
             }
         }
     }

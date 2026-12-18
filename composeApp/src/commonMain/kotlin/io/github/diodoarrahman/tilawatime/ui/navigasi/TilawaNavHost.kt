@@ -18,6 +18,7 @@ import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import io.github.diodoarrahman.tilawatime.ui.beranda.BerandaScreen
 import io.github.diodoarrahman.tilawatime.ui.mushaf.MushafScreen
+import io.github.diodoarrahman.tilawatime.ui.mushaf.SumberBaca
 import io.github.diodoarrahman.tilawatime.ui.pilihapp.LocalPengendaliPenjaga
 import io.github.diodoarrahman.tilawatime.ui.pilihapp.PilihAppRoute
 import io.github.diodoarrahman.tilawatime.ui.progres.ProgresScreen
@@ -27,7 +28,10 @@ import io.github.diodoarrahman.tilawatime.ui.progres.ProgresScreen
  * `NavbarKaca` = tombol lift untuk berpindah antar tab.
  */
 @Composable
-fun TilawaNavHost(permintaanTab: PermintaanTab? = null) {
+fun TilawaNavHost(
+    permintaanTab: PermintaanTab? = null,
+    sumberBaca: SumberBaca? = null,
+) {
     val nav = rememberNavController()
     val hazeState = rememberHazeState()
     val entri by nav.currentBackStackEntryAsState()
@@ -49,7 +53,7 @@ fun TilawaNavHost(permintaanTab: PermintaanTab? = null) {
             modifier = Modifier.fillMaxSize().hazeSource(hazeState),
         ) {
             composable<BerandaRute> { BerandaScreen(onKelolaAplikasi = { nav.navigate(PilihAppRute) }) }
-            composable<MushafRute> { MushafScreen() }
+            composable<MushafRute> { sumberBaca?.let { MushafScreen(it) } ?: MushafScreen() }
             composable<ProgresRute> { ProgresScreen() }
             composable<PilihAppRute> { PilihAppRoute(LocalPengendaliPenjaga.current) }
         }
