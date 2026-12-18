@@ -53,7 +53,7 @@ Bagian lain (fondasi, CI, UI rutin, penjaga blokir, data mushaf) boleh dikerjaka
 - Teks Al-Qur'an hanya dari data sumber yang dibundel; tidak pernah diketik ulang, diringkas, atau dibuat oleh AI (L-07).
 
 ## Test
-- Test otak aturan wajib menyebut nomor aturan di namanya, mis. `fun BR03_saldoTidakMelebihi120Menit()`.
+- Test otak aturan wajib menyebut nomor aturan di namanya, mis. `fun br03SaldoTidakMelebihi120Menit()` (camelCase: ktlint dan detekt menolak garis bawah).
 - Cakupan `shared` minimal 80% (dicek Kover di CI mulai M4).
 - Test ditulis dulu (test-first) untuk bug: reproduksi gagal -> perbaiki -> hijau.
 
