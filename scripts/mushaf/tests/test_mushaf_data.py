@@ -12,6 +12,7 @@ from mushaf_data import (
     JUMLAH_AYAT,
     JUMLAH_HALAMAN,
     DataRusak,
+    baca_daftar,
     baca_halaman,
     baca_teks,
     bangun_bundel,
@@ -169,3 +170,25 @@ class TesBundelDiRepo(unittest.TestCase):
         for surat, ayat, teks in bundel["ayat"]:
             for kata in teks.split(" "):
                 self.assertTrue(any(unicodedata.category(c).startswith("L") for c in kata), (surat, ayat))
+
+
+class TesDaftar(unittest.TestCase):
+    def xml(self, surat: int = 114, juz: int = 30) -> str:
+        isi = "".join(
+            f'<sura index="{i}" ayas="7" start="0" name="nama{i}" tname="Latin-{i}" ename="e" type="x" />\n'
+            for i in range(1, surat + 1)
+        )
+        isi += "".join(f'<juz index="{i}" sura="{i}" aya="1" />\n' for i in range(1, juz + 1))
+        return isi
+
+    def test_bacaDaftarMembaca114SuratDan30Juz(self) -> None:
+        daftar = baca_daftar(self.xml())
+        self.assertEqual(len(daftar["surat"]), 114)
+        self.assertEqual(daftar["surat"][1], {"nomor": 2, "ayat": 7, "arab": "nama2", "latin": "Latin-2"})
+        self.assertEqual(daftar["juz"][29], [30, 1])
+
+    def test_bacaDaftarMenolakJumlahSalah(self) -> None:
+        with self.assertRaisesRegex(DataRusak, "Jumlah surat"):
+            baca_daftar(self.xml(surat=113))
+        with self.assertRaisesRegex(DataRusak, "Jumlah juz"):
+            baca_daftar(self.xml(juz=29))

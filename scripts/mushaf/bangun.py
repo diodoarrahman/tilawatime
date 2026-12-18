@@ -14,11 +14,20 @@ import sys
 from pathlib import Path
 
 from ambil_sumber import BERKAS_TEKS, CHECKSUM, SUMBER
-from mushaf_data import baca_halaman, baca_teks, bangun_bundel, buat_notice, ke_json, periksa_bundel
+from mushaf_data import (
+    baca_daftar,
+    baca_halaman,
+    baca_teks,
+    bangun_bundel,
+    buat_notice,
+    ke_json,
+    periksa_bundel,
+)
 
 AKAR = Path(__file__).resolve().parents[2]
 RESOURCES = AKAR / "composeApp" / "src" / "commonMain" / "composeResources"
 BUNDEL = RESOURCES / "files" / "mushaf" / "mushaf.json"
+DAFTAR = RESOURCES / "files" / "mushaf" / "daftar.json"
 NOTICE = RESOURCES / "files" / "mushaf" / "NOTICE.txt"
 OFL_FONT = RESOURCES / "files" / "mushaf" / "OFL-AmiriQuran.txt"
 FONT = RESOURCES / "font" / "amiri_quran.ttf"
@@ -46,6 +55,9 @@ def main() -> int:
             masalah.append("OFL-AmiriQuran.txt berbeda dari sumber")
         if ke_json(bangun_bundel(ayat, halaman, checksum)) != BUNDEL.read_text(encoding="utf-8"):
             masalah.append("mushaf.json tidak sama dengan hasil bangun ulang; jalankan bangun.py")
+        daftar = ke_json(baca_daftar((SUMBER / "tanzil-quran-data.xml").read_text(encoding="utf-8")))
+        if daftar != DAFTAR.read_text(encoding="utf-8"):
+            masalah.append("daftar.json tidak sama dengan hasil bangun ulang; jalankan bangun.py")
         for satu in masalah[:20]:
             print(f"L-07: {satu}")
         if masalah:
@@ -55,6 +67,11 @@ def main() -> int:
 
     BUNDEL.parent.mkdir(parents=True, exist_ok=True)
     BUNDEL.write_text(ke_json(bangun_bundel(ayat, halaman, checksum)), encoding="utf-8", newline="\n")
+    DAFTAR.write_text(
+        ke_json(baca_daftar((SUMBER / "tanzil-quran-data.xml").read_text(encoding="utf-8"))),
+        encoding="utf-8",
+        newline="\n",
+    )
     lisensi_font = (SUMBER / "AmiriQuran-OFL.txt").read_text(encoding="utf-8")
     OFL_FONT.write_bytes((SUMBER / "AmiriQuran-OFL.txt").read_bytes())
     NOTICE.write_text(buat_notice(komentar, lisensi_font), encoding="utf-8", newline="\n")

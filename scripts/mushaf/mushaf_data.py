@@ -18,6 +18,10 @@ Ayat = tuple[int, int, str]
 AwalHalaman = tuple[int, int]
 
 _HALAMAN_RE = re.compile(r'<page\s+index="(\d+)"\s+sura="(\d+)"\s+aya="(\d+)"\s*/>')
+_SURAT_RE = re.compile(r'<sura\s+index="(\d+)"\s+ayas="(\d+)"[^>]*?\sname="([^"]+)"\s+tname="([^"]+)"')
+_JUZ_RE = re.compile(r'<juz\s+index="(\d+)"\s+sura="(\d+)"\s+aya="(\d+)"\s*/>')
+JUMLAH_SURAT = 114
+JUMLAH_JUZ = 30
 
 
 class DataRusak(ValueError):
@@ -71,6 +75,29 @@ def baca_halaman(xml: str) -> list[AwalHalaman]:
             raise DataRusak(f"Indeks halaman {indeks} di urutan {urutan}")
         halaman.append((int(surat), int(ayat)))
     return halaman
+
+
+def baca_daftar(xml: str) -> dict:
+    """Daftar surat (nama Arab dan Latin) dan awal tiap juz, disalin apa adanya dari metadata Tanzil."""
+    surat = _SURAT_RE.findall(xml)
+    juz = _JUZ_RE.findall(xml)
+    if len(surat) != JUMLAH_SURAT:
+        raise DataRusak(f"Jumlah surat {len(surat)}, seharusnya {JUMLAH_SURAT}")
+    if len(juz) != JUMLAH_JUZ:
+        raise DataRusak(f"Jumlah juz {len(juz)}, seharusnya {JUMLAH_JUZ}")
+    for urutan, satu in enumerate(surat, start=1):
+        if int(satu[0]) != urutan:
+            raise DataRusak(f"Indeks surat {satu[0]} di urutan {urutan}")
+    for urutan, satu in enumerate(juz, start=1):
+        if int(satu[0]) != urutan:
+            raise DataRusak(f"Indeks juz {satu[0]} di urutan {urutan}")
+    return {
+        "format": FORMAT_BUNDEL,
+        "surat": [
+            {"nomor": int(n), "ayat": int(a), "arab": arab, "latin": latin} for n, a, arab, latin in surat
+        ],
+        "juz": [[int(su), int(ay)] for _, su, ay in juz],
+    }
 
 
 def checksum_ayat(ayat: list[Ayat]) -> str:

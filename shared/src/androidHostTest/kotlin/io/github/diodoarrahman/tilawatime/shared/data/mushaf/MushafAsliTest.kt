@@ -12,6 +12,10 @@ class MushafAsliTest {
     private val berkas = File("../composeApp/src/commonMain/composeResources/files/mushaf/mushaf.json")
     private val mushaf = PembacaBundelMushaf.baca(berkas.readText(Charsets.UTF_8))
     private val daftar = DaftarUnit(mushaf)
+    private val isi =
+        DaftarIsi.baca(
+            File("../composeApp/src/commonMain/composeResources/files/mushaf/daftar.json").readText(),
+        )
 
     @Test
     fun br01Ada604HalamanDan6236Ayat() {
@@ -73,6 +77,18 @@ class MushafAsliTest {
                 assertEquals(asli, tampil, "halaman ${halaman.nomor} lebar $lebar")
             }
         }
+    }
+
+    @Test
+    fun daftarIsiCocokDenganDataAyat() {
+        val jumlahAyatDiData =
+            mushaf.halaman
+                .flatMap { it.ayat }
+                .groupingBy { it.surat }
+                .eachCount()
+        isi.surat.forEach { assertEquals(jumlahAyatDiData[it.nomor], it.jumlahAyat, "surat ${it.nomor}") }
+        isi.juz.forEach { assertNotNull(daftar.unitDiAyat(it.surat, it.ayat), "juz ${it.juz}") }
+        assertEquals(1, daftar.unitDiAyat(isi.juz.first().surat, isi.juz.first().ayat)?.halaman)
     }
 
     private companion object {
