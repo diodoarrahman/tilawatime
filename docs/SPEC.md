@@ -39,6 +39,7 @@ Status: **v1, disepakati 2026-12-16.** Bagian bertanda *usulan* belum diputuskan
 | BR-19 | Analitik anonim dan laporan crash hanya aktif bila pengguna menyetujuinya (opt-in) saat onboarding atau di Pengaturan. | Pengguna yang tidak setuju: tidak ada permintaan jaringan ke Aptabase/Sentry. |
 | BR-20 | Aplikasi menampilkan sumber teks mushaf dan status tashih, serta tombol "Laporkan kesalahan teks". | Halaman Tentang memuat sumber + status; tombol lapor membuka formulir/email. |
 | BR-21 | Ta'awudz dan basmalah yang dibaca sebelum ayat bersifat opsional: tidak menambah dan tidak mengurangi penilaian. Basmalah yang memang merupakan ayat (Al-Fatihah ayat 1) tetap wajib dibaca. | Ayat yang sama dibaca dengan dan tanpa ta'awudz/basmalah di awal menghasilkan keputusan yang sama. Al-Fatihah ayat 1 tidak terverifikasi bila basmalahnya tidak dibaca. |
+| BR-22 | Khatam: saat unit terakhir mushaf selesai dibaca dengan suara, tampil layar apresiasi lebih dulu; setelah layar ditutup, penanda tilawah kembali ke unit pertama. Mode tanpa suara tidak pernah khatam. | Unit terakhir selesai (bersuara): hasil `khatam` benar dan penanda tilawah = unit 1. Unit selain yang terakhir: penanda = unit berikutnya. |
 
 ## Larangan
 

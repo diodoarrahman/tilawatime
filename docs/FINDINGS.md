@@ -13,7 +13,7 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 | F-007 | Tombol "Selesai baca" hanyalah verifikator sementara | sedang | open |
 | F-008 | Atribusi Tanzil dan Amiri Quran belum tampil di aplikasi | tinggi | open |
 | F-009 | Pengaturan menit per unit (BR-02) belum punya penyimpanan | rendah | open |
-| F-010 | Khatam: penanda tilawah setelah unit terakhir belum didefinisikan | sedang | needs-human |
+| F-010 | Khatam: penanda tilawah setelah unit terakhir belum didefinisikan | sedang | fixed-pending-audit |
 
 ## F-001: BR-08 tidak menyebut lama jeda darurat berlaku
 - Keparahan: sedang
@@ -102,8 +102,9 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 
 ## F-010: Khatam: penanda tilawah setelah unit terakhir belum didefinisikan
 - Keparahan: sedang
-- Status: needs-human
-- Aturan terkait: BR-06, BR-11, F-003
+- Status: fixed-pending-audit
+- Aturan terkait: BR-06, BR-11, BR-22
+- Keputusan Diodo 2026-12-18: layar khatam (apresiasi) dulu, lalu penanda kembali ke unit 1. SPEC BR-22. M4: `unitSetelah`, `khatam`, parameter `jumlahUnit` di `BukuKasSaldo`. Layar apresiasi dan pengisian `jumlahUnit` (dari `DaftarUnit.jumlah`) = M3/M6.
 - Reproduksi: pengguna menyelesaikan unit terakhir mushaf; penanda menjadi unit terakhir + 1 yang tidak ada di data mushaf.
 - Kriteria selesai: SPEC menetapkan apa yang terjadi (kembali ke unit 1, atau layar khatam); penanda dan test BR-06 mengikutinya. Butuh jumlah unit dari data M3.
 
