@@ -7,18 +7,18 @@ Test merujuk nomornya (mis. `br03...` di nama fungsi test). Nomor tidak pernah d
 Status: **v1, disepakati 2026-12-16.** Bagian bertanda *usulan* belum diputuskan. Perubahan aturan = ubah file ini lewat PR + catat alasannya.
 
 ## Istilah
-- **Baris**: satu baris pada mushaf Madinah 604 halaman, 15 baris per halaman.
-- **Unit**: 5 baris berurutan (1/3 halaman). Satuan terkecil yang memberi menit.
+- **Halaman**: salah satu dari 604 halaman mushaf Madinah. Batas halaman mengikuti metadata Tanzil (ADR-0013).
+- **Unit**: sepertiga halaman menurut jumlah kata, selalu berakhir di akhir ayat (rumus di ADR-0013). Satuan terkecil yang memberi menit.
 - **Saldo**: menit waktu layar yang boleh dipakai untuk aplikasi yang diblokir.
 - **Aplikasi diblokir**: aplikasi yang dipilih pengguna untuk dikunci saat saldo habis.
-- **Penanda tilawah**: posisi baris berikutnya yang harus dibaca dengan suara.
+- **Penanda tilawah**: unit berikutnya yang harus dibaca dengan suara.
 - **Mode tanpa suara**: alternatif bila pengguna tidak bisa membaca bersuara (isi: dzikir; terjemahan menyusul).
 
 ## Aturan main
 
 | No. | Aturan | Kriteria uji |
 |---|---|---|
-| BR-01 | 1 unit = 5 baris. Bawaan 10 menit per unit. | Menyelesaikan 1 unit dengan pengaturan bawaan menambah saldo tepat 10 menit. |
+| BR-01 | Setiap halaman mushaf Madinah (604 halaman, batas menurut metadata Tanzil) dibagi menjadi paling banyak 3 unit menurut jumlah kata. Unit selalu berakhir di akhir ayat; ayat tidak dipecah. Bawaan 10 menit per unit. | Menyelesaikan 1 unit dengan pengaturan bawaan menambah saldo tepat 10 menit. Tiap halaman punya 1 sampai 3 unit; halaman dengan kurang dari 3 ayat punya unit sebanyak ayatnya. Unit berurutan tanpa celah dan tanpa tumpang tindih di 604 halaman. Tiap unit berakhir di akhir ayat. |
 | BR-02 | Pengguna boleh mengatur 5 sampai 15 menit per unit. Perubahan berlaku mulai pukul 00.00 hari berikutnya (waktu lokal). | Mengubah ke 15 menit hari ini: unit hari ini tetap 10 menit, unit besok 15 menit. Nilai di luar 5..15 ditolak. |
 | BR-03 | Saldo maksimal 120 menit. Kelebihan tidak disimpan. | Saldo 115 + unit 10 menit = 120, bukan 125. |
 | BR-04 | Unit dihitung selesai bila minimal 80% ayat di unit itu terverifikasi. *(Ambang diputuskan ulang dari hasil uji mini M0.)* | Unit berisi 5 ayat, 4 terverifikasi = selesai; 3 terverifikasi = belum. |
@@ -32,7 +32,7 @@ Status: **v1, disepakati 2026-12-16.** Bagian bertanda *usulan* belum diputuskan
 | BR-12 | Durasi dihitung dengan jam monotonik perangkat (`elapsedRealtime`), bukan jam dinding. Perubahan jam/zona waktu dicatat. | Memundurkan jam HP 1 jam tidak mengembalikan saldo yang sudah terpakai dan tidak membuka ulang BR-05. |
 | BR-13 | Klon aplikasi (*dual apps*/*app clone*) dari aplikasi yang diblokir ikut diblokir. | Klon Instagram di profil kedua terkunci saat saldo habis. |
 | BR-14 | Bila izin penting dicabut atau layanan penjaga mati, tampilkan notifikasi "Perlindungan nonaktif" dan catat kejadiannya. | Mencabut Usage Access atau izin overlay memunculkan notifikasi dalam 1 menit. Layanan yang dimatikan sistem diketahui secepatnya, paling lambat ±15 menit (batas Android untuk pemeriksa berkala). |
-| BR-15 | Saat onboarding, uji baca 5 baris pertama yang lulus langsung memberi menit 1 unit. Uji baca boleh dilewati; saldo awal tanpa uji baca = 0. | Uji baca lulus: saldo = nilai 1 unit. Uji baca dilewati: saldo = 0 dan aplikasi yang dikunci langsung terkunci. |
+| BR-15 | Saat onboarding, uji baca unit pertama yang lulus langsung memberi menit 1 unit. Uji baca boleh dilewati; saldo awal tanpa uji baca = 0. | Uji baca lulus: saldo = nilai 1 unit. Uji baca dilewati: saldo = 0 dan aplikasi yang dikunci langsung terkunci. |
 | BR-16 | Setiap perubahan saldo dicatat sebagai baris baru di buku kas (masuk/keluar + alasan). Saldo = jumlah seluruh baris. | Tidak ada operasi yang mengubah atau menghapus baris buku kas lama (kecuali "Hapus semua data saya"). |
 | BR-17 | Streak bertambah bila pengguna menyelesaikan minimal 1 unit (suara atau tanpa suara) dalam satu hari kalender lokal. | Hari tanpa unit selesai memutus streak. |
 | BR-18 | Pengaturan menyediakan "Cabut izin analitik" dan "Hapus semua data saya". Hapus data menghapus seluruh database lokal setelah konfirmasi. | Setelah hapus data, aplikasi kembali ke onboarding. |

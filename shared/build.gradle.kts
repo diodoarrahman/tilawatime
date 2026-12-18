@@ -40,6 +40,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(libs.kotlinx.coroutines.core)
+            implementation(libs.kotlinx.serialization.json)
             api(libs.room3.runtime)
             implementation(libs.androidx.sqlite.bundled)
         }

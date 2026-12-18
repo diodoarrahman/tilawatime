@@ -69,8 +69,9 @@ Font: **Outfit** (OFL, boleh dibundel), satu keluarga untuk semua teks Latin. Wa
 - Layar gelap (`ForestDeep` + bercak Sage) hanya untuk momen "berhenti": pencegat dan jeda darurat.
   Tombol utamanya `Lemon`.
 - Teks Al-Qur'an selalu di atas `Cream` yang jernih. Unit yang sedang dibaca: kartu putih terangkat.
-- Zoom layar membaca: cubit (pinch) 1× sampai ±2,5× lalu geser; ketuk dua kali = kembali 1×. Tata letak 15 baris
-  tidak pernah disusun ulang atau dipotong (L-07); memperbesar = memperbesar seluruh halaman.
+- Zoom layar membaca: cubit (pinch) memperbesar ukuran huruf sampai ±2,5×, lalu baris disusun ulang selebar layar
+  sehingga tidak perlu geser kiri-kanan; ketuk dua kali = kembali ke ukuran awal. Kata tidak pernah dipotong dan teks tidak
+  diubah (L-07). Aplikasi tidak meniru 15 baris cetakan (ADR-0013).
 - Verifikator sementara (sampai M5): tombol "Selesai baca" aktif setelah waktu minimal, dengan bilah hitung
   mundur. Tata letak tetap sama saat diganti pengecekan suara.
 - Mode tanpa suara tidak pernah menampilkan komponen teks mushaf (L-02).
