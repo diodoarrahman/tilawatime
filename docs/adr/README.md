@@ -22,3 +22,4 @@ Aturan:
 | [0009](0009-mushaf-madinah-unit-5-baris.md) | Mushaf Madinah 15 baris, unit 5 baris | Diterima |
 | [0010](0010-struktur-modul-agp9.md) | Struktur modul untuk AGP 9 | Diterima |
 | [0011](0011-navigasi-dan-di-manual.md) | Navigasi bertipe, DI manual, dan Room 3 | Diterima |
+| [0012](0012-kontrak-saldo.md) | Kontrak saldo antar milestone | Diterima |
