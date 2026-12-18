@@ -31,6 +31,9 @@ kotlin {
         androidResources {
             enable = true
         }
+
+        // Test JVM di laptop untuk logika layar (teks, tautan, alur); test tampilan penuh belum ada.
+        withHostTest { }
     }
 
     sourceSets {
@@ -47,6 +50,10 @@ kotlin {
             implementation(libs.haze.blur)
             implementation(libs.androidx.lifecycle.viewmodel.compose)
             implementation(libs.androidx.lifecycle.runtime.compose)
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
         }
     }
 }
