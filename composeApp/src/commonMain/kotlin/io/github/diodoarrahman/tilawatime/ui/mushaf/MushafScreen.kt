@@ -5,6 +5,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -51,6 +54,9 @@ private const val DETAK_HITUNG_MUNDUR_MS = 250L
 private const val LAMA_HASIL_TAMPIL_MS = 4_000L
 private const val SUDUT_HALAMAN_DP = 20
 
+/** Tombol bar atas dirapatkan supaya tiga tombol muat di layar sempit tanpa patah baris. */
+private val PADDING_TOMBOL_BAR = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+
 /**
  * Tab Mushaf: halaman mushaf offline, terbuka di unit penanda tilawah, dengan zoom dan daftar surat/juz.
  * [sumber] = kontrak saldo (ADR-0012), diberikan aplikasi dari `TilawaApplication`.
@@ -87,6 +93,7 @@ private fun LayarBaca(
     val pager = rememberPagerState(initialPage = halamanAwal - 1, pageCount = { JUMLAH_HALAMAN })
     var skala by rememberSaveable { mutableFloatStateOf(SKALA_MINIMAL) }
     var daftarTerbuka by remember { mutableStateOf(false) }
+    var legendaTerbuka by remember { mutableStateOf(false) }
     val penanda by sumber.penanda.penandaTilawah.collectAsState(initial = awal)
     val unitPenanda = muatan.daftarUnit.unit(penanda)
     val scope = rememberCoroutineScope()
@@ -96,6 +103,7 @@ private fun LayarBaca(
             muatan = muatan,
             halaman = pager.currentPage + 1,
             onDaftar = { daftarTerbuka = true },
+            onLegenda = { legendaTerbuka = true },
             onKePenanda = { unitPenanda?.let { scope.launch { pager.animateScrollToPage(it.halaman - 1) } } },
         )
         Box(modifier = Modifier.weight(1f)) {
@@ -112,6 +120,7 @@ private fun LayarBaca(
             )
         }
     }
+    if (legendaTerbuka) LegendaTandaSheet(onTutup = { legendaTerbuka = false })
     if (daftarTerbuka) {
         DaftarIsiSheet(
             muatan = muatan,
@@ -134,11 +143,13 @@ private fun LayarBaca(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun BarAtas(
     muatan: MuatanMushaf,
     halaman: Int,
     onDaftar: () -> Unit,
+    onLegenda: () -> Unit,
     onKePenanda: () -> Unit,
 ) {
     val surat =
@@ -148,10 +159,12 @@ private fun BarAtas(
             .first()
             .surat
     val juz = muatan.daftarIsi.juz.count { (muatan.daftarUnit.unitDiAyat(it.surat, it.ayat)?.halaman ?: 1) <= halaman }
-    Row(
+    // FlowRow: di layar sempit tombol pindah ke baris bawah, judul surat tidak terhimpit.
+    FlowRow(
         modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(start = 20.dp, end = 8.dp, top = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.Center,
         horizontalArrangement = Arrangement.SpaceBetween,
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         Column {
             Text(
@@ -162,8 +175,9 @@ private fun BarAtas(
             Text("Halaman $halaman · Juz $juz", style = MaterialTheme.typography.bodyMedium, color = TilawaColors.Moss)
         }
         Row {
-            TextButton(onClick = onKePenanda) { Text("Penanda") }
-            TextButton(onClick = onDaftar) { Text("Daftar") }
+            TextButton(onClick = onLegenda, contentPadding = PADDING_TOMBOL_BAR) { Text("Tanda", maxLines = 1) }
+            TextButton(onClick = onKePenanda, contentPadding = PADDING_TOMBOL_BAR) { Text("Penanda", maxLines = 1) }
+            TextButton(onClick = onDaftar, contentPadding = PADDING_TOMBOL_BAR) { Text("Daftar", maxLines = 1) }
         }
     }
 }

@@ -114,4 +114,22 @@ class PenyusunHalamanTest {
         val ayat = Ayat(3, 5, "kata1 \u06D6 kata2 \u06DB kata3 \u06E9")
         assertEquals(3, ayat.jumlahKataHitung)
     }
+
+    @Test
+    fun kelompokMenyatukanKataDenganTandaYangMenempelDanTidakAdaTandaYatim() {
+        val teks = "\u06DE kata1 kata2 \u06D6 kata3 \u06DA \u06DC kata4"
+        val halaman = Halaman(1, listOf(Ayat(3, 5, teks)))
+        val baris = penyusun.susun(halaman, 1000f, lebarHuruf).single()
+        val tampil = baris.kelompok.map { kel -> kel.map { it.teks } }
+        assertEquals(
+            listOf(
+                listOf("\u06DE", "kata1"),
+                listOf("kata2", "\u06D6"),
+                listOf("kata3", "\u06DA", "\u06DC"),
+                listOf("kata4"),
+            ),
+            tampil,
+        )
+        assertEquals(listOf(false, true), baris.kelompok[1].map { it.tanda })
+    }
 }

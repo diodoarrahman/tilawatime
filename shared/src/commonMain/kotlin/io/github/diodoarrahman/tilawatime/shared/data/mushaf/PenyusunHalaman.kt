@@ -12,17 +12,23 @@ data class KataTampil(
     val ayat: Int,
     val kepalaSurat: Boolean,
     val akhirAyat: Int? = null,
-)
+) {
+    /** True bila token ini bukan kata: tanda waqaf, sajdah, atau rub' hizb (tanpa satu pun huruf). */
+    val tanda: Boolean get() = teks.isTandaBerdiri()
+}
 
 /**
  * Satu baris hasil susunan. Urutan [kata] = urutan baca (kata pertama di kanan pada tata letak kanan-ke-kiri).
+ * [kelompok] mengelompokkan kata dengan tanda yang menempel padanya; layar tidak boleh memisahkan isi satu kelompok.
  * [awalSurat] berisi nomor surat bila ini baris pertama surat itu (layar menaruh pita nama surat di atasnya).
  */
 data class BarisTersusun(
-    val kata: List<KataTampil>,
+    val kelompok: List<List<KataTampil>>,
     val kepalaSurat: Boolean,
     val awalSurat: Int? = null,
-)
+) {
+    val kata: List<KataTampil> get() = kelompok.flatten()
+}
 
 /** Mengukur lebar sebuah kata dengan font yang dipakai layar. Satuannya bebas, asal sama dengan lebar tersedia. */
 fun interface PengukurKata {
@@ -53,13 +59,14 @@ interface PenyusunHalaman {
 class PenyusunLebarLayar(
     private val jarakKata: Float,
     private val lebarPenandaAyat: Float = 0f,
+    private val jarakTanda: Float = 0f,
 ) : PenyusunHalaman {
     override fun susun(
         halaman: Halaman,
         lebarTersedia: Float,
         pengukur: PengukurKata,
     ): List<BarisTersusun> {
-        val pengisi = PengisiBaris(lebarTersedia, jarakKata, lebarPenandaAyat, pengukur)
+        val pengisi = PengisiBaris(lebarTersedia, jarakKata, lebarPenandaAyat, jarakTanda, pengukur)
         halaman.ayat.forEach { ayat ->
             kelompokkan(ayat).forEachIndexed { urutan, kelompok ->
                 val awalSurat = if (ayat.nomor == 1 && urutan == 0) ayat.surat else null
@@ -108,10 +115,11 @@ class PenyusunLebarLayar(
         private val lebarTersedia: Float,
         private val jarakKata: Float,
         private val lebarPenandaAyat: Float,
+        private val jarakTanda: Float,
         private val pengukur: PengukurKata,
     ) {
         private val selesai = mutableListOf<BarisTersusun>()
-        private var baris = mutableListOf<KataTampil>()
+        private var baris = mutableListOf<List<KataTampil>>()
         private var awalSuratBaris: Int? = null
         private var lebarBaris = 0f
 
@@ -119,13 +127,15 @@ class PenyusunLebarLayar(
             kelompok: List<KataTampil>,
             awalSurat: Int?,
         ) {
-            val lebar = kelompok.sumOf { lebarKata(it).toDouble() }.toFloat() + jarakKata * (kelompok.size - 1)
-            val perluBaruKarenaJenis = baris.isNotEmpty() && baris.first().kepalaSurat != kelompok.first().kepalaSurat
+            val lebarKataSemua = kelompok.sumOf { lebarKata(it).toDouble() }.toFloat()
+            val lebar = lebarKataSemua + jarakTanda * (kelompok.size - 1)
+            val perluBaruKarenaJenis =
+                baris.isNotEmpty() && baris.first().first().kepalaSurat != kelompok.first().kepalaSurat
             val tidakMuat = baris.isNotEmpty() && lebarBaris + jarakKata + lebar > lebarTersedia
             if (perluBaruKarenaJenis || tidakMuat || awalSurat != null) tutupBaris()
             if (baris.isEmpty()) awalSuratBaris = awalSurat
             lebarBaris = if (baris.isEmpty()) lebar else lebarBaris + jarakKata + lebar
-            baris += kelompok
+            baris += listOf(kelompok)
         }
 
         private fun lebarKata(kata: KataTampil): Float =
@@ -133,7 +143,7 @@ class PenyusunLebarLayar(
 
         fun tutupBaris() {
             if (baris.isEmpty()) return
-            selesai += BarisTersusun(baris, kepalaSurat = baris.first().kepalaSurat, awalSurat = awalSuratBaris)
+            selesai += BarisTersusun(baris, kepalaSurat = baris.first().first().kepalaSurat, awalSurat = awalSuratBaris)
             baris = mutableListOf()
             awalSuratBaris = null
             lebarBaris = 0f
@@ -150,6 +160,6 @@ class PenyusunLebarLayar(
 private const val TANDA_RUB_HIZB = '\u06DE'
 
 /** Token tanpa huruf = tanda waqaf, sajdah, atau rub' hizb; bukan kata (BR-01, ADR-0013). */
-private fun String.isTandaBerdiri(): Boolean = none { it.isLetter() }
+internal fun String.isTandaBerdiri(): Boolean = none { it.isLetter() }
 
 private fun String.isTandaAwal(): Boolean = all { it == TANDA_RUB_HIZB }

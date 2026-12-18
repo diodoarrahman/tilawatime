@@ -14,6 +14,8 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 | F-008 | Atribusi Tanzil dan Amiri Quran belum tampil di aplikasi | tinggi | open |
 | F-009 | Pengaturan menit per unit (BR-02) belum punya penyimpanan | rendah | open |
 | F-010 | Khatam: penanda tilawah setelah unit terakhir belum didefinisikan | sedang | fixed-pending-audit |
+| F-011 | Tanda waqaf di data Tanzil tidak sama dengan mushaf cetak | sedang | diterima (batas v1) |
+| F-012 | Teks arti tanda waqaf (tooltip dan legenda) masih sementara | sedang | disetujui; tinjauan ustadz |
 
 ## F-001: BR-08 tidak menyebut lama jeda darurat berlaku
 - Keparahan: sedang
@@ -110,6 +112,26 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 
 <!--
 Salin blok ini untuk temuan baru:
+
+## F-011: Tanda waqaf di data Tanzil tidak sama dengan mushaf cetak
+- Keparahan: sedang
+- Status: diterima sebagai batas v1 (keputusan Diodo 2026-12-18, opsi a)
+- Aturan terkait: BR-20, L-07, ADR-0013
+- Reproduksi: Al-Fatihah ayat 7 ("... عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ") tidak punya tanda waqaf sama sekali di data Tanzil,
+  padahal Diodo menemukan tanda di mushaf cetak. Semua varian Tanzil yang dicoba (Uthmani, Uthmani minimal, Simple) tanpa
+  tanda itu; hanya Uthmani yang memuat tanda, dengan konvensi Tanzil sendiri (±4.400 tanda waqaf, 15 sajdah, 199 rub').
+- Dampak: tanda yang tampil mengikuti Tanzil, bukan mushaf Madinah cetakan. Teks tidak boleh diubah atau ditambah (L-07).
+- Kriteria selesai (opsi yang dipilih: a, layar Tentang M7 menyebut sumber tanda). Pilihan semula: (a) terima konvensi Tanzil dan beri keterangan sumber di layar Tentang (usul untuk v1);
+  (b) cari sumber tanda waqaf Madinah yang resmi dan berlisensi jelas (ADR baru); (c) sembunyikan tanda dan hanya
+  tampilkan sajdah dan rub'.
+
+## F-012: Teks arti tanda waqaf (tooltip dan legenda) masih sementara
+- Keparahan: sedang
+- Status: teks disetujui Diodo 2026-12-18; tinggal tinjauan ustadz sebelum rilis
+- Aturan terkait: BR-20
+- Reproduksi: ketuk tanda waqaf atau tombol "Tanda" di layar mushaf: teks arti ada di `ArtiTanda.kt`; sudah disetujui Diodo,
+  belum ditinjau ustadz (arti waqaf menyangkut ilmu tajwid).
+- Kriteria selesai: ustadz meninjau teks sebelum rilis.
 
 ## F-001: Judul singkat
 - Keparahan: kritis | tinggi | sedang | rendah
