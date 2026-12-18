@@ -4,13 +4,17 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 
 | ID | Judul | Keparahan | Status |
 |---|---|---|---|
-| F-001 | BR-08 tidak menyebut lama jeda darurat berlaku | sedang | needs-human |
+| F-001 | BR-08 tidak menyebut lama jeda darurat berlaku | sedang | fixed-pending-audit |
 | F-002 | BR-05 (24 jam) vs BR-12 (jam monotonik) melintasi restart HP | sedang | needs-human |
 | F-003 | Halaman 1-2 mushaf Madinah tidak 15 baris penuh | sedang | needs-human |
+| F-004 | BR-13: aplikasi klon mungkin tidak terlihat di Usage Access | tinggi | menunggu uji HP |
+| F-005 | BR-09 tidak menyebut aplikasi peluncur (launcher/home) | sedang | fixed-pending-audit |
+| F-006 | BR-14 "dalam 1 menit" tidak tercapai untuk layanan yang dibunuh sistem | sedang | fixed-pending-audit |
 
 ## F-001: BR-08 tidak menyebut lama jeda darurat berlaku
 - Keparahan: sedang
-- Status: needs-human
+- Status: fixed-pending-audit
+- Keputusan Diodo 2026-12-18: jeda berlaku 5 menit setelah hitung mundur; SPEC BR-08 diubah. M6: `JedaAktif`, `LAMA_JEDA_DARURAT_MS`. M4: `JedaDarurat` tidak perlu menyimpan lama jeda, hanya hitung mundur + pencatatan.
 - Aturan terkait: BR-08
 - Reproduksi: hitung mundur selesai, jeda aktif. Berapa lama aplikasi terbuka? Sekali buka, 5 menit, atau sampai ditutup?
 - Kriteria selesai: SPEC menyebut durasi jeda; `JedaDarurat` M4 dan M6 memakainya, dengan test.
@@ -30,6 +34,44 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 - Reproduksi: Al-Fatihah (hal. 1) dan awal Al-Baqarah (hal. 2) memuat kurang dari 15 baris, jadi
   "1 unit = 5 baris = 1/3 halaman" tidak pas di dua halaman itu.
 - Kriteria selesai: SPEC/ADR menetapkan pembagian unit untuk hal. 1-2; data M3 dan `IdUnit` mengikutinya.
+
+## F-004: BR-13: aplikasi klon mungkin tidak terlihat di Usage Access
+- Keparahan: tinggi
+- Status: menunggu uji HP (Diodo akan menguji; hasil dicatat di sini). Keputusan Diodo 2026-12-18: bila klon terbukti tidak terdeteksi, dijadikan batas v1 dan BR-13 diubah.
+- Aturan terkait: BR-13, ADR-0003
+- Dugaan (BELUM terbukti, dari cara kerja Android):
+  - *Dual apps/second space* (Xiaomi, Oppo, Samsung "Dual Messenger") biasanya dijalankan sebagai **profil/pengguna Android terpisah**
+    (mis. user 999 atau 95) dengan nama paket SAMA seperti aslinya. `UsageStatsManager` hanya melaporkan pemakaian pengguna tempat
+    TilawaTime terpasang, jadi pemakaian klon kemungkinan **tidak terlihat** sama sekali.
+  - Sebagian merek memakai klon berbasis nama paket lain (mis. `com.xxx.clone`); yang ini terlihat sebagai paket berbeda dan tidak
+    cocok dengan daftar blokir.
+- Cara uji (di HP sungguhan, Samsung dan Xiaomi/Oppo): (1) pasang Instagram, aktifkan klon di pengaturan HP; (2) blokir Instagram di
+  TilawaTime, saldo 0; (3) buka Instagram asli: harus terkunci; (4) buka klonnya: terkunci atau tidak? (5) jalankan
+  `adb shell dumpsys usagestats | findstr instagram` dan catat apakah ada event dari user selain 0, serta nama paketnya.
+- Kriteria selesai: hasil uji dicatat di sini; bila klon tidak terdeteksi, Diodo memutuskan: terima sebagai batas v1 (usul, sejalan
+  dengan "anti curang longgar" di keputusan privat) atau ubah BR-13 di SPEC.
+
+## F-005: BR-09 tidak menyebut aplikasi peluncur (launcher/home)
+- Keparahan: sedang
+- Status: fixed-pending-audit
+- Keputusan Diodo 2026-12-18: peluncur bawaan masuk BR-09 (SPEC diubah; `PembacaPaketTerlindungi` memakai peran HOME).
+- Aturan terkait: BR-09, ADR-0003
+- Reproduksi: bila launcher HP (mis. peluncur pihak ketiga) punya ikon di daftar aplikasi dan dicentang, saldo habis
+  menutupinya dengan pencegat tiap pengguna menekan Home; satu-satunya jalan keluar jeda darurat. Launcher bawaan
+  biasanya tidak punya ikon peluncur sehingga tidak muncul; belum diuji di HP sungguhan.
+- Kriteria selesai: Diodo memutuskan: tambahkan launcher bawaan (peran HOME) ke daftar yang tak bisa dipilih di BR-09
+  (usul), atau biarkan.
+
+## F-006: BR-14 "dalam 1 menit" tidak tercapai untuk layanan yang dibunuh sistem
+- Keparahan: sedang
+- Status: fixed-pending-audit
+- Keputusan Diodo 2026-12-18: batas diterima, SPEC BR-14 diubah. Uji nyata: matikan layanan lewat penghemat baterai dan ukur waktu notifikasi.
+- Aturan terkait: BR-14, ADR-0003, ADR-0014
+- Reproduksi: izin dicabut = terdeteksi dalam ±1 detik (layanan memeriksa tiap putaran). Layanan dibunuh penghemat baterai
+  tanpa memanggil `onDestroy` = hanya terdeteksi oleh pengawas berkala (JobScheduler, minimal 15 menit) atau saat
+  pengguna membuka aplikasi.
+- Kriteria selesai: Diodo menerima batas ini (usul: ubah BR-14 menjadi "izin dicabut: 1 menit; layanan mati: secepatnya,
+  maksimal ±15 menit") atau memilih jalan lain (mis. alarm tiap menit, lebih boros baterai).
 
 <!--
 Salin blok ini untuk temuan baru:
