@@ -63,6 +63,14 @@ jobs:
           ruff format --config pyproject.toml --check . ../../scripts
       - name: Pytest
         run: python -m pytest -q
+      - name: Pytest skrip mushaf
+        working-directory: scripts/mushaf
+        run: python -m pytest -q
+      - name: Pemeriksa teks mushaf (L-07)
+        working-directory: .
+        run: |
+          python scripts/mushaf/ambil_sumber.py
+          python scripts/mushaf/bangun.py --periksa
 
   secrets:
     name: Pindai rahasia (gitleaks)
