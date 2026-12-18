@@ -10,6 +10,12 @@ data class UnitBaca(
 )
 
 /**
+ * Jumlah unit di data bundel v1 (BR-01, ADR-0013). Dipakai pemasangan buku kas untuk khatam (BR-22) tanpa memuat
+ * mushaf di awal proses. Dijaga test `MushafAsliTest` terhadap data asli: bila data berubah, test gagal.
+ */
+const val JUMLAH_UNIT_MUSHAF = 1810
+
+/**
  * Semua unit di seluruh mushaf, bernomor dari 1 (kontrak [IdUnit], ADR-0012/0013).
  * Jumlah total ditentukan dari data, bukan dari rumus 604 x 3.
  */

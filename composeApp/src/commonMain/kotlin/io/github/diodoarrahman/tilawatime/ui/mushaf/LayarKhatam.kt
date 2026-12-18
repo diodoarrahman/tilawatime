@@ -21,7 +21,7 @@ import io.github.diodoarrahman.tilawatime.ui.theme.TilawaColors
 private const val SUDUT_KARTU_KHATAM_DP = 28
 
 /**
- * Teks layar apresiasi khatam (BR-22). USULAN: menunggu persetujuan Diodo (teks ke pengguna = keputusan produk).
+ * Teks layar apresiasi khatam (BR-22). Disetujui Diodo 2026-12-18.
  */
 object TeksKhatam {
     const val JUDUL = "Alhamdulillah, khatam!"

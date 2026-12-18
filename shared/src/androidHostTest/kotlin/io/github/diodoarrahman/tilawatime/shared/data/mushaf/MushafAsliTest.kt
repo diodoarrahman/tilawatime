@@ -29,7 +29,7 @@ class MushafAsliTest {
             val jumlah = daftar.unitDiHalaman(halaman.nomor).size
             assertEquals(minOf(halaman.ayat.size, MAKS_UNIT_PER_HALAMAN), jumlah, "halaman ${halaman.nomor}")
         }
-        assertEquals(JUMLAH_UNIT_DATA_V1, daftar.jumlah)
+        assertEquals(JUMLAH_UNIT_MUSHAF, daftar.jumlah)
     }
 
     @Test
@@ -92,7 +92,6 @@ class MushafAsliTest {
     }
 
     private companion object {
-        const val JUMLAH_UNIT_DATA_V1 = 1810
         const val BANYAK_AYAT_UJI_SEIMBANG = 10
     }
 }
