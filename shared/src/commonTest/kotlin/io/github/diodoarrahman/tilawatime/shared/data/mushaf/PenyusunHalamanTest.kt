@@ -87,4 +87,31 @@ class PenyusunHalamanTest {
         assertEquals(2, baris[0].awalSurat)
         assertEquals(null, baris[1].awalSurat)
     }
+
+    @Test
+    fun tandaWaqafTidakPernahDiAwalBarisDanTandaRubTidakDiAkhirBaris() {
+        val waqaf = "\u06D6"
+        val rub = "\u06DE"
+        val teks = "$rub kata1 kata2 $waqaf kata3 kata4 $waqaf kata5 kata6 \u06E9"
+        val halaman = Halaman(1, listOf(Ayat(3, 5, teks)))
+        for (lebar in listOf(6f, 10f, 14f, 20f, 200f)) {
+            val baris = penyusun.susun(halaman, lebar, lebarHuruf)
+            assertEquals(teks.split(" "), baris.flatMap { it.kata }.map { it.teks }, "lebar $lebar")
+            baris.forEach {
+                assertTrue(
+                    it.kata.first().teks.any { c ->
+                        c.isLetter()
+                    } || it.kata.first().teks == rub,
+                    "lebar $lebar",
+                )
+                assertTrue(it.kata.last().teks != rub, "lebar $lebar")
+            }
+        }
+    }
+
+    @Test
+    fun tandaBukanKataSehinggaTidakDihitungDiJumlahKata() {
+        val ayat = Ayat(3, 5, "kata1 \u06D6 kata2 \u06DB kata3 \u06E9")
+        assertEquals(3, ayat.jumlahKataHitung)
+    }
 }

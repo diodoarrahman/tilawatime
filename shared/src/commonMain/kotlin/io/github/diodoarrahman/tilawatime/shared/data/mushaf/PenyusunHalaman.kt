@@ -47,6 +47,8 @@ interface PenyusunHalaman {
  * Kata yang lebih lebar dari baris duduk sendiri (tidak dipotong).
  * Basmalah tempelan jadi kepala surat di baris sendiri. Setiap surat mulai di baris baru.
  * Kata terakhir tiap ayat membawa tanda akhir ayat selebar [lebarPenandaAyat].
+ * Tanda yang berdiri sendiri di teks (waqaf, sajdah, rub' hizb; bukan kata) tidak dihitung sebagai kata dan tidak
+ * dipisah dari tetangganya: tanda waqaf dan sajdah ikut kata sebelumnya, tanda rub' hizb ikut kata sesudahnya.
  */
 class PenyusunLebarLayar(
     private val jarakKata: Float,
@@ -59,16 +61,47 @@ class PenyusunLebarLayar(
     ): List<BarisTersusun> {
         val pengisi = PengisiBaris(lebarTersedia, jarakKata, lebarPenandaAyat, pengukur)
         halaman.ayat.forEach { ayat ->
-            val terakhir = ayat.kata.lastIndex
-            ayat.kata.forEachIndexed { urutan, teks ->
-                val kepala = urutan < ayat.jumlahKataBasmalah
-                val akhir = if (urutan == terakhir) ayat.nomor else null
+            kelompokkan(ayat).forEachIndexed { urutan, kelompok ->
                 val awalSurat = if (ayat.nomor == 1 && urutan == 0) ayat.surat else null
-                pengisi.tambah(KataTampil(teks, ayat.surat, ayat.nomor, kepala, akhir), awalSurat)
-                if (kepala && urutan == ayat.jumlahKataBasmalah - 1) pengisi.tutupBaris()
+                pengisi.tambah(kelompok, awalSurat)
             }
         }
         return pengisi.hasil()
+    }
+
+    /** Memecah ayat menjadi kelompok yang tidak boleh dipisah antar baris: kata beserta tanda yang menempel padanya. */
+    private fun kelompokkan(ayat: Ayat): List<List<KataTampil>> {
+        val kelompok = mutableListOf<MutableList<KataTampil>>()
+        var tandaAwal = mutableListOf<KataTampil>()
+        val terakhir = ayat.kata.lastIndex
+        ayat.kata.forEachIndexed { urutan, teks ->
+            val kata =
+                KataTampil(
+                    teks = teks,
+                    surat = ayat.surat,
+                    ayat = ayat.nomor,
+                    kepalaSurat = urutan < ayat.jumlahKataBasmalah,
+                    akhirAyat = if (urutan == terakhir) ayat.nomor else null,
+                )
+            when {
+                !teks.isTandaBerdiri() -> {
+                    kelompok += (tandaAwal + kata).toMutableList()
+                    tandaAwal = mutableListOf()
+                }
+
+                teks.isTandaAwal() || kelompok.isEmpty() -> {
+                    tandaAwal += kata
+                }
+
+                else -> {
+                    kelompok.last() += kata.copy(kepalaSurat = kelompok.last().first().kepalaSurat)
+                }
+            }
+        }
+        if (tandaAwal.isNotEmpty()) {
+            if (kelompok.isEmpty()) kelompok += tandaAwal else kelompok.last() += tandaAwal
+        }
+        return kelompok
     }
 
     private class PengisiBaris(
@@ -83,17 +116,20 @@ class PenyusunLebarLayar(
         private var lebarBaris = 0f
 
         fun tambah(
-            kata: KataTampil,
+            kelompok: List<KataTampil>,
             awalSurat: Int?,
         ) {
-            val lebar = pengukur.lebar(kata.teks) + if (kata.akhirAyat != null) jarakKata + lebarPenandaAyat else 0f
-            val perluBaruKarenaJenis = baris.isNotEmpty() && baris.first().kepalaSurat != kata.kepalaSurat
+            val lebar = kelompok.sumOf { lebarKata(it).toDouble() }.toFloat() + jarakKata * (kelompok.size - 1)
+            val perluBaruKarenaJenis = baris.isNotEmpty() && baris.first().kepalaSurat != kelompok.first().kepalaSurat
             val tidakMuat = baris.isNotEmpty() && lebarBaris + jarakKata + lebar > lebarTersedia
             if (perluBaruKarenaJenis || tidakMuat || awalSurat != null) tutupBaris()
             if (baris.isEmpty()) awalSuratBaris = awalSurat
             lebarBaris = if (baris.isEmpty()) lebar else lebarBaris + jarakKata + lebar
-            baris += kata
+            baris += kelompok
         }
+
+        private fun lebarKata(kata: KataTampil): Float =
+            pengukur.lebar(kata.teks) + if (kata.akhirAyat != null) jarakKata + lebarPenandaAyat else 0f
 
         fun tutupBaris() {
             if (baris.isEmpty()) return
@@ -109,3 +145,11 @@ class PenyusunLebarLayar(
         }
     }
 }
+
+/** Tanda rub' hizb (U+06DE): berdiri sendiri di depan kata pertama ayat, jadi ikut kata sesudahnya. */
+private const val TANDA_RUB_HIZB = '\u06DE'
+
+/** Token tanpa huruf = tanda waqaf, sajdah, atau rub' hizb; bukan kata (BR-01, ADR-0013). */
+private fun String.isTandaBerdiri(): Boolean = none { it.isLetter() }
+
+private fun String.isTandaAwal(): Boolean = all { it == TANDA_RUB_HIZB }

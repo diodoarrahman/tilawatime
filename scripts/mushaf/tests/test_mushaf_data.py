@@ -11,6 +11,7 @@ from pathlib import Path
 from mushaf_data import (
     JUMLAH_AYAT,
     JUMLAH_HALAMAN,
+    TANDA,
     DataRusak,
     baca_daftar,
     baca_halaman,
@@ -18,6 +19,7 @@ from mushaf_data import (
     bangun_bundel,
     buat_notice,
     checksum_ayat,
+    hitung_tanda,
     ke_json,
     periksa_bundel,
 )
@@ -112,6 +114,16 @@ class TesBundel(unittest.TestCase):
         self.assertEqual(len(masalah), 1)
         self.assertIn("kata berbeda", masalah[0])
 
+    def test_periksaBundelMenangkapJumlahTandaWaqafBerbeda(self) -> None:
+        ayat = [(1, 1, "kata1 \u06d6 kata2"), (1, 2, "kata3 \u06e9")]
+        halaman = [(1, 1)] * JUMLAH_HALAMAN
+        bundel = bangun_bundel(ayat, halaman, {})
+        self.assertEqual(periksa_bundel(bundel, ayat, halaman), [])
+        self.assertEqual(hitung_tanda(ayat)["\u06d6"], 1)
+        bundel["ayat"][0][2] = "kata1 kata2"
+        masalah = periksa_bundel(bundel, ayat, halaman)
+        self.assertTrue(any("jumlah tanda waqaf sad-lam-ya" in m for m in masalah), masalah)
+
     def test_periksaBundelMenangkapAyatHilangDanHalamanBeda(self) -> None:
         bundel = bangun_bundel(self.ayat, self.halaman, {})
         bundel["halaman"][3] = [1, 2]
@@ -167,11 +179,16 @@ class TesBundelDiRepo(unittest.TestCase):
             )
             self.assertGreater(len(kata), 4, surat)
 
-    def test_semuaTokenMengandungHurufSehinggaTidakAdaKataBerdiriSendiriYangDikecualikan(self) -> None:
+    def test_tokenTanpaHurufHanyalahTandaWaqafSajdahDanRubDanSemuaTandaAda(self) -> None:
         bundel = json.loads((RESOURCES / "files" / "mushaf" / "mushaf.json").read_text(encoding="utf-8"))
         for surat, ayat, teks in bundel["ayat"]:
             for kata in teks.split(" "):
-                self.assertTrue(any(unicodedata.category(c).startswith("L") for c in kata), (surat, ayat))
+                if not any(unicodedata.category(c).startswith("L") for c in kata):
+                    self.assertIn(kata, TANDA, (surat, ayat))
+        jumlah = hitung_tanda([(s, a, t) for s, a, t in bundel["ayat"]])
+        for tanda, nama in TANDA.items():
+            self.assertGreater(jumlah[tanda], 0, nama)
+        self.assertEqual(jumlah["\u06e9"], 15)
 
 
 class TesDaftar(unittest.TestCase):

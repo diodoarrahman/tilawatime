@@ -10,10 +10,12 @@ M3 perlu sumber teks, font, dan aturan tampil yang bisa diperiksa kata per kata 
 dan tidak bergantung pada data letak baris cetakan.
 
 ## Keputusan
-1. **Teks**: Tanzil, jenis Uthmani, versi 1.1, diunduh tanpa opsi tambahan (alamat unduhan tanpa parameter opsi).
-   Disalin skrip apa adanya; tidak ada teks yang diketik atau diubah. Hasil unduhan tidak memuat tanda waqaf
-   berdiri sendiri, tanda sajdah, atau tanda rub' hizb; tanda kecil Qur'ani (mis. U+06DF, U+06E5, U+06E6)
-   menempel di dalam kata. Tatweel (U+0640) ada di 812 tempat dan dibiarkan.
+1. **Teks**: Tanzil, jenis Uthmani, versi 1.1, diunduh dengan opsi tanda waqaf
+   (`marks=true`), tanda sajdah (`sajdah=true`), dan tanda rub' hizb (`rub=true`); alamat lengkap ada di
+   `scripts/mushaf/ambil_sumber.py`. Unduhan pertama tanpa opsi itu tidak memuat tanda tersebut, jadi diganti.
+   Disalin skrip apa adanya; tidak ada teks yang diketik atau diubah. Tanda berdiri sendiri (dipisah spasi dari
+   kata): U+06D6 صلى, U+06D7 قلى, U+06D8 م, U+06D9 لا, U+06DA ج, U+06DB tiga titik, sajdah U+06E9 (15 tempat),
+   rub' hizb U+06DE (199 tempat). Tanda kecil Qur'ani (mis. U+06DF, U+06E5, U+06E6) menempel di dalam kata. Tatweel (U+0640) ada di 812 tempat dan dibiarkan.
 2. **Font**: Amiri Quran 1.003, `AmiriQuran-Regular.ttf` (136.920 bita, SHA-256 `e2a47644...829455c`), satu berkas
    untuk semua halaman, dipakai tanpa diubah dan tanpa subset. Diambil dari repo Google Fonts pada commit
    `2e4388d444fb67f7e20cc75a72d1f3addfd18d31`. Berkas lisensi font (`OFL-AmiriQuran.txt`) ikut di bundel.
@@ -25,7 +27,10 @@ dan tidak bergantung pada data letak baris cetakan.
    (halaman 604 sampai 114:6); ayat dimiliki halaman tempat ia dimulai.
 5. **Unit** (usulan, menunggu BR-01 di SPEC). Definisi dipakai M3 dan M4:
    - **Kata** = token hasil memecah teks ayat pada spasi tunggal. Token yang berdiri sendiri tanpa satu pun huruf
-     (tanda waqaf atau simbol) tidak dihitung. Pada data v1 tidak ada token seperti itu; test menjaganya.
+     (tanda waqaf, sajdah, atau rub' hizb) tidak dihitung, jadi jumlah unit (1.810) tidak berubah oleh tanda itu.
+     Pemeriksa L-07 membandingkan jumlah tiap tanda di bundel dengan sumber, dan test menjaga bahwa token tanpa
+     huruf hanyalah tanda yang dikenal. Penyusun baris menjaga tanda waqaf dan sajdah tetap ikut kata sebelumnya,
+     dan tanda rub' hizb ikut kata sesudahnya (tidak ada tanda yatim di awal atau akhir baris).
    - **Basmalah** di awal ayat 1 (lihat poin 6) tidak dihitung.
    - Halaman dengan *n* ayat: bila *n* < 3, jumlah unit = *n* (satu ayat satu unit). Bila *n* ≥ 3, selalu 3 unit.
    - Misalkan *Ci* = jumlah kata kumulatif sampai akhir ayat ke-*i*, *T* = total kata halaman.

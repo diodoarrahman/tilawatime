@@ -136,7 +136,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 == Font nama surat: Aref Ruqaa Bold ==
-Sumber: https://fonts.google.com/specimen/Aref+Ruqaa (berkas lisensi di bawah disalin apa adanya)
+Sumber: https://fonts.google.com/specimen/Aref+Ruqaa (lisensi di bawah disalin apa adanya)
 
 Copyright 2015-2020 The Aref Ruqaa Project Authors (https://github.com/alif-type/aref-ruqaa), with Reserved Font Name EURM10.
 

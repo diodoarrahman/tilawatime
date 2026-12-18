@@ -23,6 +23,19 @@ _JUZ_RE = re.compile(r'<juz\s+index="(\d+)"\s+sura="(\d+)"\s+aya="(\d+)"\s*/>')
 JUMLAH_SURAT = 114
 JUMLAH_JUZ = 30
 
+# Tanda yang berdiri sendiri di teks Tanzil bila opsi marks/sajdah/rub dipakai (ADR-0013 poin 1).
+# Bukan huruf, jadi tidak dihitung sebagai kata (BR-01); nama ini hanya untuk pesan pemeriksa.
+TANDA = {
+    "\u06d6": "waqaf sad-lam-ya (صلى)",
+    "\u06d7": "waqaf qaf-lam-ya (قلى)",
+    "\u06d8": "waqaf mim (م)",
+    "\u06d9": "waqaf lam-alif (لا)",
+    "\u06da": "waqaf jim (ج)",
+    "\u06db": "waqaf tiga titik",
+    "\u06de": "rub' hizb",
+    "\u06e9": "sajdah",
+}
+
 
 class DataRusak(ValueError):
     """Sumber atau bundel tidak sesuai format yang diharapkan."""
@@ -106,6 +119,11 @@ def checksum_ayat(ayat: list[Ayat]) -> str:
     return hashlib.sha256(isi.encode("utf-8")).hexdigest()
 
 
+def hitung_tanda(ayat: list[Ayat]) -> dict[str, int]:
+    """Jumlah tiap tanda waqaf/sajdah/rub' di seluruh teks (kunci = karakter tanda)."""
+    return {tanda: sum(teks.count(tanda) for _, _, teks in ayat) for tanda in TANDA}
+
+
 def bangun_bundel(ayat: list[Ayat], halaman: list[AwalHalaman], checksum_sumber: dict[str, str]) -> dict:
     kunci_ayat = {(surat, nomor) for surat, nomor, _ in ayat}
     for urutan, awal in enumerate(halaman, start=1):
@@ -142,6 +160,11 @@ def periksa_bundel(bundel: dict, ayat: list[Ayat], halaman: list[AwalHalaman]) -
         kata_bundel = str(satu[2]).split(" ")
         if kata_bundel != kata_sumber:
             masalah.append(f"kata berbeda di {surat}:{nomor}")
+    ayat_dari_bundel = [(int(s), int(a), str(t)) for s, a, t in ayat_bundel]
+    sumber_tanda, bundel_tanda = hitung_tanda(ayat), hitung_tanda(ayat_dari_bundel)
+    for tanda, nama in TANDA.items():
+        if sumber_tanda[tanda] != bundel_tanda[tanda]:
+            masalah.append(f"jumlah tanda {nama} bundel {bundel_tanda[tanda]}, sumber {sumber_tanda[tanda]}")
     return masalah
 
 
