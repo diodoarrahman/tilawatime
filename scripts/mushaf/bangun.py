@@ -31,6 +31,8 @@ DAFTAR = RESOURCES / "files" / "mushaf" / "daftar.json"
 NOTICE = RESOURCES / "files" / "mushaf" / "NOTICE.txt"
 OFL_FONT = RESOURCES / "files" / "mushaf" / "OFL-AmiriQuran.txt"
 FONT = RESOURCES / "font" / "amiri_quran.ttf"
+OFL_JUDUL = RESOURCES / "files" / "mushaf" / "OFL-ArefRuqaa.txt"
+FONT_JUDUL = RESOURCES / "font" / "aref_ruqaa_bold.ttf"
 
 
 def muat_sumber():
@@ -53,6 +55,10 @@ def main() -> int:
             masalah.append("font di composeResources berbeda dari sumber")
         if (SUMBER / "AmiriQuran-OFL.txt").read_bytes() != OFL_FONT.read_bytes():
             masalah.append("OFL-AmiriQuran.txt berbeda dari sumber")
+        if (SUMBER / "ArefRuqaa-Bold.ttf").read_bytes() != FONT_JUDUL.read_bytes():
+            masalah.append("font judul di composeResources berbeda dari sumber")
+        if (SUMBER / "ArefRuqaa-OFL.txt").read_bytes() != OFL_JUDUL.read_bytes():
+            masalah.append("OFL-ArefRuqaa.txt berbeda dari sumber")
         if ke_json(bangun_bundel(ayat, halaman, checksum)) != BUNDEL.read_text(encoding="utf-8"):
             masalah.append("mushaf.json tidak sama dengan hasil bangun ulang; jalankan bangun.py")
         daftar = ke_json(baca_daftar((SUMBER / "tanzil-quran-data.xml").read_text(encoding="utf-8")))
@@ -74,7 +80,14 @@ def main() -> int:
     )
     lisensi_font = (SUMBER / "AmiriQuran-OFL.txt").read_text(encoding="utf-8")
     OFL_FONT.write_bytes((SUMBER / "AmiriQuran-OFL.txt").read_bytes())
-    NOTICE.write_text(buat_notice(komentar, lisensi_font), encoding="utf-8", newline="\n")
+    OFL_JUDUL.write_bytes((SUMBER / "ArefRuqaa-OFL.txt").read_bytes())
+    FONT_JUDUL.parent.mkdir(parents=True, exist_ok=True)
+    FONT_JUDUL.write_bytes((SUMBER / "ArefRuqaa-Bold.ttf").read_bytes())
+    NOTICE.write_text(
+        buat_notice(komentar, lisensi_font, (SUMBER / "ArefRuqaa-OFL.txt").read_text(encoding="utf-8")),
+        encoding="utf-8",
+        newline="\n",
+    )
     FONT.parent.mkdir(parents=True, exist_ok=True)
     FONT.write_bytes((SUMBER / "AmiriQuran-Regular.ttf").read_bytes())
     print(f"Ditulis: {BUNDEL.relative_to(AKAR)}, {NOTICE.name}, {FONT.name}")

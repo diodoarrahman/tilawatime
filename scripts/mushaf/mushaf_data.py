@@ -145,7 +145,7 @@ def periksa_bundel(bundel: dict, ayat: list[Ayat], halaman: list[AwalHalaman]) -
     return masalah
 
 
-def buat_notice(komentar_tanzil: list[str], lisensi_font: str) -> str:
+def buat_notice(komentar_tanzil: list[str], lisensi_font: str, lisensi_font_judul: str = "") -> str:
     """Pemberitahuan sumber untuk data bundel dan layar Tentang (BR-20). Isi sumber disalin apa adanya."""
     bagian = [
         "TilawaTime - sumber teks dan font mushaf",
@@ -167,4 +167,12 @@ def buat_notice(komentar_tanzil: list[str], lisensi_font: str) -> str:
         lisensi_font.rstrip("\n"),
         "",
     ]
+    if lisensi_font_judul:
+        bagian += [
+            "== Font nama surat: Aref Ruqaa Bold ==",
+            "Sumber: https://fonts.google.com/specimen/Aref+Ruqaa (lisensi di bawah disalin apa adanya)",
+            "",
+            lisensi_font_judul.rstrip("\n"),
+            "",
+        ]
     return "\n".join(bagian)

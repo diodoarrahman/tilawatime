@@ -146,6 +146,8 @@ class TesBundelDiRepo(unittest.TestCase):
         self.assertEqual(checksum_ayat(ayat), checksum["tanzil-uthmani.txt"])
         font = (RESOURCES / "font" / "amiri_quran.ttf").read_bytes()
         self.assertEqual(hashlib.sha256(font).hexdigest(), checksum["AmiriQuran-Regular.ttf"])
+        judul = (RESOURCES / "font" / "aref_ruqaa_bold.ttf").read_bytes()
+        self.assertEqual(hashlib.sha256(judul).hexdigest(), checksum["ArefRuqaa-Bold.ttf"])
 
     def test_br21BasmalahTanzilDiAwalAyatSatuSetiapSuratKecualiFatihahDanTaubah(self) -> None:
         """Empat kata pertama ayat 1 = basmalah (surat 95 dan 97 memakai ejaan dengan syaddah tambahan)."""

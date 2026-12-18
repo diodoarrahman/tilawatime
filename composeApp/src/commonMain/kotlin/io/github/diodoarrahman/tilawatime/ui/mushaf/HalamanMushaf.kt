@@ -19,6 +19,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -172,25 +173,45 @@ private fun PenandaAkhirAyat(
     }
 }
 
-/** Pita nama surat di awal tiap surat. Nama Arab disalin dari metadata sumber, tidak diketik. */
+/** Kata "surat" di depan nama pada pita: label hiasan, bukan teks Al-Qur'an. Namanya dari data sumber. */
+private const val LABEL_SURAT = "سورة"
+private const val UKURAN_HIASAN_DP = 8
+private const val SUDUT_PITA_DP = 12
+
+/** Pita kaligrafi di awal tiap surat: bingkai ganda, nama surat dari metadata sumber, dan hiasan belah ketupat. */
 @Composable
 private fun PitaSurat(
     nama: String,
     gaya: TextStyle,
 ) {
+    val bentuk = RoundedCornerShape(SUDUT_PITA_DP.dp)
+    val gayaNama =
+        gaya.copy(
+            fontFamily = arefRuqaaFamily(),
+            fontSize = gaya.fontSize * RASIO_NAMA_SURAT,
+            color = TilawaColors.ForestDeep,
+        )
     Box(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(vertical = 10.dp)
-                .background(TilawaColors.Leaf, RoundedCornerShape(SUDUT_SOROT_DP.dp))
-                .border(width = 1.dp, color = TilawaColors.Sage, shape = RoundedCornerShape(SUDUT_SOROT_DP.dp))
-                .padding(vertical = 4.dp),
+                .padding(vertical = 12.dp)
+                .background(TilawaColors.Leaf, bentuk)
+                .border(width = 1.5.dp, color = TilawaColors.Sage, shape = bentuk)
+                .padding(4.dp)
+                .border(width = 1.dp, color = TilawaColors.Sage.copy(alpha = 0.6f), shape = bentuk)
+                .padding(vertical = 2.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = nama,
-            style = gaya.copy(fontSize = gaya.fontSize * RASIO_NAMA_SURAT, color = TilawaColors.ForestDeep),
-        )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            HiasanBelahKetupat()
+            Text(text = "$LABEL_SURAT $nama", style = gayaNama)
+            HiasanBelahKetupat()
+        }
     }
+}
+
+@Composable
+private fun HiasanBelahKetupat() {
+    Box(modifier = Modifier.size(UKURAN_HIASAN_DP.dp).rotate(45f).background(TilawaColors.Sage))
 }
