@@ -44,6 +44,8 @@ import io.github.diodoarrahman.tilawatime.shared.domain.saldo.HasilUnit
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.IdUnit
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.ModeBaca
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.Momen
+import io.github.diodoarrahman.tilawatime.shared.verifikasi.keBahanPeriksa
+import io.github.diodoarrahman.tilawatime.shared.verifikasi.kontrak.KeadaanPeriksa
 import io.github.diodoarrahman.tilawatime.ui.komponen.LatarBercak
 import io.github.diodoarrahman.tilawatime.ui.navigasi.RUANG_NAVBAR_DP
 import io.github.diodoarrahman.tilawatime.ui.theme.TilawaColors
@@ -51,7 +53,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-private const val DETAK_HITUNG_MUNDUR_MS = 250L
 private const val LAMA_HASIL_TAMPIL_MS = 4_000L
 private const val SUDUT_HALAMAN_DP = 20
 
@@ -236,7 +237,7 @@ private fun HalamanPager(
     }
 }
 
-/** Kartu "Selesai baca" dan hitung mundurnya. Mengurus Momen mulai/selesai dan memanggil kontrak saldo. */
+/** Kartu "Selesai baca" dan keadaan pemeriksaannya. Mengurus Momen mulai/selesai dan memanggil kontrak saldo. */
 @Composable
 private fun KontrolUnit(
     unit: UnitBaca?,
@@ -248,17 +249,13 @@ private fun KontrolUnit(
 ) {
     if (unit == null || !sedangTampil) return
     var mulai by remember(unit.id) { mutableStateOf<Momen?>(null) }
-    var sisaMs by remember(unit.id) { mutableStateOf(waktuMinimalMs(unit)) }
+    var keadaan by remember(unit.id) { mutableStateOf<KeadaanPeriksa?>(null) }
     var hasil by remember { mutableStateOf<HasilUnit?>(null) }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(unit.id) {
-        val awal = mulai ?: sumber.jam.sekarang().also { mulai = it }
-        while (sisaMs > 0) {
-            sisaMs = waktuMinimalMs(unit) - (sumber.jam.sekarang().monotonikMs - awal.monotonikMs)
-            delay(DETAK_HITUNG_MUNDUR_MS)
-        }
-        sisaMs = 0
+        mulai = mulai ?: sumber.jam.sekarang()
+        sumber.pemeriksa.periksa(unit.keBahanPeriksa()).collect { keadaan = it }
     }
     LaunchedEffect(hasil) {
         if (hasil != null) {
@@ -268,12 +265,13 @@ private fun KontrolUnit(
     }
     KartuUnit(
         unit = unit,
-        sisaMs = sisaMs,
+        keadaan = keadaan,
         hasil = hasil,
         modifier = modifier,
         onSelesai = {
             val dari = mulai ?: return@KartuUnit
             scope.launch {
+                sumber.pemeriksa.berhenti()
                 val catatan = sumber.pencatat.catatUnitSelesai(unit.id, ModeBaca.SUARA, dari, sumber.jam.sekarang())
                 hasil = catatan
                 if (membuatKhatam(unit, catatan, jumlahUnit)) onKhatam()

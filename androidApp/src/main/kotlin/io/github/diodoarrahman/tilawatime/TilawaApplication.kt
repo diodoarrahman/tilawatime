@@ -13,6 +13,8 @@ import io.github.diodoarrahman.tilawatime.shared.domain.saldo.JedaDarurat
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.PencatatSaldo
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.SumberPenanda
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.SumberSaldo
+import io.github.diodoarrahman.tilawatime.shared.verifikasi.kontrak.PemeriksaBacaan
+import io.github.diodoarrahman.tilawatime.shared.verifikasi.sementara.PemeriksaSementara
 
 /**
  * Pintu masuk proses aplikasi, dan satu-satunya tempat yang membuat objek penting lalu membagikannya
@@ -32,6 +34,9 @@ class TilawaApplication : Application() {
     val sumberSaldo: SumberSaldo get() = bukuKasSaldo
     val jedaDarurat: JedaDarurat get() = bukuKasSaldo
     val sumberPenanda: SumberPenanda get() = bukuKasSaldo
+
+    /** Pemeriksa bacaan (ADR-0017). SEMENTARA: hanya menunggu waktu minimal; diganti pemeriksa suara (F-007). */
+    val pemeriksa: PemeriksaBacaan = PemeriksaSementara(jam)
 
     /** Aplikasi yang sedang dalam jeda darurat 5 menit (BR-08); hidup selama proses. */
     val jedaAktif = JedaAktif()

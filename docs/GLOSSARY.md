@@ -27,6 +27,9 @@ Istilah teknis yang sering muncul di repo ini, dengan bahasa sehari-hari.
 | KMP | Kotlin Multiplatform, satu kode Kotlin untuk Android dan iOS | Satu resep, dua dapur |
 | Koin | Penyambung bagian aplikasi (*dependency injection*) | Resepsionis yang mengantar tamu ke ruangan tepat |
 | Kontrak / antarmuka | Daftar fungsi yang harus ada, tanpa isinya; pemakai dan pengisi bekerja terpisah | Bentuk colokan listrik |
+| Verifikator / pemeriksa bacaan | Bagian yang memutuskan apakah pengguna benar-benar membaca unit yang diminta | Guru yang mendengarkan murid |
+| Colokan (kontrak) | Bentuk sambungan yang ditetapkan lebih dulu agar dua bagian bisa dibuat terpisah | Bentuk stopkontak |
+| VAD | Pendeteksi bagian suara vs hening, dipakai untuk memotong rekaman di jeda napas | Penjaga yang tahu kapan orang berhenti bicara |
 | KSP | Mesin yang menulis kode membosankan (mis. milik Room) saat build | Mesin fotokopi |
 | ktlint | Pemeriksa dan perapi gaya penulisan kode | Aturan ejaan |
 | Migrasi | Langkah mengubah struktur database tanpa menghilangkan isinya | Pindah rumah tanpa membuang barang |

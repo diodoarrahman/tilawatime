@@ -25,7 +25,7 @@ class MainActivity : ComponentActivity() {
         val tilawa = application as TilawaApplication
         val pengendali = PengendaliPenjagaAndroid(tilawa)
         // Layar mushaf memakai saldo yang SAMA dengan penjaga (buku kas Room), bukan tiruan di memori.
-        val sumberBaca = SumberBaca(tilawa.sumberPenanda, tilawa.pencatatSaldo, tilawa.jam)
+        val sumberBaca = SumberBaca(tilawa.sumberPenanda, tilawa.pencatatSaldo, tilawa.jam, tilawa.pemeriksa)
         permintaanTab = bacaPermintaan(intent)
         setContent {
             CompositionLocalProvider(LocalPengendaliPenjaga provides pengendali) {
