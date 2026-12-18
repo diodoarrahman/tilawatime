@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Setiap izin baru ditambahkan di milestone-nya dan harus sesuai ADR-0003.
-  M6 menambah: Usage Access, overlay, foreground service, notifikasi, boot. Mikrofon menyusul di M5.
+  M6 menambah: Usage Access, overlay, foreground service, notifikasi, boot. M5 menambah mikrofon.
   Dilarang: BIND_ACCESSIBILITY_SERVICE, QUERY_ALL_PACKAGES (lihat SPEC L-05).
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -14,6 +14,14 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!--
+      Verifikasi bacaan (M5, ADR-0005): suara hanya dibaca ke memori, tidak disimpan dan tidak dikirim (L-03, L-04).
+      Izin diminta saat pertama kali pengguna menekan tombol mikrofon, bukan saat aplikasi dibuka.
+      Mikrofon tidak wajib: HP tanpa mikrofon tetap bisa memasang aplikasi dan memakai mode tanpa suara (BR-10).
+    -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
     <!--
       Pengganti QUERY_ALL_PACKAGES (dilarang, L-05): hanya meminta "lihat aplikasi yang punya ikon peluncur"
