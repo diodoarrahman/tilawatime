@@ -16,6 +16,7 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 | F-010 | Khatam: penanda tilawah setelah unit terakhir belum didefinisikan | sedang | fixed-pending-audit |
 | F-011 | Tanda waqaf di data Tanzil tidak sama dengan mushaf cetak | sedang | diterima (batas v1) |
 | F-012 | Teks arti tanda waqaf (tooltip dan legenda) masih sementara | sedang | disetujui; tinjauan ustadz |
+| F-016 | Test migrasi Room (androidDeviceTest) tidak bisa jalan: skema JSON tidak ikut di assets APK uji | sedang | open |
 
 ## F-001: BR-08 tidak menyebut lama jeda darurat berlaku
 - Keparahan: sedang
@@ -140,3 +141,12 @@ Salin blok ini untuk temuan baru:
 - Reproduksi: langkah 1, 2, 3
 - Kriteria selesai: test X lulus, perilaku Y terlihat
 -->
+
+## F-016: Test migrasi Room tidak bisa jalan: skema JSON tidak ikut di assets APK uji
+- Keparahan: sedang
+- Status: open
+- Aturan terkait: L-06
+- Reproduksi: `./gradlew :shared:connectedAndroidDeviceTest` di emulator: `migrasiV1keV2...` (M6) dan `migrasiV2keV3...` (M7) gagal dengan `FileNotFoundException: Cannot find the schema file in the assets folder ... TilawaDatabase/1.json`. Skema sudah ada di `shared/schemas/`, tetapi plugin KMP-Android tidak memasukkannya ke assets APK uji. Dua cara yang dicoba tidak berhasil: `androidComponents.onVariants { ... sources.assets }` dan folder `src/androidDeviceTest/assets`.
+- Dampak: L-06 mewajibkan test migrasi; test-nya ada tetapi belum terbukti lulus. CI tidak menjalankannya. Migrasi v2 -> v3 hanya menambah tabel (AutoMigration, diperiksa saat build oleh Room), jadi risikonya rendah, tetapi bukan bukti.
+- Kriteria selesai: cara memasukkan `shared/schemas/**` ke assets `androidDeviceTest` ditemukan, dan kedua test migrasi lulus di emulator.
+
