@@ -1,9 +1,12 @@
 package io.github.diodoarrahman.tilawatime.penjaga
 
+import io.github.diodoarrahman.tilawatime.shared.domain.aturan.LAMA_JEDA_DARURAT_DETIK
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.Momen
 
-/** Lama satu jeda darurat berlaku: 5 menit (BR-08, keputusan F-001). */
-const val LAMA_JEDA_DARURAT_MS = 5 * 60 * 1_000L
+private const val MS_PER_DETIK = 1_000L
+
+/** Lama satu jeda darurat berlaku dalam milidetik; nilainya milik aturan main M4 (BR-08, F-001). */
+const val LAMA_JEDA_DARURAT_MS = LAMA_JEDA_DARURAT_DETIK * MS_PER_DETIK
 
 /**
  * Aplikasi yang sedang dalam jeda darurat (BR-08): tidak dicegat dan tidak memakai saldo selama

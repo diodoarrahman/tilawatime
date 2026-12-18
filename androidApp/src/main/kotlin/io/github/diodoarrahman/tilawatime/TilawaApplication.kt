@@ -3,9 +3,10 @@ package io.github.diodoarrahman.tilawatime
 import android.app.Application
 import io.github.diodoarrahman.tilawatime.penjaga.JamAndroid
 import io.github.diodoarrahman.tilawatime.penjaga.JedaAktif
+import io.github.diodoarrahman.tilawatime.penjaga.ZonaWaktuAndroid
 import io.github.diodoarrahman.tilawatime.shared.data.db.TilawaDatabase
 import io.github.diodoarrahman.tilawatime.shared.data.db.buatDatabase
-import io.github.diodoarrahman.tilawatime.shared.data.sementara.SaldoDiMemori
+import io.github.diodoarrahman.tilawatime.shared.data.saldo.BukuKasSaldo
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.Jam
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.JedaDarurat
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.PencatatSaldo
@@ -21,12 +22,11 @@ class TilawaApplication : Application() {
 
     val jam: Jam = JamAndroid
 
-    // SEMENTARA (ADR-0012): satu objek di memori mengisi semua kontrak saldo sampai implementasi M4 masuk.
-    // Satu-satunya tempat yang perlu diganti; layar dan penjaga hanya melihat antarmukanya.
-    private val saldoSementara by lazy { SaldoDiMemori() }
-    val pencatatSaldo: PencatatSaldo get() = saldoSementara
-    val sumberSaldo: SumberSaldo get() = saldoSementara
-    val jedaDarurat: JedaDarurat get() = saldoSementara
+    // Satu objek mengisi seluruh kontrak saldo (ADR-0012), di atas buku kas Room (ADR-0006).
+    private val bukuKasSaldo by lazy { BukuKasSaldo(database.bukuKasDao(), jam, ZonaWaktuAndroid) }
+    val pencatatSaldo: PencatatSaldo get() = bukuKasSaldo
+    val sumberSaldo: SumberSaldo get() = bukuKasSaldo
+    val jedaDarurat: JedaDarurat get() = bukuKasSaldo
 
     /** Aplikasi yang sedang dalam jeda darurat 5 menit (BR-08); hidup selama proses. */
     val jedaAktif = JedaAktif()
