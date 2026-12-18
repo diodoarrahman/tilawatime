@@ -1,6 +1,6 @@
 # ADR-0009: Mushaf Madinah 15 baris, unit 5 baris
 
-- Status: Diterima
+- Status: Diganti sebagian oleh ADR-0013 (sumber data letak baris, tata letak 15 baris, satuan unit 5 baris)
 - Tanggal: 2026-12-16
 
 ## Keputusan

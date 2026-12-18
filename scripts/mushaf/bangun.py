@@ -20,6 +20,7 @@ AKAR = Path(__file__).resolve().parents[2]
 RESOURCES = AKAR / "composeApp" / "src" / "commonMain" / "composeResources"
 BUNDEL = RESOURCES / "files" / "mushaf" / "mushaf.json"
 NOTICE = RESOURCES / "files" / "mushaf" / "NOTICE.txt"
+OFL_FONT = RESOURCES / "files" / "mushaf" / "OFL-AmiriQuran.txt"
 FONT = RESOURCES / "font" / "amiri_quran.ttf"
 
 
@@ -41,6 +42,8 @@ def main() -> int:
         masalah = periksa_bundel(json.loads(BUNDEL.read_text(encoding="utf-8")), ayat, halaman)
         if (SUMBER / "AmiriQuran-Regular.ttf").read_bytes() != FONT.read_bytes():
             masalah.append("font di composeResources berbeda dari sumber")
+        if (SUMBER / "AmiriQuran-OFL.txt").read_bytes() != OFL_FONT.read_bytes():
+            masalah.append("OFL-AmiriQuran.txt berbeda dari sumber")
         if ke_json(bangun_bundel(ayat, halaman, checksum)) != BUNDEL.read_text(encoding="utf-8"):
             masalah.append("mushaf.json tidak sama dengan hasil bangun ulang; jalankan bangun.py")
         for satu in masalah[:20]:
@@ -53,6 +56,7 @@ def main() -> int:
     BUNDEL.parent.mkdir(parents=True, exist_ok=True)
     BUNDEL.write_text(ke_json(bangun_bundel(ayat, halaman, checksum)), encoding="utf-8", newline="\n")
     lisensi_font = (SUMBER / "AmiriQuran-OFL.txt").read_text(encoding="utf-8")
+    OFL_FONT.write_bytes((SUMBER / "AmiriQuran-OFL.txt").read_bytes())
     NOTICE.write_text(buat_notice(komentar, lisensi_font), encoding="utf-8", newline="\n")
     FONT.parent.mkdir(parents=True, exist_ok=True)
     FONT.write_bytes((SUMBER / "AmiriQuran-Regular.ttf").read_bytes())

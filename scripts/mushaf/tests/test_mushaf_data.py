@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import unicodedata
 import unittest
 from pathlib import Path
 
@@ -144,3 +145,27 @@ class TesBundelDiRepo(unittest.TestCase):
         self.assertEqual(checksum_ayat(ayat), checksum["tanzil-uthmani.txt"])
         font = (RESOURCES / "font" / "amiri_quran.ttf").read_bytes()
         self.assertEqual(hashlib.sha256(font).hexdigest(), checksum["AmiriQuran-Regular.ttf"])
+
+    def test_br21BasmalahTanzilDiAwalAyatSatuSetiapSuratKecualiFatihahDanTaubah(self) -> None:
+        """Empat kata pertama ayat 1 = basmalah (surat 95 dan 97 memakai ejaan dengan syaddah tambahan)."""
+        bundel = json.loads((RESOURCES / "files" / "mushaf" / "mushaf.json").read_text(encoding="utf-8"))
+        teks = {(s, a): t for s, a, t in bundel["ayat"]}
+        basmalah = teks[(1, 1)].split(" ")
+        syaddah = "\u0651"
+        for surat in range(2, 115):
+            kata = teks[(surat, 1)].split(" ")
+            if surat == 9:
+                self.assertNotEqual(
+                    [k.replace(syaddah, "") for k in kata[:4]], [k.replace(syaddah, "") for k in basmalah]
+                )
+                continue
+            self.assertEqual(
+                [k.replace(syaddah, "") for k in kata[:4]], [k.replace(syaddah, "") for k in basmalah], surat
+            )
+            self.assertGreater(len(kata), 4, surat)
+
+    def test_semuaTokenMengandungHurufSehinggaTidakAdaKataBerdiriSendiriYangDikecualikan(self) -> None:
+        bundel = json.loads((RESOURCES / "files" / "mushaf" / "mushaf.json").read_text(encoding="utf-8"))
+        for surat, ayat, teks in bundel["ayat"]:
+            for kata in teks.split(" "):
+                self.assertTrue(any(unicodedata.category(c).startswith("L") for c in kata), (surat, ayat))

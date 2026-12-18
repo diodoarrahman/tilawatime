@@ -21,12 +21,15 @@ FOLDER = Path(__file__).resolve().parent
 SUMBER = FOLDER / "sumber"
 CHECKSUM = FOLDER / "sumber.sha256.json"
 
-# Nama berkas lokal -> alamat unduh. Versi Tanzil: Uthmani 1.1; font dari repo Google Fonts (OFL).
+# Nama berkas lokal -> alamat unduh. Teks: Tanzil Uthmani 1.1, tanpa opsi tambahan (tanpa parameter opsi).
+# Font: Amiri Quran 1.003 dari repo Google Fonts, dikunci ke satu commit supaya tidak bergeser.
+COMMIT_FONT = "2e4388d444fb67f7e20cc75a72d1f3addfd18d31"
+ALAMAT_FONT = f"https://raw.githubusercontent.com/google/fonts/{COMMIT_FONT}/ofl/amiriquran"
 UNDUHAN = {
     "tanzil-uthmani.txt": "https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=txt-2&agree=true",
     "tanzil-quran-data.xml": "https://tanzil.net/res/text/metadata/quran-data.xml",
-    "AmiriQuran-Regular.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/amiriquran/AmiriQuran-Regular.ttf",
-    "AmiriQuran-OFL.txt": "https://raw.githubusercontent.com/google/fonts/main/ofl/amiriquran/OFL.txt",
+    "AmiriQuran-Regular.ttf": f"{ALAMAT_FONT}/AmiriQuran-Regular.ttf",
+    "AmiriQuran-OFL.txt": f"{ALAMAT_FONT}/OFL.txt",
 }
 BERKAS_TEKS = "tanzil-uthmani.txt"
 
