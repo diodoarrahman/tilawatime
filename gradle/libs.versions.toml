@@ -23,6 +23,8 @@ androidx-test = "1.7.0"
 androidx-test-ext-junit = "1.3.0"
 # KSP = mesin pembuat kode yang dipakai Room saat build. Nomornya terlepas dari versi Kotlin.
 ksp = "2.3.16"
+# M5: mesin pengenal suara di HP (ADR-0005). Sama dengan versi Python di tools/asr-test/requirements.txt.
+sherpa-onnx = "2.0.4"
 
 # Compose 1.13 butuh compileSdk 37.1. compileSdk hanya menentukan API yang boleh dipakai,
 # bukan perilaku aplikasi di HP (itu targetSdk).
