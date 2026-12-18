@@ -32,7 +32,7 @@ Status: **v1, disepakati 2026-12-16.** Bagian bertanda *usulan* belum diputuskan
 | BR-12 | Durasi dihitung dengan jam monotonik perangkat (`elapsedRealtime`), bukan jam dinding. Perubahan jam/zona waktu dicatat. | Memundurkan jam HP 1 jam tidak mengembalikan saldo yang sudah terpakai dan tidak membuka ulang BR-05. |
 | BR-13 | Klon aplikasi (*dual apps*/*app clone*) dari aplikasi yang diblokir ikut diblokir. | Klon Instagram di profil kedua terkunci saat saldo habis. |
 | BR-14 | Bila izin penting dicabut atau layanan penjaga mati, tampilkan notifikasi "Perlindungan nonaktif" dan catat kejadiannya. | Mencabut Usage Access memunculkan notifikasi dalam 1 menit *(batas waktu usulan)*. |
-| BR-15 | Saat onboarding, uji baca 5 baris pertama yang lulus langsung memberi menit 1 unit. | Uji baca lulus: saldo = nilai 1 unit. |
+| BR-15 | Saat onboarding, uji baca 5 baris pertama yang lulus langsung memberi menit 1 unit. Uji baca boleh dilewati; saldo awal tanpa uji baca = 0. | Uji baca lulus: saldo = nilai 1 unit. Uji baca dilewati: saldo = 0 dan aplikasi yang dikunci langsung terkunci. |
 | BR-16 | Setiap perubahan saldo dicatat sebagai baris baru di buku kas (masuk/keluar + alasan). Saldo = jumlah seluruh baris. | Tidak ada operasi yang mengubah atau menghapus baris buku kas lama (kecuali "Hapus semua data saya"). |
 | BR-17 | Streak bertambah bila pengguna menyelesaikan minimal 1 unit (suara atau tanpa suara) dalam satu hari kalender lokal. | Hari tanpa unit selesai memutus streak. |
 | BR-18 | Pengaturan menyediakan "Cabut izin analitik" dan "Hapus semua data saya". Hapus data menghapus seluruh database lokal setelah konfirmasi. | Setelah hapus data, aplikasi kembali ke onboarding. |
