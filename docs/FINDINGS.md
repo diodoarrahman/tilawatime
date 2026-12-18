@@ -5,7 +5,7 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 | ID | Judul | Keparahan | Status |
 |---|---|---|---|
 | F-001 | BR-08 tidak menyebut lama jeda darurat berlaku | sedang | fixed-pending-audit |
-| F-002 | BR-05 (24 jam) vs BR-12 (jam monotonik) melintasi restart HP | sedang | needs-human |
+| F-002 | BR-05 (24 jam) vs BR-12 (jam monotonik) melintasi restart HP | sedang | fixed-pending-audit |
 | F-003 | Halaman 1-2 mushaf Madinah tidak 15 baris penuh | sedang | needs-human |
 | F-004 | BR-13: aplikasi klon mungkin tidak terlihat di Usage Access | tinggi | menunggu uji HP |
 | F-005 | BR-09 tidak menyebut aplikasi peluncur (launcher/home) | sedang | fixed-pending-audit |
@@ -16,6 +16,7 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 - Status: fixed-pending-audit
 - Keputusan Diodo 2026-12-18: jeda berlaku 5 menit setelah hitung mundur; SPEC BR-08 diubah. M6: `JedaAktif`, `LAMA_JEDA_DARURAT_MS`. M4: `JedaDarurat` tidak perlu menyimpan lama jeda, hanya hitung mundur + pencatatan.
 - Aturan terkait: BR-08
+- Keputusan Diodo 2026-12-18: opsi A, jeda berlaku 5 menit lalu terkunci lagi. Konstanta `LAMA_JEDA_DARURAT_DETIK` dibaca M4 dan M6.
 - Reproduksi: hitung mundur selesai, jeda aktif. Berapa lama aplikasi terbuka? Sekali buka, 5 menit, atau sampai ditutup?
 - Kriteria selesai: SPEC menyebut durasi jeda; `JedaDarurat` M4 dan M6 memakainya, dengan test.
 
@@ -23,6 +24,7 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 - Keparahan: sedang
 - Status: needs-human
 - Aturan terkait: BR-05, BR-12, ADR-0006
+- Keputusan Diodo 2026-12-18: opsi A. Jam dinding hanya dipakai bila restart terdeteksi (monotonik sekarang < monotonik bacaan sebelumnya). Restart yang tak terdeteksi (uptime baru sudah melewati uptime lama) hanya membuat selisih terlihat lebih kecil, jadi condong menolak, tidak pernah memberi menit ekstra. Selisih dinding negatif dianggap belum 24 jam.
 - Reproduksi: unit selesai pukul 08.00, HP restart, `elapsedRealtime` kembali ke 0. Jarak 24 jam setelah restart
   hanya bisa diukur dengan jam dinding, yang bisa diubah pengguna.
 - Kriteria selesai: SPEC menetapkan aturan (mis. jam dinding hanya untuk BR-05 melintasi restart); test BR05 mencakupnya.

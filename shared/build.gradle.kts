@@ -67,3 +67,26 @@ dependencies {
     // KSP = mesin fotokopi: menulis kode Room yang membosankan saat build.
     add("kspAndroid", libs.room3.compiler)
 }
+
+// Cakupan test minimal 80% untuk otak aturan (CLAUDE.md). Kode buatan Room (*_Impl) dan perakit database
+// Android tidak ikut dihitung: mereka diuji di emulator (androidDeviceTest), bukan di laptop.
+kover {
+    reports {
+        filters {
+            excludes {
+                classes(
+                    "*_Impl",
+                    "*_Impl\$*",
+                    "*DatabaseConstructor",
+                    "*.BuatDatabaseKt",
+                    "*.TilawaDatabase",
+                )
+            }
+        }
+        verify {
+            rule {
+                minBound(80)
+            }
+        }
+    }
+}
