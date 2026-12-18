@@ -2,7 +2,7 @@
 
 Aturan main (BR = *business rule*) dan larangan (L) yang harus dipatuhi kode.
 Setiap aturan punya **kriteria uji**: kalimat yang bisa langsung diubah menjadi test.
-Test merujuk nomornya (mis. `BR03_...`). Nomor tidak pernah dipakai ulang; aturan yang dihapus ditandai *dicabut*.
+Test merujuk nomornya (mis. `br03...` di nama fungsi test). Nomor tidak pernah dipakai ulang; aturan yang dihapus ditandai *dicabut*.
 
 Status: **v1, disepakati 2026-12-16.** Bagian bertanda *usulan* belum diputuskan. Perubahan aturan = ubah file ini lewat PR + catat alasannya.
 
