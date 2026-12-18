@@ -1,5 +1,6 @@
 package io.github.diodoarrahman.tilawatime.verifikasi
 
+import io.github.diodoarrahman.tilawatime.shared.verifikasi.kontrak.HasilIzinMikrofon
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -24,17 +25,17 @@ class PerekamSuaraTest {
 
     @Test
     fun izinDiberikanBerartiDiizinkan() {
-        assertEquals(HasilMintaIzin.DIIZINKAN, hasilMintaIzin(diizinkan = true, perluPenjelasan = false))
-        assertEquals(HasilMintaIzin.DIIZINKAN, hasilMintaIzin(diizinkan = true, perluPenjelasan = true))
+        assertEquals(HasilIzinMikrofon.DIIZINKAN, hasilMintaIzin(diizinkan = true, perluPenjelasan = false))
+        assertEquals(HasilIzinMikrofon.DIIZINKAN, hasilMintaIzin(diizinkan = true, perluPenjelasan = true))
     }
 
     @Test
     fun ditolakTapiMasihBolehDitanyaLagiBerartiDitolakBiasa() {
-        assertEquals(HasilMintaIzin.DITOLAK, hasilMintaIzin(diizinkan = false, perluPenjelasan = true))
+        assertEquals(HasilIzinMikrofon.DITOLAK, hasilMintaIzin(diizinkan = false, perluPenjelasan = true))
     }
 
     @Test
     fun ditolakTanpaBolehDitanyaLagiBerartiPermanen() {
-        assertEquals(HasilMintaIzin.DITOLAK_PERMANEN, hasilMintaIzin(diizinkan = false, perluPenjelasan = false))
+        assertEquals(HasilIzinMikrofon.DITOLAK_PERMANEN, hasilMintaIzin(diizinkan = false, perluPenjelasan = false))
     }
 }

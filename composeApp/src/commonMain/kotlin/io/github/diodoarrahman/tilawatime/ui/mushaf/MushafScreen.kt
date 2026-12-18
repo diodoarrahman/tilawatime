@@ -23,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -31,6 +32,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -44,8 +46,8 @@ import io.github.diodoarrahman.tilawatime.shared.domain.saldo.HasilUnit
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.IdUnit
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.ModeBaca
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.Momen
+import io.github.diodoarrahman.tilawatime.shared.verifikasi.KendaliPemeriksaan
 import io.github.diodoarrahman.tilawatime.shared.verifikasi.keBahanPeriksa
-import io.github.diodoarrahman.tilawatime.shared.verifikasi.kontrak.KeadaanPeriksa
 import io.github.diodoarrahman.tilawatime.ui.komponen.LatarBercak
 import io.github.diodoarrahman.tilawatime.ui.navigasi.RUANG_NAVBAR_DP
 import io.github.diodoarrahman.tilawatime.ui.theme.TilawaColors
@@ -237,7 +239,7 @@ private fun HalamanPager(
     }
 }
 
-/** Kartu "Selesai baca" dan keadaan pemeriksaannya. Mengurus Momen mulai/selesai dan memanggil kontrak saldo. */
+/** Kartu membaca dan keadaan pemeriksaannya. Mengurus Momen mulai/selesai dan memanggil kontrak saldo. */
 @Composable
 private fun KontrolUnit(
     unit: UnitBaca?,
@@ -249,14 +251,26 @@ private fun KontrolUnit(
 ) {
     if (unit == null || !sedangTampil) return
     var mulai by remember(unit.id) { mutableStateOf<Momen?>(null) }
-    var keadaan by remember(unit.id) { mutableStateOf<KeadaanPeriksa?>(null) }
     var hasil by remember { mutableStateOf<HasilUnit?>(null) }
     val scope = rememberCoroutineScope()
-
-    LaunchedEffect(unit.id) {
-        mulai = mulai ?: sumber.jam.sekarang()
-        sumber.pemeriksa.periksa(unit.keBahanPeriksa()).collect { keadaan = it }
+    val catatSelesai by rememberUpdatedState {
+        val dari = mulai
+        if (dari != null) {
+            scope.launch {
+                val catatan = sumber.pencatat.catatUnitSelesai(unit.id, ModeBaca.SUARA, dari, sumber.jam.sekarang())
+                hasil = catatan
+                if (membuatKhatam(unit, catatan, jumlahUnit)) onKhatam()
+            }
+        }
     }
+    val kendali =
+        remember(unit.id) {
+            KendaliPemeriksaan(sumber.pemeriksa, sumber.mikrofon, unit.keBahanPeriksa(), scope) { catatSelesai() }
+        }
+    val tampilan by kendali.tampilan.collectAsState()
+    DisposableEffect(kendali) { onDispose { kendali.batal() } }
+
+    LaunchedEffect(unit.id) { mulai = mulai ?: sumber.jam.sekarang() }
     LaunchedEffect(hasil) {
         if (hasil != null) {
             delay(LAMA_HASIL_TAMPIL_MS)
@@ -265,17 +279,17 @@ private fun KontrolUnit(
     }
     KartuUnit(
         unit = unit,
-        keadaan = keadaan,
+        tampilan = tampilan,
         hasil = hasil,
         modifier = modifier,
-        onSelesai = {
-            val dari = mulai ?: return@KartuUnit
-            scope.launch {
-                sumber.pemeriksa.berhenti()
-                val catatan = sumber.pencatat.catatUnitSelesai(unit.id, ModeBaca.SUARA, dari, sumber.jam.sekarang())
-                hasil = catatan
-                if (membuatKhatam(unit, catatan, jumlahUnit)) onKhatam()
-            }
-        },
+        aksi =
+            AksiKartu(
+                mikrofon = kendali::tekanMikrofon,
+                selesai = kendali::selesai,
+                setujuiIzin = kendali::setujuiPenjelasanIzin,
+                tutupPesan = kendali::tutupPesan,
+                bukaPengaturan = kendali::bukaPengaturan,
+                modeTanpaSuara = sumber.bukaModeTanpaSuara,
+            ),
     )
 }

@@ -10,7 +10,7 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 | F-004 | BR-13: aplikasi klon mungkin tidak terlihat di Usage Access | tinggi | menunggu uji HP |
 | F-005 | BR-09 tidak menyebut aplikasi peluncur (launcher/home) | sedang | fixed-pending-audit |
 | F-006 | BR-14 "dalam 1 menit" tidak tercapai untuk layanan yang dibunuh sistem | sedang | fixed-pending-audit |
-| F-007 | Tombol "Selesai baca" hanyalah verifikator sementara | sedang | open |
+| F-007 | Tombol "Selesai baca" hanyalah verifikator sementara | sedang | fixed-pending-audit |
 | F-008 | Atribusi Tanzil dan Amiri Quran belum tampil di aplikasi | tinggi | open |
 | F-009 | Pengaturan menit per unit (BR-02) belum punya penyimpanan | rendah | open |
 | F-010 | Khatam: penanda tilawah setelah unit terakhir belum didefinisikan | sedang | fixed-pending-audit |
@@ -83,7 +83,7 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 
 ## F-007: Tombol "Selesai baca" hanyalah verifikator sementara
 - Keparahan: sedang
-- Status: open
+- Status: fixed-pending-audit (M5 PR 6: verifikasi suara terpasang; `PemeriksaSementara` dan `waktuMinimalMs` dihapus; menunggu uji HP + ambang PR 7)
 - Aturan terkait: BR-04, BR-06, ADR-0005
 - Reproduksi: buka tab Mushaf, tunggu hitung mundur, tekan "Selesai baca": unit dicatat selesai tanpa ada bacaan yang diverifikasi.
 - Kriteria selesai: M5 mengganti tombol dengan verifikasi suara; `TODO(M5)` di `KartuUnit.kt` dan `waktuMinimalMs` dihapus.

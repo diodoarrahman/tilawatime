@@ -6,17 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
-
-/** Hasil pengguna menjawab dialog izin mikrofon. */
-enum class HasilMintaIzin {
-    DIIZINKAN,
-
-    /** Ditolak, tetapi dialog masih boleh muncul lagi: jelaskan dulu kenapa mikrofon dibutuhkan. */
-    DITOLAK,
-
-    /** Ditolak dengan "jangan tanya lagi": satu-satunya jalan lewat pengaturan HP, atau mode tanpa suara. */
-    DITOLAK_PERMANEN,
-}
+import io.github.diodoarrahman.tilawatime.shared.verifikasi.kontrak.HasilIzinMikrofon
 
 /**
  * Menerjemahkan jawaban dialog izin. Hanya berlaku SETELAH dialog muncul: sebelum izin pernah diminta,
@@ -28,11 +18,11 @@ enum class HasilMintaIzin {
 fun hasilMintaIzin(
     diizinkan: Boolean,
     perluPenjelasan: Boolean,
-): HasilMintaIzin =
+): HasilIzinMikrofon =
     when {
-        diizinkan -> HasilMintaIzin.DIIZINKAN
-        perluPenjelasan -> HasilMintaIzin.DITOLAK
-        else -> HasilMintaIzin.DITOLAK_PERMANEN
+        diizinkan -> HasilIzinMikrofon.DIIZINKAN
+        perluPenjelasan -> HasilIzinMikrofon.DITOLAK
+        else -> HasilIzinMikrofon.DITOLAK_PERMANEN
     }
 
 /** `true` bila pengguna sudah mengizinkan aplikasi memakai mikrofon. */
