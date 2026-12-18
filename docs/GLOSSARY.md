@@ -18,14 +18,21 @@ Istilah teknis yang sering muncul di repo ini, dengan bahasa sehari-hari.
 | Foreground Service | Proses latar yang wajib menampilkan notifikasi agar tidak dimatikan sistem | Penjaga yang memakai rompi terang |
 | Gradle | Alat yang membangun aplikasi dari kode | Mandor proyek |
 | Inference | Memakai model AI yang sudah jadi untuk menebak | Koki memasak dari resep jadi |
+| DAO | Kelas yang berisi perintah baca/tulis ke satu tabel database | Petugas arsip yang boleh menaruh dan mengambil |
+| DI manual | Objek penting dibuat di satu tempat lalu dibagikan, tanpa library | Satu meteran listrik untuk seluruh rumah |
+| Entity | Bentuk satu baris di tabel database, ditulis sebagai kelas Kotlin | Formulir kosong untuk satu lembar arsip |
+| Font variabel | Satu berkas huruf yang ketebalannya bisa diatur | Satu keran dengan pengatur besar-kecil aliran |
+| Haze | Library efek kaca buram di belakang elemen | Kaca es di depan pemandangan |
 | Koin | Penyambung bagian aplikasi (*dependency injection*) | Resepsionis yang mengantar tamu ke ruangan tepat |
 | ktlint | Pemeriksa dan perapi gaya penulisan kode | Aturan ejaan |
 | KMP | Kotlin Multiplatform, satu kode Kotlin untuk Android dan iOS | Satu resep, dua dapur |
 | Migrasi | Langkah mengubah struktur database tanpa menghilangkan isinya | Pindah rumah tanpa membuang barang |
 | ONNX | Format file model AI yang bisa dijalankan di banyak mesin | Format PDF untuk model |
+| KSP | Mesin yang menulis kode membosankan (mis. milik Room) saat build | Mesin fotokopi |
 | Overlay | Tampilan yang muncul di atas aplikasi lain | Tirai yang diturunkan |
 | PR | *Pull request*, usulan perubahan yang ditinjau sebelum masuk `main` | Surat pengajuan yang perlu tanda tangan |
 | Renovate | Robot yang membuka PR saat ada versi baru paket | Pengingat servis kendaraan |
+| Rute bertipe | Alamat layar berupa objek Kotlin, bukan teks | Alamat rumah bernomor, bukan "rumah yang biru" |
 | Room | Database SQLite resmi Android | Lemari arsip berlabel |
 | sherpa-onnx | Mesin untuk menjalankan model suara ONNX di HP | Pemutar untuk file model |
 | StateFlow | Aliran data keadaan layar yang selalu punya nilai terbaru | Papan skor yang diperbarui langsung |
