@@ -13,20 +13,27 @@ Istilah teknis yang sering muncul di repo ini, dengan bahasa sehari-hari.
 | Conventional commits | Format pesan commit: `jenis(bagian): ringkasan` | Label di map arsip |
 | Coroutines | Cara Kotlin menjalankan pekerjaan lama tanpa membekukan layar | Pelayan yang mencatat pesanan lalu melayani meja lain |
 | CTC | Cara model AI menyejajarkan suara dengan huruf tanpa tahu posisi pastinya | Mencocokkan lirik dengan lagu |
+| DAO | Kelas yang berisi perintah baca/tulis ke satu tabel database | Petugas arsip yang boleh menaruh dan mengambil |
 | detekt | Pemeriksa kualitas kode Kotlin (kode terlalu rumit, angka ajaib, dll.) | Editor naskah |
+| DI manual | Objek penting dibuat di satu tempat lalu dibagikan, tanpa library | Satu meteran listrik untuk seluruh rumah |
 | elapsedRealtime | Jam internal Android sejak HP menyala, tidak bisa diubah pengguna | Stopwatch yang terkunci |
+| Entity | Bentuk satu baris di tabel database, ditulis sebagai kelas Kotlin | Formulir kosong untuk satu lembar arsip |
+| Font variabel | Satu berkas huruf yang ketebalannya bisa diatur | Satu keran dengan pengatur besar-kecil aliran |
 | Foreground Service | Proses latar yang wajib menampilkan notifikasi agar tidak dimatikan sistem | Penjaga yang memakai rompi terang |
 | Gradle | Alat yang membangun aplikasi dari kode | Mandor proyek |
+| Haze | Library efek kaca buram di belakang elemen | Kaca es di depan pemandangan |
 | Inference | Memakai model AI yang sudah jadi untuk menebak | Koki memasak dari resep jadi |
-| Koin | Penyambung bagian aplikasi (*dependency injection*) | Resepsionis yang mengantar tamu ke ruangan tepat |
-| ktlint | Pemeriksa dan perapi gaya penulisan kode | Aturan ejaan |
 | KMP | Kotlin Multiplatform, satu kode Kotlin untuk Android dan iOS | Satu resep, dua dapur |
+| Koin | Penyambung bagian aplikasi (*dependency injection*) | Resepsionis yang mengantar tamu ke ruangan tepat |
+| KSP | Mesin yang menulis kode membosankan (mis. milik Room) saat build | Mesin fotokopi |
+| ktlint | Pemeriksa dan perapi gaya penulisan kode | Aturan ejaan |
 | Migrasi | Langkah mengubah struktur database tanpa menghilangkan isinya | Pindah rumah tanpa membuang barang |
 | ONNX | Format file model AI yang bisa dijalankan di banyak mesin | Format PDF untuk model |
 | Overlay | Tampilan yang muncul di atas aplikasi lain | Tirai yang diturunkan |
 | PR | *Pull request*, usulan perubahan yang ditinjau sebelum masuk `main` | Surat pengajuan yang perlu tanda tangan |
 | Renovate | Robot yang membuka PR saat ada versi baru paket | Pengingat servis kendaraan |
 | Room | Database SQLite resmi Android | Lemari arsip berlabel |
+| Rute bertipe | Alamat layar berupa objek Kotlin, bukan teks | Alamat rumah bernomor, bukan "rumah yang biru" |
 | sherpa-onnx | Mesin untuk menjalankan model suara ONNX di HP | Pemutar untuk file model |
 | StateFlow | Aliran data keadaan layar yang selalu punya nilai terbaru | Papan skor yang diperbarui langsung |
 | Trunk-based | Semua kerja cepat kembali ke satu cabang utama | Satu jalan utama, gang-gang pendek |

@@ -1,0 +1,62 @@
+package io.github.diodoarrahman.tilawatime.ui.navigasi
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
+import io.github.diodoarrahman.tilawatime.ui.beranda.BerandaScreen
+import io.github.diodoarrahman.tilawatime.ui.mushaf.MushafScreen
+import io.github.diodoarrahman.tilawatime.ui.progres.ProgresScreen
+
+/**
+ * Denah aplikasi: `NavHost` = lorong yang menampilkan layar sesuai alamat (rute),
+ * `NavbarKaca` = tombol lift untuk berpindah antar tab.
+ */
+@Composable
+fun TilawaNavHost() {
+    val nav = rememberNavController()
+    val hazeState = rememberHazeState()
+    val entri by nav.currentBackStackEntryAsState()
+    val tabAktif =
+        Tab.entries.firstOrNull { tab ->
+            entri?.destination?.hierarchy?.any { it.hasRoute(tab.rute::class) } == true
+        } ?: Tab.BERANDA
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        NavHost(
+            navController = nav,
+            startDestination = BerandaRute,
+            // Isi layar inilah yang "dilihat buram" oleh navbar di atasnya.
+            modifier = Modifier.fillMaxSize().hazeSource(hazeState),
+        ) {
+            composable<BerandaRute> { BerandaScreen() }
+            composable<MushafRute> { MushafScreen() }
+            composable<ProgresRute> { ProgresScreen() }
+        }
+        NavbarKaca(
+            tabAktif = tabAktif,
+            hazeState = hazeState,
+            onPilih = { tab ->
+                nav.navigate(tab.rute) {
+                    // Tidak menumpuk riwayat: Back dari tab mana pun kembali ke Beranda, lalu keluar.
+                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                    launchSingleTop = true
+                    // Posisi gulir tiap tab diingat saat kembali ke tab itu.
+                    restoreState = true
+                }
+            },
+            modifier = Modifier.align(Alignment.BottomCenter),
+        )
+    }
+}

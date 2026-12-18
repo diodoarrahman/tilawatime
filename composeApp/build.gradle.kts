@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.android.kmp.library)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -39,8 +40,19 @@ kotlin {
             implementation(compose.foundation)
             implementation(compose.material3)
             implementation(compose.ui)
+            implementation(compose.components.resources)
+            implementation(libs.navigation.compose)
+            implementation(libs.kotlinx.serialization.core)
+            implementation(libs.haze)
+            implementation(libs.haze.blur)
             implementation(libs.androidx.lifecycle.viewmodel.compose)
             implementation(libs.androidx.lifecycle.runtime.compose)
         }
     }
+}
+
+// Nama paket kelas `Res` (akses ke font/gambar) ditetapkan eksplisit supaya impor-nya tetap
+// dan tidak bergantung pada nama grup proyek.
+compose.resources {
+    packageOfResClass = "io.github.diodoarrahman.tilawatime.ui.res"
 }

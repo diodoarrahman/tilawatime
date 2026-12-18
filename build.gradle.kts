@@ -5,6 +5,9 @@ plugins {
     alias(libs.plugins.android.kmp.library) apply false
     alias(libs.plugins.compose.multiplatform) apply false
     alias(libs.plugins.kover) apply false
+    alias(libs.plugins.kotlin.serialization) apply false
+    alias(libs.plugins.room3) apply false
+    alias(libs.plugins.ksp) apply false
     alias(libs.plugins.ktlint) apply false
     alias(libs.plugins.detekt) apply false
 }
@@ -27,6 +30,11 @@ subprojects {
 
     extensions.configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {
         version.set(ktlintVersion)
+        // Kode buatan generator (mis. kelas `Res` dari Compose Resources) ada di build/ dan bukan
+        // tulisan kita, jadi tidak diperiksa gayanya. Semua kode di src/ tetap diperiksa penuh.
+        filter {
+            exclude { it.file.invariantSeparatorsPath.contains("/build/") }
+        }
     }
 
     extensions.configure<io.gitlab.arturbosch.detekt.extensions.DetektExtension> {

@@ -6,8 +6,8 @@
 
 | Modul | Plugin | Bergantung pada |
 |---|---|---|
-| `:shared` | `android.kmp.library`, `kotlin.multiplatform`, `kover` | - |
-| `:composeApp` | `android.kmp.library`, `compose.multiplatform`, `kotlin.compose`, `kotlin.multiplatform` | `:shared` (implementation) |
+| `:shared` | `android.kmp.library`, `kotlin.multiplatform`, `kover`, `ksp`, `room3` | - |
+| `:composeApp` | `android.kmp.library`, `compose.multiplatform`, `kotlin.compose`, `kotlin.multiplatform`, `kotlin.serialization` | `:shared` (implementation) |
 | `:androidApp` | `android.application`, `compose.multiplatform`, `kotlin.compose` | `:composeApp` (implementation), `:shared` (implementation) |
 
 ## Diagram
