@@ -39,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.diodoarrahman.tilawatime.shared.data.mushaf.JUMLAH_HALAMAN
 import io.github.diodoarrahman.tilawatime.shared.data.mushaf.UnitBaca
+import io.github.diodoarrahman.tilawatime.shared.data.mushaf.membuatKhatam
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.HasilUnit
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.IdUnit
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.ModeBaca
@@ -94,6 +95,7 @@ private fun LayarBaca(
     var skala by rememberSaveable { mutableFloatStateOf(SKALA_MINIMAL) }
     var daftarTerbuka by remember { mutableStateOf(false) }
     var legendaTerbuka by remember { mutableStateOf(false) }
+    var khatamTerbuka by remember { mutableStateOf(false) }
     val penanda by sumber.penanda.penandaTilawah.collectAsState(initial = awal)
     val unitPenanda = muatan.daftarUnit.unit(penanda)
     val scope = rememberCoroutineScope()
@@ -112,6 +114,8 @@ private fun LayarBaca(
                 unit = unitPenanda,
                 sedangTampil = unitPenanda != null && unitPenanda.halaman == pager.currentPage + 1,
                 sumber = sumber,
+                jumlahUnit = muatan.daftarUnit.jumlah,
+                onKhatam = { khatamTerbuka = true },
                 modifier =
                     Modifier
                         .align(
@@ -120,6 +124,7 @@ private fun LayarBaca(
             )
         }
     }
+    if (khatamTerbuka) LayarKhatam(onTutup = { khatamTerbuka = false })
     if (legendaTerbuka) LegendaTandaSheet(onTutup = { legendaTerbuka = false })
     if (daftarTerbuka) {
         DaftarIsiSheet(
@@ -131,14 +136,19 @@ private fun LayarBaca(
             onTutup = { daftarTerbuka = false },
         )
     }
-    LaunchedEffect(penanda) {
-        // Setelah unit selesai, penanda maju: ikuti ke halaman unit berikutnya.
+    IkutiPenanda(pager, unitPenanda, penanda != awal)
+}
+
+/** Setelah unit selesai, penanda maju: ikuti ke halaman unit berikutnya. */
+@Composable
+private fun IkutiPenanda(
+    pager: PagerState,
+    unitPenanda: UnitBaca?,
+    sudahBergeser: Boolean,
+) {
+    LaunchedEffect(unitPenanda?.id) {
         unitPenanda?.let {
-            if (it.halaman != pager.currentPage + 1 &&
-                penanda != awal
-            ) {
-                pager.animateScrollToPage(it.halaman - 1)
-            }
+            if (it.halaman != pager.currentPage + 1 && sudahBergeser) pager.animateScrollToPage(it.halaman - 1)
         }
     }
 }
@@ -232,6 +242,8 @@ private fun KontrolUnit(
     unit: UnitBaca?,
     sedangTampil: Boolean,
     sumber: SumberBaca,
+    jumlahUnit: Int,
+    onKhatam: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     if (unit == null || !sedangTampil) return
@@ -262,7 +274,9 @@ private fun KontrolUnit(
         onSelesai = {
             val dari = mulai ?: return@KartuUnit
             scope.launch {
-                hasil = sumber.pencatat.catatUnitSelesai(unit.id, ModeBaca.SUARA, dari, sumber.jam.sekarang())
+                val catatan = sumber.pencatat.catatUnitSelesai(unit.id, ModeBaca.SUARA, dari, sumber.jam.sekarang())
+                hasil = catatan
+                if (membuatKhatam(unit, catatan, jumlahUnit)) onKhatam()
             }
         },
     )
