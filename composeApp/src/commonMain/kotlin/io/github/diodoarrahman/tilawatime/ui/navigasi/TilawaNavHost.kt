@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -17,6 +18,7 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
+import io.github.diodoarrahman.tilawatime.ui.beranda.AksiBeranda
 import io.github.diodoarrahman.tilawatime.ui.beranda.BerandaScreen
 import io.github.diodoarrahman.tilawatime.ui.komponen.LayarSementara
 import io.github.diodoarrahman.tilawatime.ui.mushaf.MushafScreen
@@ -62,8 +64,12 @@ fun TilawaNavHost(
         ) {
             composable<BerandaRute> {
                 BerandaScreen(
-                    onKelolaAplikasi = { nav.navigate(PilihAppRute) },
-                    onBukaPengaturan = { nav.navigate(PengaturanRute) },
+                    AksiBeranda(
+                        onLanjutTilawah = { nav.pindahTab(Tab.MUSHAF) },
+                        onTanpaSuara = { nav.navigate(TanpaSuaraRute) },
+                        onKelolaAplikasi = { nav.navigate(PilihAppRute) },
+                        onBukaPengaturan = { nav.navigate(PengaturanRute) },
+                    ),
                 )
             }
             composable<MushafRute> { sumberBaca?.let { MushafScreen(it) } }
@@ -92,16 +98,18 @@ fun TilawaNavHost(
         NavbarKaca(
             tabAktif = tabAktif,
             hazeState = hazeState,
-            onPilih = { tab ->
-                nav.navigate(tab.rute) {
-                    // Tidak menumpuk riwayat: Back dari tab mana pun kembali ke Beranda, lalu keluar.
-                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                    launchSingleTop = true
-                    // Posisi gulir tiap tab diingat saat kembali ke tab itu.
-                    restoreState = true
-                }
-            },
+            onPilih = { tab -> nav.pindahTab(tab) },
             modifier = Modifier.align(Alignment.BottomCenter),
         )
+    }
+}
+
+/** Pindah tab tanpa menumpuk riwayat: Back dari tab mana pun kembali ke Beranda, lalu keluar. */
+private fun NavHostController.pindahTab(tab: Tab) {
+    navigate(tab.rute) {
+        popUpTo(graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        // Posisi gulir tiap tab diingat saat kembali ke tab itu.
+        restoreState = true
     }
 }
