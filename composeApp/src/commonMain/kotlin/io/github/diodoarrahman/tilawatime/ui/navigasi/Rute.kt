@@ -24,6 +24,26 @@ data object ProgresRute
 @Serializable
 data object PilihAppRute
 
+/** Alur onboarding (M7): graf bersarang, langkah-langkahnya ada di dalamnya. Bukan tab. */
+@Serializable
+data object OnboardingRute
+
+/** Langkah pertama di dalam graf [OnboardingRute]: sambutan. Langkah lain menyusul di PR onboarding. */
+@Serializable
+data object OnboardingSambutanRute
+
+/** Layar Pengaturan (M7). Bukan tab: dibuka dari ikon di pojok Beranda. */
+@Serializable
+data object PengaturanRute
+
+/** Layar Tentang (M7): sumber teks, lisensi, status tashih. Dibuka dari Pengaturan. */
+@Serializable
+data object TentangRute
+
+/** Layar mode tanpa suara / dzikir (M7). Dibuka dari kartu di Beranda. */
+@Serializable
+data object TanpaSuaraRute
+
 /**
  * Permintaan pindah tab dari luar Compose. Dibungkus kelas supaya permintaan yang sama dua kali
  * (mis. tekan "Baca sekarang" lagi) tetap dianggap permintaan baru.
