@@ -11,11 +11,12 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 | F-005 | BR-09 tidak menyebut aplikasi peluncur (launcher/home) | sedang | fixed-pending-audit |
 | F-006 | BR-14 "dalam 1 menit" tidak tercapai untuk layanan yang dibunuh sistem | sedang | fixed-pending-audit |
 | F-007 | Tombol "Selesai baca" hanyalah verifikator sementara | sedang | open |
-| F-008 | Atribusi Tanzil dan Amiri Quran belum tampil di aplikasi | tinggi | open |
-| F-009 | Pengaturan menit per unit (BR-02) belum punya penyimpanan | rendah | open |
+| F-008 | Atribusi Tanzil dan Amiri Quran belum tampil di aplikasi | tinggi | fixed-pending-audit |
+| F-009 | Pengaturan menit per unit (BR-02) belum punya penyimpanan | rendah | fixed-pending-audit |
 | F-010 | Khatam: penanda tilawah setelah unit terakhir belum didefinisikan | sedang | fixed-pending-audit |
 | F-011 | Tanda waqaf di data Tanzil tidak sama dengan mushaf cetak | sedang | diterima (batas v1) |
 | F-012 | Teks arti tanda waqaf (tooltip dan legenda) masih sementara | sedang | disetujui; tinjauan ustadz |
+| F-016 | Test migrasi Room (androidDeviceTest) tidak bisa jalan: skema JSON tidak ikut di assets APK uji | sedang | open |
 
 ## F-001: BR-08 tidak menyebut lama jeda darurat berlaku
 - Keparahan: sedang
@@ -90,14 +91,14 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 
 ## F-008: Atribusi Tanzil dan Amiri Quran belum tampil di aplikasi
 - Keparahan: tinggi (syarat sumber, perlu sebelum rilis)
-- Status: open
+- Status: fixed-pending-audit (layar Tentang menampilkan seluruh `NOTICE.txt`, lisensi Outfit, tautan tanzil.net, dan status tashih; PR 2 M7)
 - Aturan terkait: BR-20, ADR-0013
 - Reproduksi: `NOTICE.txt` dan `OFL-AmiriQuran.txt` sudah ada di bundel (`files/mushaf/`), tetapi belum ada layar Tentang yang menampilkannya, jadi sumber dan tautan tanzil.net belum terlihat pengguna.
 - Kriteria selesai: layar Tentang (M7) menampilkan isi `NOTICE.txt` + tautan sumber; test memeriksa isinya muncul.
 
 ## F-009: Pengaturan menit per unit (BR-02) belum punya penyimpanan
 - Keparahan: rendah
-- Status: open
+- Status: fixed-pending-audit (penyimpanan Room v3 di PR 1 dan layar pilih menit di PR 2, ADR-0016; sambungan `menitPerUnit` di `TilawaApplication` menunggu kunci M5)
 - Aturan terkait: BR-02
 - Reproduksi: `BukuKasSaldo` menerima `SumberMenitPerUnit`, tetapi belum ada yang menyimpannya; selalu dipakai bawaan 10 menit.
 - Kriteria selesai: layar Pengaturan menyimpan nilai 5..15 dan perubahan tertunda (`PengaturanMenitPerUnit`) bertahan setelah aplikasi ditutup; test menyebut BR-02.
@@ -140,3 +141,12 @@ Salin blok ini untuk temuan baru:
 - Reproduksi: langkah 1, 2, 3
 - Kriteria selesai: test X lulus, perilaku Y terlihat
 -->
+
+## F-016: Test migrasi Room tidak bisa jalan: skema JSON tidak ikut di assets APK uji
+- Keparahan: sedang
+- Status: open
+- Aturan terkait: L-06
+- Reproduksi: `./gradlew :shared:connectedAndroidDeviceTest` di emulator: `migrasiV1keV2...` (M6) dan `migrasiV2keV3...` (M7) gagal dengan `FileNotFoundException: Cannot find the schema file in the assets folder ... TilawaDatabase/1.json`. Skema sudah ada di `shared/schemas/`, tetapi plugin KMP-Android tidak memasukkannya ke assets APK uji. Dua cara yang dicoba tidak berhasil: `androidComponents.onVariants { ... sources.assets }` dan folder `src/androidDeviceTest/assets`.
+- Dampak: L-06 mewajibkan test migrasi; test-nya ada tetapi belum terbukti lulus. CI tidak menjalankannya. Migrasi v2 -> v3 hanya menambah tabel (AutoMigration, diperiksa saat build oleh Room), jadi risikonya rendah, tetapi bukan bukti.
+- Kriteria selesai: cara memasukkan `shared/schemas/**` ke assets `androidDeviceTest` ditemukan, dan kedua test migrasi lulus di emulator.
+

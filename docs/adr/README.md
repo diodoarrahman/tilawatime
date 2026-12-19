@@ -24,3 +24,4 @@ Aturan:
 | [0011](0011-navigasi-dan-di-manual.md) | Navigasi bertipe, DI manual, dan Room 3 | Diterima |
 | [0012](0012-kontrak-saldo.md) | Kontrak saldo antar milestone | Diterima |
 | [0013](0013-data-dan-tampilan-mushaf.md) | Data dan tampilan mushaf: teks Tanzil, font Amiri Quran, baris disusun app | Diterima (unit menunggu BR-01) |
+| [0016](0016-penyimpanan-pengaturan.md) | Penyimpanan pengaturan pengguna di Room (satu baris bertipe) | Diterima |
