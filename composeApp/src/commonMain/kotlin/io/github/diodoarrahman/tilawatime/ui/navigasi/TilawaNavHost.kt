@@ -21,9 +21,12 @@ import io.github.diodoarrahman.tilawatime.ui.beranda.BerandaScreen
 import io.github.diodoarrahman.tilawatime.ui.komponen.LayarSementara
 import io.github.diodoarrahman.tilawatime.ui.mushaf.MushafScreen
 import io.github.diodoarrahman.tilawatime.ui.mushaf.SumberBaca
+import io.github.diodoarrahman.tilawatime.ui.pengaturan.LocalSumberPengaturan
+import io.github.diodoarrahman.tilawatime.ui.pengaturan.PengaturanRoute
 import io.github.diodoarrahman.tilawatime.ui.pilihapp.LocalPengendaliPenjaga
 import io.github.diodoarrahman.tilawatime.ui.pilihapp.PilihAppRoute
 import io.github.diodoarrahman.tilawatime.ui.progres.ProgresScreen
+import io.github.diodoarrahman.tilawatime.ui.tentang.TentangScreen
 
 /**
  * Denah aplikasi: `NavHost` = lorong yang menampilkan layar sesuai alamat (rute),
@@ -67,8 +70,18 @@ fun TilawaNavHost(
             navigation<OnboardingRute>(startDestination = OnboardingSambutanRute) {
                 composable<OnboardingSambutanRute> { LayarSementara("Selamat datang") }
             }
-            composable<PengaturanRute> { LayarSementara("Pengaturan") }
-            composable<TentangRute> { LayarSementara("Tentang") }
+            composable<PengaturanRute> {
+                PengaturanRoute(
+                    sumber = LocalSumberPengaturan.current,
+                    onBukaAplikasi = { nav.navigate(PilihAppRute) },
+                    onBukaTentang = { nav.navigate(TentangRute) },
+                    // BR-18: setelah semua data dihapus aplikasi kembali ke onboarding, tanpa jalan kembali.
+                    onSelesaiHapus = {
+                        nav.navigate(OnboardingRute) { popUpTo(nav.graph.id) { inclusive = true } }
+                    },
+                )
+            }
+            composable<TentangRute> { TentangScreen(LocalSumberPengaturan.current?.versiAplikasi.orEmpty()) }
             composable<TanpaSuaraRute> { LayarSementara("Tanpa suara") }
         }
         NavbarKaca(

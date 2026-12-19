@@ -11,7 +11,7 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 | F-005 | BR-09 tidak menyebut aplikasi peluncur (launcher/home) | sedang | fixed-pending-audit |
 | F-006 | BR-14 "dalam 1 menit" tidak tercapai untuk layanan yang dibunuh sistem | sedang | fixed-pending-audit |
 | F-007 | Tombol "Selesai baca" hanyalah verifikator sementara | sedang | open |
-| F-008 | Atribusi Tanzil dan Amiri Quran belum tampil di aplikasi | tinggi | open |
+| F-008 | Atribusi Tanzil dan Amiri Quran belum tampil di aplikasi | tinggi | fixed-pending-audit |
 | F-009 | Pengaturan menit per unit (BR-02) belum punya penyimpanan | rendah | fixed-pending-audit |
 | F-010 | Khatam: penanda tilawah setelah unit terakhir belum didefinisikan | sedang | fixed-pending-audit |
 | F-011 | Tanda waqaf di data Tanzil tidak sama dengan mushaf cetak | sedang | diterima (batas v1) |
@@ -91,14 +91,14 @@ Daftar masalah yang ditemukan tetapi belum (atau sedang) diperbaiki. Format dan 
 
 ## F-008: Atribusi Tanzil dan Amiri Quran belum tampil di aplikasi
 - Keparahan: tinggi (syarat sumber, perlu sebelum rilis)
-- Status: open
+- Status: fixed-pending-audit (layar Tentang menampilkan seluruh `NOTICE.txt`, lisensi Outfit, tautan tanzil.net, dan status tashih; PR 2 M7)
 - Aturan terkait: BR-20, ADR-0013
 - Reproduksi: `NOTICE.txt` dan `OFL-AmiriQuran.txt` sudah ada di bundel (`files/mushaf/`), tetapi belum ada layar Tentang yang menampilkannya, jadi sumber dan tautan tanzil.net belum terlihat pengguna.
 - Kriteria selesai: layar Tentang (M7) menampilkan isi `NOTICE.txt` + tautan sumber; test memeriksa isinya muncul.
 
 ## F-009: Pengaturan menit per unit (BR-02) belum punya penyimpanan
 - Keparahan: rendah
-- Status: fixed-pending-audit (penyimpanan Room v3 + sambungan ke saldo di PR 1, ADR-0016; layar pilih menit di PR 2)
+- Status: fixed-pending-audit (penyimpanan Room v3 di PR 1 dan layar pilih menit di PR 2, ADR-0016; sambungan `menitPerUnit` di `TilawaApplication` menunggu kunci M5)
 - Aturan terkait: BR-02
 - Reproduksi: `BukuKasSaldo` menerima `SumberMenitPerUnit`, tetapi belum ada yang menyimpannya; selalu dipakai bawaan 10 menit.
 - Kriteria selesai: layar Pengaturan menyimpan nilai 5..15 dan perubahan tertunda (`PengaturanMenitPerUnit`) bertahan setelah aplikasi ditutup; test menyebut BR-02.
