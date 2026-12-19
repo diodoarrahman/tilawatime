@@ -11,10 +11,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.github.diodoarrahman.tilawatime.penjaga.PengendaliPenjagaAndroid
 import io.github.diodoarrahman.tilawatime.ui.App
+import io.github.diodoarrahman.tilawatime.ui.beranda.LocalSumberBeranda
 import io.github.diodoarrahman.tilawatime.ui.mushaf.SumberBaca
 import io.github.diodoarrahman.tilawatime.ui.navigasi.PermintaanTab
 import io.github.diodoarrahman.tilawatime.ui.navigasi.Tab
+import io.github.diodoarrahman.tilawatime.ui.onboarding.LocalPengendaliIzin
+import io.github.diodoarrahman.tilawatime.ui.onboarding.LocalSumberOnboarding
+import io.github.diodoarrahman.tilawatime.ui.pengaturan.LocalSumberPengaturan
 import io.github.diodoarrahman.tilawatime.ui.pilihapp.LocalPengendaliPenjaga
+import io.github.diodoarrahman.tilawatime.ui.progres.LocalSumberProgres
+import io.github.diodoarrahman.tilawatime.ui.tanpasuara.LocalSumberTanpaSuara
 import io.github.diodoarrahman.tilawatime.verifikasi.PengendaliMikrofonAndroid
 
 class MainActivity : ComponentActivity() {
@@ -31,7 +37,15 @@ class MainActivity : ComponentActivity() {
             SumberBaca(tilawa.sumberPenanda, tilawa.pencatatSaldo, tilawa.jam, tilawa.pemeriksa, mikrofon)
         permintaanTab = bacaPermintaan(intent)
         setContent {
-            CompositionLocalProvider(LocalPengendaliPenjaga provides pengendali) {
+            CompositionLocalProvider(
+                LocalPengendaliPenjaga provides pengendali,
+                LocalSumberPengaturan provides buatSumberPengaturan(tilawa),
+                LocalSumberProgres provides buatSumberProgres(tilawa),
+                LocalSumberTanpaSuara provides buatSumberTanpaSuara(tilawa),
+                LocalSumberBeranda provides buatSumberBeranda(tilawa),
+                LocalSumberOnboarding provides buatSumberOnboarding(tilawa),
+                LocalPengendaliIzin provides buatPengendaliIzin(tilawa),
+            ) {
                 App(permintaanTab, sumberBaca)
             }
         }

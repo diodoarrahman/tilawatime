@@ -35,7 +35,14 @@ class TilawaApplication : Application() {
 
     // Satu objek mengisi seluruh kontrak saldo (ADR-0012), di atas buku kas Room (ADR-0006).
     private val bukuKasSaldo by lazy {
-        BukuKasSaldo(database.bukuKasDao(), jam, ZonaWaktuAndroid, jumlahUnit = JUMLAH_UNIT_MUSHAF)
+        BukuKasSaldo(
+            database.bukuKasDao(),
+            jam,
+            ZonaWaktuAndroid,
+            // Menit per bagian dari pengaturan pengguna (BR-02), bukan nilai bawaan tetap (menutup F-009).
+            menitPerUnit = buatPenyimpananPengaturan(this),
+            jumlahUnit = JUMLAH_UNIT_MUSHAF,
+        )
     }
     val pencatatSaldo: PencatatSaldo get() = bukuKasSaldo
     val sumberSaldo: SumberSaldo get() = bukuKasSaldo

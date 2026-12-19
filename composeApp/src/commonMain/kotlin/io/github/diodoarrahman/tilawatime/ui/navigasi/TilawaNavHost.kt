@@ -12,8 +12,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -25,6 +25,8 @@ import dev.chrisbanes.haze.rememberHazeState
 import io.github.diodoarrahman.tilawatime.ui.beranda.AksiBeranda
 import io.github.diodoarrahman.tilawatime.ui.beranda.BerandaScreen
 import io.github.diodoarrahman.tilawatime.ui.komponen.LatarBercak
+import io.github.diodoarrahman.tilawatime.ui.mushaf.MushafScreen
+import io.github.diodoarrahman.tilawatime.ui.mushaf.SumberBaca
 import io.github.diodoarrahman.tilawatime.ui.onboarding.IzinRoute
 import io.github.diodoarrahman.tilawatime.ui.onboarding.LangkahPilihApp
 import io.github.diodoarrahman.tilawatime.ui.onboarding.LocalPengendaliIzin
@@ -32,8 +34,6 @@ import io.github.diodoarrahman.tilawatime.ui.onboarding.LocalSumberOnboarding
 import io.github.diodoarrahman.tilawatime.ui.onboarding.PersetujuanRoute
 import io.github.diodoarrahman.tilawatime.ui.onboarding.SambutanScreen
 import io.github.diodoarrahman.tilawatime.ui.onboarding.UjiBacaScreen
-import io.github.diodoarrahman.tilawatime.ui.mushaf.MushafScreen
-import io.github.diodoarrahman.tilawatime.ui.mushaf.SumberBaca
 import io.github.diodoarrahman.tilawatime.ui.pengaturan.LocalSumberPengaturan
 import io.github.diodoarrahman.tilawatime.ui.pengaturan.PengaturanRoute
 import io.github.diodoarrahman.tilawatime.ui.pilihapp.LocalPengendaliPenjaga
@@ -73,6 +73,7 @@ private fun NavHostUtama(
 ) {
     val nav = rememberNavController()
     val hazeState = rememberHazeState()
+    val sumberDenganTanpaSuara = rememberSumberDenganTanpaSuara(sumberBaca, nav)
     val entri by nav.currentBackStackEntryAsState()
     val tabAktif =
         Tab.entries.firstOrNull { tab ->
@@ -103,10 +104,10 @@ private fun NavHostUtama(
                     ),
                 )
             }
-            composable<MushafRute> { sumberBaca?.let { MushafScreen(it) } }
+            composable<MushafRute> { sumberDenganTanpaSuara?.let { MushafScreen(it) } }
             composable<ProgresRute> { ProgresScreen() }
             composable<PilihAppRute> { PilihAppRoute(LocalPengendaliPenjaga.current) }
-            grafOnboarding(nav, sumberBaca)
+            grafOnboarding(nav, sumberDenganTanpaSuara)
             composable<PengaturanRute> {
                 PengaturanRoute(
                     sumber = LocalSumberPengaturan.current,
@@ -168,3 +169,15 @@ private fun NavGraphBuilder.grafOnboarding(
         }
     }
 }
+
+/** Kartu membaca M5 menawarkan mode tanpa suara bila HP tidak didukung atau izin mikrofon ditolak (BR-10). */
+@Composable
+private fun rememberSumberDenganTanpaSuara(
+    sumberBaca: SumberBaca?,
+    nav: NavHostController,
+): SumberBaca? =
+    remember(sumberBaca) {
+        sumberBaca?.let {
+            SumberBaca(it.penanda, it.pencatat, it.jam, it.pemeriksa, it.mikrofon) { nav.navigate(TanpaSuaraRute) }
+        }
+    }
