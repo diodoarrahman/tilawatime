@@ -66,7 +66,7 @@ class MesinAsrSherpa private constructor(
             }
         }
 
-        private fun periksaAset(
+        internal fun periksaAset(
             aset: AssetManager,
             nama: String,
             sha256Harapan: String,

@@ -38,6 +38,11 @@ fun konversiPcm16KeFloat(
     jumlah: Int,
 ): FloatArray = FloatArray(jumlah) { buffer[it] / SKALA_PCM16 }
 
+/** Sumber potongan suara 16 kHz mono. Dipisah dari [PerekamSuara] agar pemeriksa bisa dites tanpa mikrofon. */
+fun interface SumberSuara {
+    fun rekam(): Flow<FloatArray>
+}
+
 /**
  * Merekam suara dari mikrofon sebagai aliran potongan 100 ms, 16 kHz mono (format yang diminta model).
  *
@@ -47,12 +52,12 @@ fun konversiPcm16KeFloat(
  * Mikrofon dilepas begitu pengumpul alirannya berhenti atau dibatalkan.
  * Analogi: keran yang otomatis menutup begitu gelasnya diambil.
  */
-class PerekamSuara {
+class PerekamSuara : SumberSuara {
     /**
      * Mulai merekam saat dikumpulkan. Izin RECORD_AUDIO harus sudah diberikan (lihat [izinMikrofonDiberikan]).
      * Kegagalan membuka mikrofon dilempar ke pengumpul sebagai [MikrofonTidakTersedia].
      */
-    fun rekam(): Flow<FloatArray> =
+    override fun rekam(): Flow<FloatArray> =
         flow {
             val perekam = bukaPerekam()
             try {
