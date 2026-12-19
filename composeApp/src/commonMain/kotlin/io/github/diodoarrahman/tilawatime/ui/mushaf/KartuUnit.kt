@@ -9,8 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -18,11 +18,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.diodoarrahman.tilawatime.shared.data.mushaf.UnitBaca
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.HasilUnit
-import io.github.diodoarrahman.tilawatime.shared.verifikasi.kontrak.KeadaanPeriksa
+import io.github.diodoarrahman.tilawatime.shared.verifikasi.FaseBaca
+import io.github.diodoarrahman.tilawatime.shared.verifikasi.TampilanBaca
 import io.github.diodoarrahman.tilawatime.ui.theme.TilawaColors
 
 private const val DETIK_PER_MENIT = 60L
-private const val MS_PER_DETIK = 1_000L
 private const val SUDUT_KARTU_DP = 20
 
 /**
@@ -48,21 +48,28 @@ fun kalimatHasil(hasil: HasilUnit): String =
         }
     }
 
+/** Aksi yang bisa dilakukan pengguna di kartu; diteruskan ke `KendaliPemeriksaan`. */
+class AksiKartu(
+    val mikrofon: () -> Unit,
+    val selesai: () -> Unit,
+    val setujuiIzin: () -> Unit,
+    val tutupPesan: () -> Unit,
+    val bukaPengaturan: () -> Unit,
+    val modeTanpaSuara: (() -> Unit)?,
+)
+
 /**
- * Kartu di bawah halaman: unit di penanda dan tombol "Selesai baca". Isinya mengikuti [keadaan] dari
- * `PemeriksaBacaan` (ADR-0017); tata letak mengikuti DESAIN.md.
+ * Kartu di bawah halaman: unit di penanda, tombol mikrofon, dan jumlah ayat yang sudah terbaca. Isinya mengikuti
+ * [tampilan] dari `KendaliPemeriksaan` (ADR-0017); tata letak mengikuti DESAIN.md.
  */
 @Composable
 fun KartuUnit(
     unit: UnitBaca,
-    keadaan: KeadaanPeriksa?,
+    tampilan: TampilanBaca,
     hasil: HasilUnit?,
-    onSelesai: () -> Unit,
+    aksi: AksiKartu,
     modifier: Modifier = Modifier,
 ) {
-    val aktif = keadaan?.bolehSelesai == true
-    val sisaMs = keadaan?.sisaTungguMs ?: 0L
-    val total = keadaan?.totalTungguMs ?: 0L
     Column(
         modifier =
             modifier
@@ -76,28 +83,132 @@ fun KartuUnit(
             style = MaterialTheme.typography.bodyLarge,
             color = TilawaColors.Lemon,
         )
-        if (!aktif) {
-            LinearProgressIndicator(
-                progress = { if (total > 0) (1f - sisaMs.toFloat() / total).coerceIn(0f, 1f) else 0f },
-                modifier = Modifier.fillMaxWidth(),
-                color = TilawaColors.Lemon,
-                trackColor = TilawaColors.Moss,
+        IsiKartu(tampilan, aksi)
+    }
+}
+
+@Composable
+private fun IsiKartu(
+    tampilan: TampilanBaca,
+    aksi: AksiKartu,
+) {
+    when (tampilan.fase) {
+        FaseBaca.MINTA_IZIN -> {
+            PesanDenganTombol(
+                TeksSuara.ALASAN_IZIN,
+                TeksSuara.LANJUT,
+                aksi.setujuiIzin,
+                TeksSuara.NANTI,
+                aksi.tutupPesan,
             )
         }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-            Button(
-                onClick = onSelesai,
-                enabled = aktif,
-                colors =
-                    ButtonDefaults.buttonColors(
-                        containerColor = TilawaColors.Lemon,
-                        contentColor = TilawaColors.ForestDeep,
-                        disabledContainerColor = TilawaColors.Moss,
-                        disabledContentColor = TilawaColors.Leaf,
-                    ),
-            ) {
-                Text(if (aktif) "Selesai baca" else "Baca dulu · ${(sisaMs + MS_PER_DETIK - 1) / MS_PER_DETIK} dtk")
-            }
+
+        FaseBaca.IZIN_DITOLAK -> {
+            PesanDenganTombol(
+                TeksSuara.IZIN_DITOLAK,
+                TeksSuara.IZINKAN_MIKROFON,
+                aksi.setujuiIzin,
+                aksi.modeTanpaSuara?.let { TeksSuara.MODE_TANPA_SUARA },
+                aksi.modeTanpaSuara,
+            )
+        }
+
+        FaseBaca.IZIN_DITOLAK_PERMANEN -> {
+            PesanDenganTombol(
+                TeksSuara.IZIN_DITOLAK_PERMANEN,
+                TeksSuara.BUKA_PENGATURAN,
+                aksi.bukaPengaturan,
+                aksi.modeTanpaSuara?.let { TeksSuara.MODE_TANPA_SUARA },
+                aksi.modeTanpaSuara,
+            )
+        }
+
+        FaseBaca.TIDAK_DIDUKUNG -> {
+            PesanDenganTombol(
+                TeksSuara.TIDAK_DIDUKUNG,
+                aksi.modeTanpaSuara?.let { TeksSuara.MODE_TANPA_SUARA } ?: TeksSuara.NANTI,
+                aksi.modeTanpaSuara ?: aksi.tutupPesan,
+                null,
+                null,
+            )
+        }
+
+        FaseBaca.SIAP, FaseBaca.MEMUAT, FaseBaca.MEREKAM -> {
+            KontrolMembaca(tampilan, aksi)
+        }
+    }
+}
+
+@Composable
+private fun KontrolMembaca(
+    tampilan: TampilanBaca,
+    aksi: AksiKartu,
+) {
+    val keadaan = tampilan.keadaan
+    val merekam = tampilan.fase == FaseBaca.MEREKAM
+    val memuat = tampilan.fase == FaseBaca.MEMUAT
+    val bolehSelesai = keadaan?.bolehSelesai == true
+    val status =
+        keadaan?.masalah?.let { TeksSuara.masalah(it) }
+            ?: keadaan?.let { TeksSuara.ayatTerbaca(it.ayatTerverifikasi.size, it.jumlahAyat) }
+            ?: if (merekam) TeksSuara.MENDENGARKAN else null
+    status?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = TilawaColors.Leaf) }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(
+            onClick = aksi.mikrofon,
+            enabled = !memuat,
+            colors =
+                ButtonDefaults.buttonColors(
+                    containerColor = TilawaColors.Lemon,
+                    contentColor = TilawaColors.ForestDeep,
+                ),
+        ) {
+            Text(
+                when {
+                    memuat -> TeksSuara.MEMUAT
+                    merekam -> TeksSuara.BERHENTI
+                    else -> TeksSuara.MULAI
+                },
+            )
+        }
+        Button(
+            onClick = aksi.selesai,
+            enabled = bolehSelesai,
+            colors =
+                ButtonDefaults.buttonColors(
+                    containerColor = TilawaColors.Lemon,
+                    contentColor = TilawaColors.ForestDeep,
+                    disabledContainerColor = TilawaColors.Moss,
+                    disabledContentColor = TilawaColors.Leaf,
+                ),
+        ) {
+            Text(TeksSuara.SELESAI)
+        }
+    }
+}
+
+@Composable
+private fun PesanDenganTombol(
+    pesan: String,
+    teksUtama: String,
+    aksiUtama: () -> Unit,
+    teksKedua: String?,
+    aksiKedua: (() -> Unit)?,
+) {
+    Text(pesan, style = MaterialTheme.typography.bodyMedium, color = TilawaColors.Leaf)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(
+            onClick = aksiUtama,
+            colors =
+                ButtonDefaults.buttonColors(
+                    containerColor = TilawaColors.Lemon,
+                    contentColor = TilawaColors.ForestDeep,
+                ),
+        ) {
+            Text(teksUtama)
+        }
+        if (teksKedua != null && aksiKedua != null) {
+            OutlinedButton(onClick = aksiKedua) { Text(teksKedua, color = TilawaColors.Lemon) }
         }
     }
 }

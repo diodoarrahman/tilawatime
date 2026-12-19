@@ -15,6 +15,7 @@ import io.github.diodoarrahman.tilawatime.ui.mushaf.SumberBaca
 import io.github.diodoarrahman.tilawatime.ui.navigasi.PermintaanTab
 import io.github.diodoarrahman.tilawatime.ui.navigasi.Tab
 import io.github.diodoarrahman.tilawatime.ui.pilihapp.LocalPengendaliPenjaga
+import io.github.diodoarrahman.tilawatime.verifikasi.PengendaliMikrofonAndroid
 
 class MainActivity : ComponentActivity() {
     private var permintaanTab by mutableStateOf<PermintaanTab?>(null)
@@ -25,7 +26,9 @@ class MainActivity : ComponentActivity() {
         val tilawa = application as TilawaApplication
         val pengendali = PengendaliPenjagaAndroid(tilawa)
         // Layar mushaf memakai saldo yang SAMA dengan penjaga (buku kas Room), bukan tiruan di memori.
-        val sumberBaca = SumberBaca(tilawa.sumberPenanda, tilawa.pencatatSaldo, tilawa.jam, tilawa.pemeriksa)
+        val mikrofon = PengendaliMikrofonAndroid(this)
+        val sumberBaca =
+            SumberBaca(tilawa.sumberPenanda, tilawa.pencatatSaldo, tilawa.jam, tilawa.pemeriksa, mikrofon)
         permintaanTab = bacaPermintaan(intent)
         setContent {
             CompositionLocalProvider(LocalPengendaliPenjaga provides pengendali) {

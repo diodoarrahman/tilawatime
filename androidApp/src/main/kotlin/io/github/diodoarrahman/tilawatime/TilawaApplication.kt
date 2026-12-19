@@ -14,7 +14,14 @@ import io.github.diodoarrahman.tilawatime.shared.domain.saldo.PencatatSaldo
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.SumberPenanda
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.SumberSaldo
 import io.github.diodoarrahman.tilawatime.shared.verifikasi.kontrak.PemeriksaBacaan
-import io.github.diodoarrahman.tilawatime.shared.verifikasi.sementara.PemeriksaSementara
+import io.github.diodoarrahman.tilawatime.shared.verifikasi.pencocok.PencocokKata
+import io.github.diodoarrahman.tilawatime.verifikasi.CatatanDebug
+import io.github.diodoarrahman.tilawatime.verifikasi.MesinAsrSherpa
+import io.github.diodoarrahman.tilawatime.verifikasi.PemeriksaSuara
+import io.github.diodoarrahman.tilawatime.verifikasi.PemotongSuaraSilero
+import io.github.diodoarrahman.tilawatime.verifikasi.PerangkatSuara
+import io.github.diodoarrahman.tilawatime.verifikasi.PerekamSuara
+import io.github.diodoarrahman.tilawatime.verifikasi.izinMikrofonDiberikan
 
 /**
  * Pintu masuk proses aplikasi, dan satu-satunya tempat yang membuat objek penting lalu membagikannya
@@ -35,8 +42,23 @@ class TilawaApplication : Application() {
     val jedaDarurat: JedaDarurat get() = bukuKasSaldo
     val sumberPenanda: SumberPenanda get() = bukuKasSaldo
 
-    /** Pemeriksa bacaan (ADR-0017). SEMENTARA: hanya menunggu waktu minimal; diganti pemeriksa suara (F-007). */
-    val pemeriksa: PemeriksaBacaan = PemeriksaSementara(jam)
+    /**
+     * Pemeriksa bacaan dengan suara (ADR-0005, ADR-0017): mikrofon, pemotong suara, mesin, lalu pencocok. Mesin
+     * baru dimuat saat pertama dibutuhkan (lazy), jadi aplikasi tetap cepat dibuka.
+     */
+    val pemeriksa: PemeriksaBacaan by lazy {
+        PemeriksaSuara(
+            perangkat =
+                PerangkatSuara(
+                    sumberSuara = PerekamSuara(),
+                    muatMesin = { MesinAsrSherpa.muat(this) },
+                    buatPemotong = { PemotongSuaraSilero.muat(this) },
+                ),
+            pencocok = PencocokKata(),
+            izinDiberikan = { izinMikrofonDiberikan(this) },
+            catatan = CatatanDebug.untukPemeriksa(),
+        )
+    }
 
     /** Aplikasi yang sedang dalam jeda darurat 5 menit (BR-08); hidup selama proses. */
     val jedaAktif = JedaAktif()

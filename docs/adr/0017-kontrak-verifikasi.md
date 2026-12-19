@@ -29,6 +29,7 @@ Paket `shared/.../verifikasi/kontrak/`:
 - Pencocok di dalam pemeriksa suara: lebih sedikit tipe, tetapi aturan pencocokan jadi sulit dites dan sulit dipelajari.
 
 ## Akibat
-- Layar mushaf tidak lagi menghitung waktu minimal sendiri; `waktuMinimalMs` pindah ke `PemeriksaSementara`.
+- Layar mushaf tidak lagi menghitung waktu minimal sendiri. `PemeriksaSementara` (dan `waktuMinimalMs`) sudah dihapus setelah pemeriksa suara terpasang; `KeadaanPeriksa.sisaTungguMs` dan `totalTungguMs` kini selalu 0 dan bisa dihapus lewat PR kontrak berikutnya setelah sesi lain tidak memakainya.
 - Mengganti verifikator sementara dengan pemeriksa suara cukup di `TilawaApplication`.
+- Hal khusus Android untuk layar (dialog izin, pengaturan, layar tetap menyala) lewat antarmuka `PengendaliMikrofon`; logika tahap kartu (siap, memuat, merekam, izin) ada di `KendaliPemeriksaan` agar bisa dites tanpa HP.
 - Audio tidak pernah melewati kontrak ini: hanya teks hasil pengenalan (L-03, ADR-0004).
