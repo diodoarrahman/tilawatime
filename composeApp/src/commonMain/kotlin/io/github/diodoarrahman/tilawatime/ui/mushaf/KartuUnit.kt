@@ -18,22 +18,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.diodoarrahman.tilawatime.shared.data.mushaf.UnitBaca
 import io.github.diodoarrahman.tilawatime.shared.domain.saldo.HasilUnit
+import io.github.diodoarrahman.tilawatime.shared.verifikasi.kontrak.KeadaanPeriksa
 import io.github.diodoarrahman.tilawatime.ui.theme.TilawaColors
-
-// Bukan aturan main (BR): waktu minimal verifikator sementara "Selesai baca" sampai M5. Diputuskan Diodo 2026-12-18.
-const val MS_MINIMAL_PER_KATA = 500L
-const val MS_MINIMAL_TERKECIL = 10_000L
 
 private const val DETIK_PER_MENIT = 60L
 private const val MS_PER_DETIK = 1_000L
 private const val SUDUT_KARTU_DP = 20
-
-/** Lama tombol "Selesai baca" terkunci untuk [unit]. Hanya untuk verifikator sementara (TODO(M5): hapus). */
-fun waktuMinimalMs(unit: UnitBaca): Long =
-    maxOf(
-        MS_MINIMAL_TERKECIL,
-        unit.ayat.sumOf { it.jumlahKataHitung } * MS_MINIMAL_PER_KATA,
-    )
 
 /**
  * Kalimat hasil ke pengguna. Teks disetujui Diodo 2026-12-18.
@@ -59,19 +49,20 @@ fun kalimatHasil(hasil: HasilUnit): String =
     }
 
 /**
- * Kartu di bawah halaman: unit di penanda dan tombol "Selesai baca" (verifikator sementara).
- * TODO(M5): ganti tombol dengan verifikasi suara; tata letak tetap sama (DESAIN.md).
+ * Kartu di bawah halaman: unit di penanda dan tombol "Selesai baca". Isinya mengikuti [keadaan] dari
+ * `PemeriksaBacaan` (ADR-0017); tata letak mengikuti DESAIN.md.
  */
 @Composable
 fun KartuUnit(
     unit: UnitBaca,
-    sisaMs: Long,
+    keadaan: KeadaanPeriksa?,
     hasil: HasilUnit?,
     onSelesai: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val total = waktuMinimalMs(unit)
-    val aktif = sisaMs <= 0
+    val aktif = keadaan?.bolehSelesai == true
+    val sisaMs = keadaan?.sisaTungguMs ?: 0L
+    val total = keadaan?.totalTungguMs ?: 0L
     Column(
         modifier =
             modifier
@@ -87,7 +78,7 @@ fun KartuUnit(
         )
         if (!aktif) {
             LinearProgressIndicator(
-                progress = { (1f - sisaMs.toFloat() / total).coerceIn(0f, 1f) },
+                progress = { if (total > 0) (1f - sisaMs.toFloat() / total).coerceIn(0f, 1f) else 0f },
                 modifier = Modifier.fillMaxWidth(),
                 color = TilawaColors.Lemon,
                 trackColor = TilawaColors.Moss,
