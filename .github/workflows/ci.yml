@@ -24,6 +24,11 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v5
+      - name: Simpan unduhan model dan pustaka verifikasi (M5, ±80 MB)
+        uses: actions/cache@v5
+        with:
+          path: androidApp/build/unduhan
+          key: unduhan-verifikasi-${{ hashFiles('androidApp/build.gradle.kts', 'gradle/libs.versions.toml') }}
       - name: Lint + test (./gradlew check)
         run: ./gradlew check --stacktrace
       - name: Build APK debug

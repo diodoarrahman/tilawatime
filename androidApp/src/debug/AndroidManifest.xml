@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Alat ukur M5, hanya ada di build debug. Dibuka lewat:
+             adb shell am start -n io.github.diodoarrahman.tilawatime/.verifikasi.LayarUjiKecepatan -->
+        <activity
+            android:name=".verifikasi.LayarUjiKecepatan"
+            android:exported="true"
+            android:label="Uji kecepatan verifikasi" />
+    </application>
+</manifest>

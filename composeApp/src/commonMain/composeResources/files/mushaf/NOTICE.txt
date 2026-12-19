@@ -225,3 +225,13 @@ RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES O
 LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
 WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR
 INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+== Verifikasi bacaan (model dan pustaka) ==
+Model pengenal bacaan: quran-asr-tiny oleh Abdou (Hugging Face: Abdou/quran-asr-tiny), lisensi MIT.
+Model dipakai apa adanya, tanpa diubah, dan dijalankan seluruhnya di HP.
+
+Pustaka sherpa-onnx (k2-fsa), lisensi Apache-2.0. https://github.com/k2-fsa/sherpa-onnx
+Termasuk ONNX Runtime (Microsoft), lisensi MIT.
+
+Pemotong suara Silero VAD (Silero Team), lisensi MIT. https://github.com/snakers4/silero-vad
