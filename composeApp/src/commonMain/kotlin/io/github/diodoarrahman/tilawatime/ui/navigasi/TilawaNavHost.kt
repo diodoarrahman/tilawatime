@@ -27,6 +27,8 @@ import io.github.diodoarrahman.tilawatime.ui.pilihapp.LocalPengendaliPenjaga
 import io.github.diodoarrahman.tilawatime.ui.pilihapp.PilihAppRoute
 import io.github.diodoarrahman.tilawatime.ui.progres.PengamatLencana
 import io.github.diodoarrahman.tilawatime.ui.progres.ProgresScreen
+import io.github.diodoarrahman.tilawatime.ui.tanpasuara.LocalSumberTanpaSuara
+import io.github.diodoarrahman.tilawatime.ui.tanpasuara.TanpaSuaraRoute
 import io.github.diodoarrahman.tilawatime.ui.tentang.TentangScreen
 
 /**
@@ -83,7 +85,7 @@ fun TilawaNavHost(
                 )
             }
             composable<TentangRute> { TentangScreen(LocalSumberPengaturan.current?.versiAplikasi.orEmpty()) }
-            composable<TanpaSuaraRute> { LayarSementara("Tanpa suara") }
+            composable<TanpaSuaraRute> { TanpaSuaraRoute(LocalSumberTanpaSuara.current) }
         }
         // Pemberitahuan "Lencana baru" (BR-23): di tingkat navigasi, di luar layar baca.
         PengamatLencana()
