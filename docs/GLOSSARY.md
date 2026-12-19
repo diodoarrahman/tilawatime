@@ -24,9 +24,12 @@ Istilah teknis yang sering muncul di repo ini, dengan bahasa sehari-hari.
 | Gradle | Alat yang membangun aplikasi dari kode | Mandor proyek |
 | Haze | Library efek kaca buram di belakang elemen | Kaca es di depan pemandangan |
 | Inference | Memakai model AI yang sudah jadi untuk menebak | Koki memasak dari resep jadi |
+| Jarak edit (Levenshtein) | Jumlah sisip, hapus, ganti huruf paling sedikit untuk mengubah satu kata menjadi kata lain | Berapa kali harus mengoreksi salah ketik |
+| Kerangka huruf | Teks Arab tanpa harakat, tanpa alif, dengan variasi hamzah disatukan, supaya ejaan model dan mushaf bisa dibandingkan | Tulisan tanpa titik-koma, tinggal tulang hurufnya |
 | KMP | Kotlin Multiplatform, satu kode Kotlin untuk Android dan iOS | Satu resep, dua dapur |
 | Koin | Penyambung bagian aplikasi (*dependency injection*) | Resepsionis yang mengantar tamu ke ruangan tepat |
 | Kontrak / antarmuka | Daftar fungsi yang harus ada, tanpa isinya; pemakai dan pengisi bekerja terpisah | Bentuk colokan listrik |
+| Penyejajaran kata | Memasangkan kata yang didengar dengan kata ayat sambil menjaga urutan, mengabaikan kata berlebih | Mencocokkan dua dokumen baris demi baris |
 | Verifikator / pemeriksa bacaan | Bagian yang memutuskan apakah pengguna benar-benar membaca unit yang diminta | Guru yang mendengarkan murid |
 | Colokan (kontrak) | Bentuk sambungan yang ditetapkan lebih dulu agar dua bagian bisa dibuat terpisah | Bentuk stopkontak |
 | VAD | Pendeteksi bagian suara vs hening, dipakai untuk memotong rekaman di jeda napas | Penjaga yang tahu kapan orang berhenti bicara |
