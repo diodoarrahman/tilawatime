@@ -4,7 +4,7 @@
 [versions]
 kotlin = "2.5.0"
 # AGP 9.4.1 = versi AGP tertinggi yang didukung penuh Kotlin 2.5.0.
-agp = "9.4.1"
+agp = "9.5.3"
 compose-multiplatform = "1.13.0"
 androidx-activity = "1.11.0"
 androidx-lifecycle = "2.11.0"
